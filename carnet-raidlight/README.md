@@ -11,6 +11,7 @@ Bibliothèques chargées depuis un CDN : GSAP 3.12.5 + ScrollTrigger (animations
 
 ## Fond « voyage » au scroll
 
-- `#journey` (début de `page.html`) : un bandeau de paysage fixe derrière la page. Chaque section porte `data-scene` (le paysage) et `data-scene-o` (son intensité) ; le paysage change en fondu quand la section passe au milieu de l’écran, dans l’ordre de la GTA (Chablais à l’aube → mont Blanc → lacs de Haute-Savoie → crêtes du sud → Vanoise → lac d’Allos au crépuscule → nuit).
-- `assets/j-*.webp` : tous les paysages passent par le même étalonnage (dégradé noir chaud → terre d’ombre → ocre → crème, plus doré au fil du parcours), ce qui assure la continuité des couleurs d’une section à l’autre.
+- `#journey` (début de `page.html`) : un calque fixe derrière la page. Chaque section porte `data-scene` : soit un fond dégradé (`umber`, `stone`, `ochre`, `rust`, `dusk`), soit un paysage (`montblanc`, `minesdor`, `ridge`, `allos`), en alternance. Seule l’opacité change quand la section passe au milieu de l’écran, ce qui garde le scroll fluide ; le paysage suivant est chargé et décodé à l’avance.
+- `assets/j-*.webp` (+ `-960` pour mobile) : paysages passés par le même étalonnage (noir chaud → terre d’ombre → ocre → crème), et les dégradés reprennent ces teintes.
+- Photos du test en 600 / 1200 / 1800 px (`srcset`) : chaque appareil charge la taille utile.
 - Photos Wikimedia Commons sous licence CC BY-SA 4.0 : auteurs et liens crédités dans le pied de page.

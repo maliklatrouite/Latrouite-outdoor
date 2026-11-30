@@ -206,32 +206,33 @@
   /* ---------- Motion (GSAP) ---------- */
   if (hasGsap && !reduce) {
     const mm = gsap.matchMedia();
-    const heroLand = $('.hero-land'), heroFg = $('.hero-fg');
+    const heroLand = $('.hero-land');
+    const photo = $$('.hero-bg, .hero-fg'); // the photo and its cut-out: always moved together
     const chars = $$('#hero-word .ch');
 
-    // Hero intro: photo settles, letters rise behind the subject
-    gsap.timeline({ defaults: { ease: 'expo.out' }, onStart: () => runCounters($('.hero-stats')) })
-      .from(heroLand, { scale: 1.16, duration: 2.8, ease: 'power3.out' }, 0)
-      .from(heroFg, { scale: 1.08, yPercent: 4, duration: 2.4, ease: 'power3.out', transformOrigin: '50% 100%' }, 0)
-      .from(chars, { yPercent: 110, opacity: 0, duration: 1.4, stagger: 0.035 }, 0.25)
+    // Hero intro: photo settles, letters rise between the photo and the subject
+    const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, onStart: () => runCounters($('.hero-stats')) });
+    if (heroLand) intro.from(heroLand, { scale: 1.16, duration: 2.8, ease: 'power3.out' }, 0);
+    if (photo.length) intro.from(photo, { scale: 1.06, yPercent: 3, duration: 2.4, ease: 'power3.out', transformOrigin: '50% 100%' }, 0);
+    intro.from(chars, { yPercent: 110, opacity: 0, duration: 1.4, stagger: 0.035 }, 0.25)
       .from('.hero-copy > *', { y: 28, opacity: 0, duration: 1.2, stagger: 0.08 }, 0.7)
-      .from('.hero-photo-label', { opacity: 0, x: 20, duration: 1 }, 1.1)
       .from('.hero-stats .stat', { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 1)
       .from('.site-header', { y: -30, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0.5);
+    if ($('.hero-photo-label')) intro.from('.hero-photo-label', { opacity: 0, x: 20, duration: 1 }, 1.1);
 
-    // Hero scroll depth: photo + cut-out drift together, the word drifts faster
-    gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
-      .to(heroLand, { yPercent: 14, ease: 'none' }, 0)
-      .to('#hero-word', { yPercent: 55, opacity: 0.2, ease: 'none' }, 0)
-      .to(heroFg, { yPercent: 4, ease: 'none' }, 0)
+    // Hero scroll depth: the photo drifts slowly, the word faster
+    const depth = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    if (heroLand) depth.to(heroLand, { yPercent: 14, ease: 'none' }, 0);
+    if (photo.length) depth.to(photo, { yPercent: 5, ease: 'none' }, 0);
+    depth.to('#hero-word', { yPercent: 55, opacity: 0.2, ease: 'none' }, 0)
       .to('.hero-content', { y: -60, opacity: 0, ease: 'none' }, 0);
 
     mm.add('(pointer: fine) and (min-width: 901px)', () => {
       const hero = $('.hero');
       const xW = gsap.quickTo('#hero-word', 'x', { duration: 1.2, ease: 'power3' });
-      const xB = gsap.quickTo(heroLand, 'x', { duration: 1.6, ease: 'power3' });
-      const xF = gsap.quickTo(heroFg, 'x', { duration: 1.3, ease: 'power3' });
-      const move = (e) => { const k = e.clientX / innerWidth - 0.5; xB(k * 10); xW(k * -18); xF(k * -34); };
+      const xB = heroLand ? gsap.quickTo(heroLand, 'x', { duration: 1.6, ease: 'power3' }) : () => {};
+      const xP = photo.map((el) => gsap.quickTo(el, 'x', { duration: 1.3, ease: 'power3' }));
+      const move = (e) => { const k = e.clientX / innerWidth - 0.5; xB(k * 10); xW(k * -18); xP.forEach((f) => f(k * -16)); };
       hero.addEventListener('pointermove', move);
       return () => hero.removeEventListener('pointermove', move);
     });

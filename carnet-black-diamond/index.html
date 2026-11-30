@@ -59,14 +59,19 @@
   <div class="j-layer j-ochre" data-scene="ochre"></div>
   <div class="j-layer j-rust" data-scene="rust"></div>
   <div class="j-layer j-dusk" data-scene="dusk"></div>
-  <!--JOURNEY-PHOTOS-->
+  <div class="j-layer j-photo" data-scene="glacier"><img data-src="assets/j-glacier.webp" data-srcset="assets/j-glacier-960.webp 960w, assets/j-glacier.webp 1600w" sizes="100vw" alt="" decoding="async"></div>
+  <div class="j-layer j-photo" data-scene="dome"><img data-src="assets/j-dome.webp" data-srcset="assets/j-dome-960.webp 960w, assets/j-dome.webp 1600w" sizes="100vw" alt="" decoding="async"></div>
+  <div class="j-layer j-photo" data-scene="montee"><img data-src="assets/j-montee.webp" data-srcset="assets/j-montee-960.webp 960w, assets/j-montee.webp 1600w" sizes="100vw" alt="" decoding="async"></div>
 </div>
 
 <main>
 
 <!-- ============ HERO ============ -->
-<section class="hero hero-land-only" id="haut" aria-labelledby="hero-title" data-scene="none">
-  <img class="hero-land" src="assets/hero-ecrins.webp" alt="" width="1600" height="1000" fetchpriority="high">
+<section class="hero" id="haut" aria-labelledby="hero-title" data-scene="none">
+  <div class="hero-stage" id="hero-stage">
+    <img class="hero-bg" src="assets/bd-crete.webp" alt="" width="1200" height="1599" fetchpriority="high">
+    <img class="hero-fg" src="assets/bd-crete-fg.webp" alt="Malik de dos sur une arête enneigée des Écrins, le Speed Zip 33 sur le dos" width="1200" height="1599" fetchpriority="high">
+  </div>
   <h1 class="hero-word" id="hero-word"><span class="sr" id="hero-title">Black Diamond Speed Zip 33</span><span class="w-rows" aria-hidden="true"><span class="w-row">Black Diamond</span><span class="w-row">Speed Zip <span class="w-size">33</span></span></span></h1>
   <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -86,6 +91,8 @@
       </a>
     </div>
   </div>
+
+  <p class="hero-photo-label"><span class="pin-dot" aria-hidden="true"></span>Sur une arête des Écrins, pendant le stage</p>
 
   <div class="hero-stats wrap" role="list">
     <div class="stat" role="listitem">
@@ -146,6 +153,7 @@
       <li><a href="#pour-qui">Pour qui ?</a></li>
       <li><a href="#bilan">Le bilan</a></li>
       <li><a href="#merci">Merci à Monsieur Matos</a></li>
+      <li><a href="#galerie">Le carnet photo</a></li>
     </ol>
   </nav>
 
@@ -156,7 +164,7 @@
   <div class="toc-sheet" id="toc-sheet" hidden></div>
 
   <!-- RESUME -->
-  <section class="chapter resume" id="resume" data-title="En résumé" data-scene="stone">
+  <section class="chapter resume" id="resume" data-title="En résumé" data-scene="glacier">
     <div class="wrap">
       <div class="resume-card" data-reveal>
         <div class="resume-main">
@@ -208,14 +216,15 @@
         <p class="context-lead">Avant tout, un grand merci à <a href="https://www.monsieurmatos.com/" target="_blank" rel="noopener noreferrer">Monsieur Matos</a>, dont les conseils m’ont orienté vers ce sac. Grâce à lui, je suis parti en stage d’initiation à l’alpinisme avec un compagnon fidèle (et léger) sur le dos. Pour une première, c’était un sacré binôme.</p>
         <p>Ce sac m’a accompagné pendant <strong>3 jours d’initiation à l’alpinisme dans le massif des Écrins</strong>. C’était mon tout premier sac d’alpi, et aussi ma toute première immersion dans cet univers. Autant dire que je ne prétends pas avoir le recul d’un guide chamoniard… mais je peux vous livrer un retour honnête, et peut-être utile si vous débutez aussi dans la discipline.</p>
         <p class="aside-line">D’ailleurs, faudra que je vous raconte cette expérience un jour…</p>
-      </div>
-      <dl class="context-card" data-reveal>
+        <dl class="context-facts">
         <div><dt>Terrain</dt><dd>Massif des Écrins</dd></div>
         <div><dt>Durée</dt><dd>3 jours de stage</dd></div>
         <div><dt>Pratique</dt><dd>Initiation à l’alpinisme</dd></div>
         <div><dt>Taille testée</dt><dd>M</dd></div>
         <div><dt>Mon profil</dt><dd>Venu du trail et du trek, premier sac d’alpi</dd></div>
       </dl>
+      </div>
+      <figure class="photo-card context-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/bd-montee.webp" data-caption="En montée sur la neige, pendant le stage." aria-label="Agrandir : En montée sur la neige, pendant le stage."><img src="assets/bd-montee.webp" alt="En montée sur la neige, pendant le stage." width="1599" height="1200" loading="lazy" srcset="assets/bd-montee-600.webp 600w, assets/bd-montee-1200.webp 1200w, assets/bd-montee.webp 1599w" sizes="(max-width: 900px) 92vw, 40vw" decoding="async"></button><figcaption>En montée sur la neige, pendant le stage.</figcaption></figure>
     </div>
   </section>
 
@@ -226,7 +235,14 @@
         <p class="eyebrow">Au déballage</p>
         <h2>Premières impressions</h2>
       </header>
-      <p class="impressions-intro">Quand on vient du monde du trekking, comme moi, le Speed Zip 33 surprend. Là où on est habitué à des sacs moelleux avec des poches partout, ici c’est une autre philosophie :</p>
+      <div class="impressions-grid">
+        <div class="impressions-copy">
+          <p class="impressions-intro">Quand on vient du monde du trekking, comme moi, le Speed Zip 33 surprend. Là où on est habitué à des sacs moelleux avec des poches partout, ici c’est une autre philosophie :</p>
+
+          <p class="pull">Autant dire que j’ai levé un sourcil au début (voire deux). <span>Mais attendez un peu avant de juger.</span></p>
+        </div>
+        <figure class="photo-card impressions-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/bd-global.webp" data-caption="Vue globale du sac." aria-label="Agrandir : Vue globale du sac."><img src="assets/bd-global.webp" alt="Vue globale du sac." width="1536" height="2048" loading="lazy" srcset="assets/bd-global-600.webp 600w, assets/bd-global-1200.webp 1200w, assets/bd-global.webp 1536w" sizes="(max-width: 900px) 92vw, 38vw" decoding="async"></button><figcaption>Vue globale du sac.</figcaption></figure>
+      </div>
       <ul class="traits" data-reveal>
         <li>Rembourrage minimaliste</li>
         <li>Design très épuré</li>
@@ -234,7 +250,6 @@
         <li>Dos à peine matelassé</li>
         <li>Un système d’ouverture à zip… carrément original</li>
       </ul>
-      <p class="pull">Autant dire que j’ai levé un sourcil au début (voire deux). <span>Mais attendez un peu avant de juger.</span></p>
     </div>
   </section>
 
@@ -247,7 +262,9 @@
       </header>
 
       <div class="sheet">
-        <div class="figure-plate" data-reveal>
+        <div class="spec-photo" data-reveal>
+          <figure class="photo-card" data-reveal><button class="zoomable" type="button" data-zoom="assets/bd-kit.webp" data-caption="Le sac posé sur la moraine, crampons et piolet fixés, chaussures à côté." aria-label="Agrandir : Le sac posé sur la moraine, crampons et piolet fixés, chaussures à côté."><img src="assets/bd-kit.webp" alt="Le sac posé sur la moraine, crampons et piolet fixés, chaussures à côté." width="1536" height="2048" loading="lazy" srcset="assets/bd-kit-600.webp 600w, assets/bd-kit-1200.webp 1200w, assets/bd-kit.webp 1536w" sizes="(max-width: 900px) 92vw, 40vw" decoding="async"></button><figcaption>Le sac posé sur la moraine, crampons et piolet fixés, chaussures à côté.</figcaption></figure>
+        <div class="figure-plate is-label">
           <p class="plate-brand">Black Diamond</p>
           <p class="plate-name">Speed Zip 33</p>
           <div class="plate-figs">
@@ -255,6 +272,7 @@
             <p><span class="keyfig">33 L</span><span>non modulable</span></p>
           </div>
           <p class="plate-note">Sac d’alpinisme léger et rapide</p>
+        </div>
         </div>
 
         <div class="sheet-body">
@@ -272,7 +290,7 @@
   </section>
 
   <!-- COMPARAISON -->
-  <section class="chapter compare" id="comparaison" data-title="Face à la concurrence" data-scene="stone">
+  <section class="chapter compare" id="comparaison" data-title="Face à la concurrence" data-scene="dome">
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow">Positionnement</p>
@@ -320,18 +338,21 @@
 
       <div class="likes">
         <article class="like" data-reveal>
+          <figure class="photo-card like-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/bd-crampons.webp" data-caption="Crampons et piolet fixés à l’extérieur du sac." aria-label="Agrandir : Crampons et piolet fixés à l’extérieur du sac."><img src="assets/bd-crampons.webp" alt="Crampons et piolet fixés à l’extérieur du sac." width="1536" height="2048" loading="lazy" srcset="assets/bd-crampons-600.webp 600w, assets/bd-crampons-1200.webp 1200w, assets/bd-crampons.webp 1536w" sizes="(max-width: 900px) 92vw, 30vw" decoding="async"></button><figcaption>Crampons et piolet fixés à l’extérieur du sac.</figcaption></figure>
           <div class="feature-tag"><span class="keyfig" aria-hidden="true">Ciblé</span><p class="eyebrow">Accessoires</p></div>
           <h3>L’accessoirisation <span>(oui, c’est un mot)</span></h3>
           <p>Même s’il paraît sobre, ce sac est très bien pensé pour l’alpi. J’ai vite compris qu’il n’était pas « sous-équipé », il était juste <em>bien ciblé</em> : emplacement crampons à l’extérieur, fixation piolet pratique, porte-casque sur le dessus, sangles latérales de compression, poches zippées bien placées.</p>
           <p>Tout a sa place, et rien ne dépasse : pas de sangles qui fouettent les mollets ni de boucles qui s’accrochent partout. <strong>Minimaliste, mais efficace.</strong></p>
         </article>
         <article class="like" data-reveal>
+          <figure class="photo-card like-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/bd-accessoires.webp" data-caption="Le dessus du sac, piolet et crampons en place." aria-label="Agrandir : Le dessus du sac, piolet et crampons en place."><img src="assets/bd-accessoires.webp" alt="Le dessus du sac, piolet et crampons en place." width="1536" height="2048" loading="lazy" srcset="assets/bd-accessoires-600.webp 600w, assets/bd-accessoires-1200.webp 1200w, assets/bd-accessoires.webp 1536w" sizes="(max-width: 900px) 92vw, 30vw" decoding="async"></button><figcaption>Le dessus du sac, piolet et crampons en place.</figcaption></figure>
           <div class="feature-tag"><span class="keyfig" aria-hidden="true">Zip</span><p class="eyebrow">Ouverture</p></div>
           <h3>L’ouverture zippée</h3>
           <p>C’est LA particularité du sac : il s’ouvre par le haut via un grand zip (d’où le nom, on suppose), et on accède facilement à tout le contenu, <strong>comme si le sac s’ouvrait en coquille</strong>.</p>
           <p>Quand on est suspendu à une paroi ou dans une montée bien engagée, ce genre de détail compte (enfin je suppose… c’était un stage d’initiation, donc j’y suis peut-être allé fort sur les mots, mais vous avez l’idée).</p>
         </article>
         <article class="like" data-reveal>
+          <figure class="photo-card like-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/bd-cordee.webp" data-caption="En cordée vers le sommet, le sac sur le dos." aria-label="Agrandir : En cordée vers le sommet, le sac sur le dos."><img src="assets/bd-cordee.webp" alt="En cordée vers le sommet, le sac sur le dos." width="1200" height="1599" loading="lazy" srcset="assets/bd-cordee-600.webp 600w, assets/bd-cordee.webp 1200w" sizes="(max-width: 900px) 92vw, 30vw" decoding="async"></button><figcaption>En cordée vers le sommet, le sac sur le dos.</figcaption></figure>
           <div class="feature-tag"><span class="keyfig" aria-hidden="true">990 g</span><p class="eyebrow">Poids</p></div>
           <h3>La légèreté</h3>
           <p>990 g à vide, contre <strong>plus de 1,3 kg</strong> pour les modèles de mes compagnons de cordée. La différence se sent, surtout quand on empile crampons, baudrier, corde, doudoune et ravitaillement.</p>
@@ -376,6 +397,7 @@
           </summary>
           <div class="ledger-body">
             <p>Le porte-casque sur le dessus est bien pensé, mais dès que le casque est en place, ses fixations viennent bloquer les zips d’ouverture : <strong>impossible d’ouvrir le sac sans retirer le casque au préalable</strong>. Dommage, parce que l’accès facile au contenu est justement l’un des points forts du sac.</p>
+            <figure class="photo-card ledger-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/bd-casque.webp" data-caption="Le casque fixé sur le dessus du sac." aria-label="Agrandir : Le casque fixé sur le dessus du sac."><img src="assets/bd-casque.webp" alt="Le casque fixé sur le dessus du sac." width="1536" height="2048" loading="lazy" srcset="assets/bd-casque-600.webp 600w, assets/bd-casque-1200.webp 1200w, assets/bd-casque.webp 1536w" sizes="(max-width: 900px) 92vw, 420px" decoding="async"></button><figcaption>Le casque fixé sur le dessus du sac.</figcaption></figure>
           </div>
         </details>
         <details class="ledger-row is-key" data-reveal open>
@@ -394,7 +416,7 @@
   </section>
 
   <!-- POUR QUI -->
-  <section class="chapter fit" id="pour-qui" data-title="Pour qui ?" data-scene="umber">
+  <section class="chapter fit" id="pour-qui" data-title="Pour qui ?" data-scene="montee">
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow">Le bon profil</p>
@@ -417,7 +439,8 @@
 
   <!-- BILAN -->
   <section class="chapter verdict" id="bilan" data-title="Le bilan" data-scene="dusk">
-    <div class="wrap verdict-solo">
+    <div class="wrap verdict-grid">
+      <div class="verdict-copy">
       <header class="sec-head">
         <p class="eyebrow">Après 3 jours dans les Écrins</p>
         <h2>Le bilan</h2>
@@ -428,6 +451,15 @@
         <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="stamp-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#stamp-circle">Mérite le détour · alpi léger · Mérite le détour · alpi léger ·</textPath></text></svg>
         <span>Mérite le<br>détour</span>
       </div>
+      </div>
+      <figure class="verdict-scene" id="verdict-scene">
+        <div class="vs-frame">
+          <img class="vs-bg" src="assets/bd-sommet.webp" alt="En cordée vers le sommet, dans les Écrins." loading="lazy" width="1200" height="1599">
+          <p class="vs-word vs-word-long" aria-hidden="true">Écrins</p>
+          <img class="vs-fg" src="assets/bd-sommet-fg.webp" alt="" loading="lazy" width="1200" height="1599">
+        </div>
+        <figcaption>En cordée vers le sommet, dans les Écrins.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -441,6 +473,36 @@
         <p>Au-delà de ses conseils, c’est un vrai passionné de montagne, avec une connaissance très pointue du matériel outdoor, de l’alpinisme à la randonnée. Il propose des <strong>visios sur rendez-vous</strong> : une question matos, un sac à optimiser, un projet d’alpi, de rando ou de trek à préparer ?</p>
         <a class="btn" href="https://www.monsieurmatos.com/" target="_blank" rel="noopener noreferrer">Découvrir monsieurmatos.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <p class="note">C’est vraiment enrichissant.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section class="chapter gallery" id="galerie" data-title="Le carnet photo" data-scene="none">
+    <div class="wrap">
+      <header class="sec-head gallery-head">
+        <p class="eyebrow">10 photos du stage</p>
+        <h2>Le carnet photo</h2>
+        <div class="gallery-ctrl">
+          <button class="icon-btn" id="gallery-prev" type="button" aria-label="Photos précédentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="pause-btn" id="gallery-pause" type="button" aria-pressed="false">Mettre en pause</button>
+          <button class="icon-btn" id="gallery-next" type="button" aria-label="Photos suivantes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </header>
+      <p class="section-intro">Clique sur une image pour l’agrandir.</p>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Carnet photo, faites défiler horizontalement">
+      <div class="rail-track" id="rail-track">
+        <figure><button class="zoomable" type="button" data-zoom="assets/bd-crete.webp" data-caption="Sur une arête enneigée, le sac sur le dos."><img src="assets/bd-crete.webp" alt="Sur une arête enneigée, le sac sur le dos." width="1200" height="1599" loading="lazy" srcset="assets/bd-crete-600.webp 600w, assets/bd-crete.webp 1200w" sizes="(max-width: 700px) 72vw, 340px" decoding="async"></button><figcaption>Sur une arête enneigée, le sac sur le dos.</figcaption></figure>
+        <figure><button class="zoomable" type="button" data-zoom="assets/bd-cordee.webp" data-caption="En cordée vers le sommet."><img src="assets/bd-cordee.webp" alt="En cordée vers le sommet." width="1200" height="1599" loading="lazy" srcset="assets/bd-cordee-600.webp 600w, assets/bd-cordee.webp 1200w" sizes="(max-width: 700px) 72vw, 340px" decoding="async"></button><figcaption>En cordée vers le sommet.</figcaption></figure>
+        <figure><button class="zoomable" type="button" data-zoom="assets/bd-sommet.webp" data-caption="Les derniers mètres avant le sommet."><img src="assets/bd-sommet.webp" alt="Les derniers mètres avant le sommet." width="1200" height="1599" loading="lazy" srcset="assets/bd-sommet-600.webp 600w, assets/bd-sommet.webp 1200w" sizes="(max-width: 700px) 72vw, 340px" decoding="async"></button><figcaption>Les derniers mètres avant le sommet.</figcaption></figure>
+        <figure><button class="zoomable" type="button" data-zoom="assets/bd-glacier.webp" data-caption="Sur le glacier, au pied des séracs."><img src="assets/bd-glacier.webp" alt="Sur le glacier, au pied des séracs." width="1200" height="1599" loading="lazy" srcset="assets/bd-glacier-600.webp 600w, assets/bd-glacier.webp 1200w" sizes="(max-width: 700px) 72vw, 340px" decoding="async"></button><figcaption>Sur le glacier, au pied des séracs.</figcaption></figure>
+        <figure><button class="zoomable" type="button" data-zoom="assets/bd-montee.webp" data-caption="En montée sur la neige."><img src="assets/bd-montee.webp" alt="En montée sur la neige." width="1599" height="1200" loading="lazy" srcset="assets/bd-montee-600.webp 600w, assets/bd-montee-1200.webp 1200w, assets/bd-montee.webp 1599w" sizes="(max-width: 700px) 72vw, 340px" decoding="async"></button><figcaption>En montée sur la neige.</figcaption></figure>
+        <figure><button class="zoomable" type="button" data-zoom="assets/bd-global.webp" data-caption="Vue globale du sac."><img src="assets/bd-global.webp" alt="Vue globale du sac." width="1536" height="2048" loading="lazy" srcset="assets/bd-global-600.webp 600w, assets/bd-global-1200.webp 1200w, assets/bd-global.webp 1536w" sizes="(max-width: 700px) 72vw, 340px" decoding="async"></button><figcaption>Vue globale du sac.</figcaption></figure>
+        <figure><button class="zoomable" type="button" data-zoom="assets/bd-kit.webp" data-caption="Le sac et le matériel, sur la moraine."><img src="assets/bd-kit.webp" alt="Le sac et le matériel, sur la moraine." width="1536" height="2048" loading="lazy" srcset="assets/bd-kit-600.webp 600w, assets/bd-kit-1200.webp 1200w, assets/bd-kit.webp 1536w" sizes="(max-width: 700px) 72vw, 340px" decoding="async"></button><figcaption>Le sac et le matériel, sur la moraine.</figcaption></figure>
+        <figure><button class="zoomable" type="button" data-zoom="assets/bd-accessoires.webp" data-caption="Piolet et crampons fixés."><img src="assets/bd-accessoires.webp" alt="Piolet et crampons fixés." width="1536" height="2048" loading="lazy" srcset="assets/bd-accessoires-600.webp 600w, assets/bd-accessoires-1200.webp 1200w, assets/bd-accessoires.webp 1536w" sizes="(max-width: 700px) 72vw, 340px" decoding="async"></button><figcaption>Piolet et crampons fixés.</figcaption></figure>
+        <figure><button class="zoomable" type="button" data-zoom="assets/bd-crampons.webp" data-caption="Le détail des fixations."><img src="assets/bd-crampons.webp" alt="Le détail des fixations." width="1536" height="2048" loading="lazy" srcset="assets/bd-crampons-600.webp 600w, assets/bd-crampons-1200.webp 1200w, assets/bd-crampons.webp 1536w" sizes="(max-width: 700px) 72vw, 340px" decoding="async"></button><figcaption>Le détail des fixations.</figcaption></figure>
+        <figure><button class="zoomable" type="button" data-zoom="assets/bd-casque.webp" data-caption="Le casque sur le porte-casque."><img src="assets/bd-casque.webp" alt="Le casque sur le porte-casque." width="1536" height="2048" loading="lazy" srcset="assets/bd-casque-600.webp 600w, assets/bd-casque-1200.webp 1200w, assets/bd-casque.webp 1536w" sizes="(max-width: 700px) 72vw, 340px" decoding="async"></button><figcaption>Le casque sur le porte-casque.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -480,7 +542,7 @@
 
 <!-- ============ CONTACT ============ -->
 <section class="contact" id="contact" data-title="Contact" data-scene="none">
-  <img class="contact-bg" src="assets/contact-bg.webp" alt="" loading="lazy" data-speed="-8">
+  <img class="contact-bg" src="assets/bd-glacier.webp" alt="" loading="lazy" data-speed="-8">
   <div class="wrap contact-inner">
     <p class="eyebrow">Du côté des marques</p>
     <h2>Du matos à me faire <span>essayer ?</span></h2>
@@ -532,7 +594,6 @@
       <a href="#haut">Haut de page ↑</a>
     </div>
   </div>
-  <!--CREDITS-->
 </footer>
 
 <a class="back-top" id="back-top" href="#haut" aria-label="Retour en haut du test">

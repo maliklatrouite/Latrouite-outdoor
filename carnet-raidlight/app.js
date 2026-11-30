@@ -71,43 +71,34 @@
   onScroll();
 
   /* ---------- Background hue per chapter ---------- */
-  /* Journey: the section crossing mid-screen sets both the ground colour and the landscape
-     shown in the fixed band; the next landscape on the route is preloaded. */
+  /* Journey: the section crossing mid-screen picks the scene of the fixed background
+     (a plain ground or a landscape). Only opacity changes; the next landscape on the
+     route is fetched and decoded ahead of time so the fade never stalls. */
   const journey = $('#journey');
-  const scenes = journey ? Object.fromEntries($$('img[data-scene]', journey).map((img) => [img.dataset.scene, img])) : {};
-  const sceneOrder = $$('[data-scene]:not(img)').map((el) => el.dataset.scene);
-  const loadScene = (name) => { const img = scenes[name]; if (img && !img.getAttribute('src')) img.src = img.dataset.src; };
+  const layers = journey ? Object.fromEntries($$('.j-layer', journey).map((l) => [l.dataset.scene, l])) : {};
+  const sceneOrder = $$('section[data-scene]').map((el) => el.dataset.scene);
+  const prime = (name) => {
+    const img = layers[name] && layers[name].querySelector('img');
+    if (img && !img.getAttribute('src')) { if (img.dataset.srcset) img.srcset = img.dataset.srcset; img.src = img.dataset.src; }
+    return img;
+  };
   let currentScene = null;
-  function setScene(name, strength) {
-    if (!journey) return;
-    journey.style.setProperty('--jo', strength);
-    if (name === currentScene) return;
+  function setScene(name) {
+    if (!journey || name === currentScene) return;
     currentScene = name;
-    loadScene(name);
+    const img = prime(name);
     const i = sceneOrder.indexOf(name);
-    const next = sceneOrder.slice(i + 1).find((n) => n !== name && n !== 'none');
-    if (next) loadScene(next);
-    Object.entries(scenes).forEach(([n, img]) => img.classList.toggle('is-on', n === name));
+    const next = sceneOrder.slice(i + 1).find((n) => n !== name && layers[n] && layers[n].querySelector('img'));
+    if (next) prime(next);
+    const show = () => { if (currentScene === name) Object.entries(layers).forEach(([n, l]) => l.classList.toggle('is-on', n === name)); };
+    if (img && !img.complete && img.decode) img.decode().then(show, show); else show();
   }
-  const bgSections = $$('[data-bg]');
-  if (bgSections.length && 'IntersectionObserver' in window) {
-    const bgIO = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        document.body.style.backgroundColor = en.target.dataset.bg;
-        if (en.target.dataset.scene) setScene(en.target.dataset.scene, en.target.dataset.sceneO || '.5');
-      });
+  const sceneSections = $$('section[data-scene]');
+  if (journey && sceneSections.length && 'IntersectionObserver' in window) {
+    const sceneIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) setScene(en.target.dataset.scene); });
     }, { rootMargin: '-48% 0px -48% 0px' });
-    bgSections.forEach((s) => bgIO.observe(s));
-  }
-  if (journey && !reduce) {
-    let jt = false;
-    const drift = () => {
-      jt = false;
-      const max = document.documentElement.scrollHeight - innerHeight;
-      journey.style.setProperty('--jy', `${(3 - (max > 0 ? scrollY / max : 0) * 6).toFixed(2)}vh`);
-    };
-    addEventListener('scroll', () => { if (!jt) { jt = true; requestAnimationFrame(drift); } }, { passive: true });
+    sceneSections.forEach((sec) => sceneIO.observe(sec));
   }
 
   /* ---------- Mobile menu ---------- */

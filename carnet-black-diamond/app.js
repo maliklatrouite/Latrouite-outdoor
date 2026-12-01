@@ -607,7 +607,7 @@
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function render(term) {
     const t = norm(term.trim());
-    if (t.length < 2) { results.innerHTML = '<p class="empty">Essaie « FreeLock », « couture », « roll-top » ou « poids ».</p>'; return; }
+    if (t.length < 2) { results.innerHTML = '<p class="empty">Essaie « zip », « porte-casque », « roll-top » ou « poids ».</p>'; return; }
     const hits = index.filter((x) => norm(x.text).includes(t)).slice(0, 8);
     if (!hits.length) { results.innerHTML = `<p class="empty">Rien trouvé pour « ${esc(term)} ».</p>`; return; }
     results.innerHTML = '';
@@ -671,7 +671,7 @@
     const err = $('#form-error');
     if (!name || !msg) { err.hidden = false; (!name ? $('#name') : $('#message')).focus(); return; }
     err.hidden = true;
-    mailDraft = { subject: 'Retour sur le test Raidlight Ultralight 24–30 L', body: `Salut Malik,\n\n${msg}\n\n${name}` };
+    mailDraft = { subject: 'Retour sur le test Black Diamond Speed Zip 33', body: `Salut Malik,\n\n${msg}\n\n${name}` };
     $('#mp-body').textContent = `Objet : ${mailDraft.subject}\n\n${mailDraft.body}`;
     $('#comment-preview').hidden = false;
   });

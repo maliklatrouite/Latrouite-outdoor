@@ -207,7 +207,7 @@
   if (hasGsap && !reduce) {
     const mm = gsap.matchMedia();
     const heroLand = $('.hero-land');
-    const photo = $$('.hero-bg, .hero-fg'); // the photo and its cut-out: always moved together
+    const photo = $$('.hero-bg, .hero-fg, .hero-bag'); // the photo and its cut-out: always moved together
     const chars = $$('#hero-word .ch');
 
     // Hero intro: photo settles, letters rise between the photo and the subject

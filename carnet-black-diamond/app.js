@@ -495,14 +495,14 @@
     }
     const imgs = $$('img', box);
     const tl = gsap.timeline({ repeat: -1, paused: true, defaults: { ease: 'power2.inOut' } });
-    tl.to({}, { duration: 1.6 })
-      .to(b, { opacity: 1, duration: 1 })
-      .to(imgs, { scale: 1.025, duration: 3.2, ease: 'sine.inOut' }, '<')
-      .call(() => setChip('b'), null, '<0.5')
-      .to({}, { duration: 1.4 })
-      .to(b, { opacity: 0, duration: 1 })
-      .to(imgs, { scale: 1, duration: 1.2, ease: 'sine.inOut' }, '<')
-      .call(() => setChip('a'), null, '<0.5');
+    tl.to({}, { duration: 0.7 })
+      .to(b, { opacity: 1, duration: 0.55 })
+      .to(imgs, { scale: 1.02, duration: 1.6, ease: 'sine.inOut' }, '<')
+      .call(() => setChip('b'), null, '<0.3')
+      .to({}, { duration: 1 })
+      .to(b, { opacity: 0, duration: 0.55 })
+      .to(imgs, { scale: 1, duration: 0.7, ease: 'sine.inOut' }, '<')
+      .call(() => setChip('a'), null, '<0.3');
     // only runs while the card is on screen
     new IntersectionObserver(([en]) => (en.isIntersecting ? tl.play() : tl.pause()), { threshold: 0.2 }).observe(box);
   });

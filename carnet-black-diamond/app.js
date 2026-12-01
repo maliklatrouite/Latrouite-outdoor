@@ -413,35 +413,53 @@
   video?.addEventListener('play', () => vToggle?.classList.remove('is-paused'));
   video?.addEventListener('pause', () => vToggle?.classList.add('is-paused'));
 
-  /* ---------- Improvement pins: the idea appears on the photo ---------- */
-  const improve = $('.improve');
-  const pins = $$('.pin');
-  const ideas = {};
-  $$('#ideas li').forEach((li) => { ideas[li.dataset.s] = { title: li.querySelector('strong').textContent, text: li.querySelector('span').textContent }; });
-  if (improve && pins.length) {
-    improve.classList.add('js-pins');
+  /* ---------- Pinned photos: each number opens its note on the photo ---------- */
+  $$('[data-pinboard]').forEach((sec) => {
+    const pins = $$('.pin', sec);
+    if (!pins.length) return;
+    const notes = {};
+    $$('.ledger-row[data-s]', sec).forEach((row) => {
+      const body = $('.ledger-body', row).cloneNode(true);
+      body.querySelectorAll('figure').forEach((f) => f.parentNode.removeChild(f));
+      notes[row.dataset.s] = { title: $('.ledger-head strong', row).textContent, html: body.innerHTML };
+    });
+    sec.classList.add('js-pins');
+    const hide = (note) => {
+      if (!note || note.hidden) return;
+      note.parentElement.classList.remove('has-note');
+      const done = () => { note.hidden = true; note.innerHTML = ''; note.classList.remove('is-closing'); };
+      if (reduce) { done(); return; }
+      note.classList.add('is-closing');
+      note.addEventListener('animationend', done, { once: true });
+    };
     const closeAll = () => {
       pins.forEach((p) => { p.classList.remove('is-active'); p.setAttribute('aria-expanded', 'false'); });
-      $$('.pin-note').forEach((n) => { n.hidden = true; n.innerHTML = ''; n.parentElement.classList.remove('has-note'); });
+      $$('.pin-note', sec).forEach(hide);
     };
     pins.forEach((p) => p.addEventListener('click', () => {
       const wasActive = p.classList.contains('is-active');
       closeAll();
       if (wasActive) return;
-      const idea = ideas[p.dataset.s]; if (!idea) return;
+      const it = notes[p.dataset.s]; if (!it) return;
       const box = p.closest('.annotated');
       const note = $('.pin-note', box);
-      note.innerHTML = `<div class="pn-head"><span class="pn-n">${p.dataset.s}</span><strong></strong></div><p></p><button class="pn-close" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
-      note.querySelector('strong').textContent = idea.title;
-      note.querySelector('p').textContent = idea.text;
-      note.querySelector('.pn-close').addEventListener('click', closeAll);
+      note.classList.remove('is-closing');
+      note.innerHTML = `<div class="pn-head"><span class="pn-n">${p.dataset.s}</span><strong></strong></div><div class="pn-body"></div><button class="pn-close" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+      $('strong', note).textContent = it.title;
+      const body = $('.pn-body', note);
+      body.innerHTML = it.html; // copied from this page's own markup
+      $('.pn-close', note).addEventListener('click', () => { closeAll(); p.focus(); });
+      const more = () => note.classList.toggle('has-more', body.scrollTop + body.clientHeight < body.scrollHeight - 4);
+      body.addEventListener('scroll', more, { passive: true });
+      requestAnimationFrame(more);
       const y = parseFloat(getComputedStyle(p).getPropertyValue('--y')) || 0;
       note.classList.toggle('at-top', y > 55);
       note.hidden = false;
       box.classList.add('has-note');
       p.classList.add('is-active'); p.setAttribute('aria-expanded', 'true');
     }));
-  }
+    sec.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  });
 
   /* ---------- Gallery rail ---------- */
   const railEl = $('#rail');
@@ -539,7 +557,7 @@
       if (text.length > 14) { seen.add(el); index.push({ id: sec.id, title, text, el }); }
     });
   });
-  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function render(term) {
     const t = norm(term.trim());

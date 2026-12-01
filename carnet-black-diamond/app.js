@@ -473,6 +473,110 @@
     sec.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
   });
 
+  /* ---------- The zip opening: the pull runs down the zip, the shell opens, the kit comes out ---------- */
+  const zipStage = $('#zip-stage');
+  if (zipStage) {
+    const bagbox = $('.zs-bagbox', zipStage);
+    const VB = [1530, 3230];
+    // the zip, traced on the photo (viewBox units), from its top end down to the compression strap
+    const ctrl = [[1295, 258], [1200, 302], [1100, 360], [1000, 428], [900, 500], [800, 588], [720, 675], [660, 770], [618, 865], [595, 950], [585, 1000]];
+    const N = 72;
+    const P = [];
+    const cr = (a, b, c, d, t) => [0, 1].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t));
+    const segs = ctrl.length - 1;
+    for (let i = 0; i <= N; i++) {
+      const u = (i / N) * segs, j = Math.min(segs - 1, Math.floor(u));
+      P.push(cr(ctrl[Math.max(0, j - 1)], ctrl[j], ctrl[j + 1], ctrl[Math.min(segs, j + 2)], u - j));
+    }
+    const T = [0], NO = []; // arc-length position and unit normal towards the side panel
+    for (let i = 1; i <= N; i++) T.push(T[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+    for (let i = 0; i <= N; i++) {
+      T[i] /= T[N];
+      const a = P[Math.max(0, i - 1)], b = P[Math.min(N, i + 1)];
+      const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+      NO.push([dy / l, -dx / l]);
+    }
+    const WZ = 34, WO = 330; // gap while unzipping, then the shell opening
+    const el = (c) => $(c, zipStage);
+    const gap = el('.zs-gap'), clip = el('.zs-gap-clip'), shadow = el('.zs-shadow');
+    const lips = $$('.zs-lip', zipStage), teeth = $$('.zs-teeth', zipStage);
+    const pull = el('.zs-pull'), pullBody = el('.zs-pull-body'), cord = el('.zs-cord');
+    const f = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    const at = (s) => { // point and angle on the zip at arc position s
+      let i = 1; while (i < N && T[i] < s) i++;
+      const k = (s - T[i - 1]) / ((T[i] - T[i - 1]) || 1);
+      const p = [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * k, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * k];
+      return { p, ang: Math.atan2(P[i][1] - P[i - 1][1], P[i][0] - P[i - 1][0]) * 180 / Math.PI };
+    };
+    const render = (s, o) => {
+      const A = [], B = [];
+      for (let i = 0; i <= N; i++) {
+        const t = T[i];
+        if (t > s && o <= 0) break;
+        let w = 0;
+        if (s > 0 && t <= s) w += WZ * Math.pow(Math.sin(Math.PI * Math.min(1, t / s)), 0.9);
+        if (o > 0) w += o * WO * Math.pow(Math.sin(Math.PI * t), 0.8);
+        const n = NO[i];
+        A.push([P[i][0] - n[0] * w * 0.3, P[i][1] - n[1] * w * 0.3]);
+        B.push([P[i][0] + n[0] * w * 0.7, P[i][1] + n[1] * w * 0.7]);
+      }
+      const head = at(s);
+      if (o <= 0 && s < 1) { A.push(head.p); B.push(head.p); }
+      const lipA = A.length > 1 ? 'M' + A.map(f).join('L') : '';
+      const lipB = B.length > 1 ? 'M' + B.map(f).join('L') : '';
+      const d = A.length > 1 ? lipA + 'L' + B.slice().reverse().map(f).join('L') + 'Z' : '';
+      gap.setAttribute('d', d); clip.setAttribute('d', d); shadow.setAttribute('d', lipB);
+      lips[0].setAttribute('d', lipA); lips[1].setAttribute('d', lipB);
+      teeth[0].setAttribute('d', lipA); teeth[1].setAttribute('d', lipB);
+      pull.setAttribute('transform', `translate(${f(head.p)})`);
+      pullBody.setAttribute('transform', `rotate(${head.ang.toFixed(1)})`);
+      cord.setAttribute('transform', `rotate(${(14 - 22 * s + 10 * o).toFixed(1)})`);
+    };
+    const mouth = () => { // middle of the opened shell, in stage pixels
+      const k = Math.round(N * 0.5), n = NO[k], w = WO * 0.35;
+      const m = [P[k][0] + n[0] * w, P[k][1] + n[1] * w];
+      return [bagbox.offsetLeft + (m[0] / VB[0]) * bagbox.offsetWidth, bagbox.offsetTop + (m[1] / VB[1]) * bagbox.offsetHeight];
+    };
+    const delta = (it) => { const m = mouth(); return { x: m[0] - (it.offsetLeft + it.offsetWidth / 2), y: m[1] - (it.offsetTop + it.offsetHeight / 2) }; };
+
+    if (hasGsap && !reduce) {
+      zipStage.classList.add('is-live');
+      const items = $$('.zs-item', zipStage);
+      const rot = [-24, 18, -30, 26];
+      // one timeline per layout, rebuilt (and the old one reverted) when the 900px breakpoint is crossed
+      gsap.matchMedia().add({ desk: '(min-width: 901px)', mob: '(max-width: 900px)' }, (ctx) => {
+        const desk = ctx.conditions.desk;
+        const st = { s: 0, o: 0 };
+        render(0, 0);
+        const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' }, onUpdate: () => render(st.s, st.o) });
+        tl.fromTo(el('.zs-hint'), { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.06 }, 0.03)
+          .to(st, { s: 1, duration: 0.42, ease: 'power1.inOut' }, 0.04)
+          .to(st, { o: 1, duration: 0.18, ease: 'power2.out' }, 0.47);
+        items.forEach((it, i) => {
+          const t0 = 0.56 + i * 0.07;
+          // items and labels are hidden by CSS until their tween runs (refresh reverts inline styles)
+          tl.fromTo(it, { x: () => delta(it).x, scale: 0.1, rotation: rot[i], autoAlpha: 0 },
+            { x: 0, scale: 1, rotation: 0, autoAlpha: 1, duration: 0.24, ease: 'power1.out', immediateRender: false }, t0)
+            .fromTo(it, { y: () => delta(it).y }, { y: 0, duration: 0.24, ease: 'power3.out', immediateRender: false }, t0)
+            .fromTo($('span', it), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.06, immediateRender: false }, t0 + 0.2);
+        });
+        tl.to({}, { duration: 0.04 });
+        ScrollTrigger.create({
+          trigger: desk ? '#ouverture-zip' : zipStage,
+          start: desk ? 'center center' : 'top 78%',
+          end: desk ? '+=130%' : 'bottom 22%',
+          pin: desk ? '#ouverture-zip' : false,
+          scrub: 0.7,
+          animation: tl,
+          invalidateOnRefresh: true,
+        });
+        return () => render(0, 0);
+      });
+    } else {
+      render(1, 1);
+    }
+  }
+
   /* ---------- Gallery rail ---------- */
   const railEl = $('#rail');
   const track = $('#rail-track');

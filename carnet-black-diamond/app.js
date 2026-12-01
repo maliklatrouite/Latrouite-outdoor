@@ -432,9 +432,21 @@
       note.classList.add('is-closing');
       note.addEventListener('animationend', done, { once: true });
     };
+    const progress = $('.pin-progress', sec);
     const closeAll = () => {
-      pins.forEach((p) => { p.classList.remove('is-active'); p.setAttribute('aria-expanded', 'false'); });
+      pins.forEach((p) => {
+        if (p.classList.contains('is-active')) { // once read and closed, the number changes colour
+          p.classList.add('is-seen');
+          p.setAttribute('aria-label', p.getAttribute('aria-label').replace(/( \(déjà lu\))?$/, ' (déjà lu)'));
+        }
+        p.classList.remove('is-active'); p.setAttribute('aria-expanded', 'false');
+      });
       $$('.pin-note', sec).forEach(hide);
+      const seen = pins.filter((p) => p.classList.contains('is-seen')).length;
+      if (progress && seen) {
+        progress.hidden = false;
+        progress.textContent = seen === pins.length ? `Les ${pins.length} points sont lus.` : `Points lus : ${seen} sur ${pins.length}`;
+      }
     };
     pins.forEach((p) => p.addEventListener('click', () => {
       const wasActive = p.classList.contains('is-active');

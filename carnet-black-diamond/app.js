@@ -208,17 +208,11 @@
     const mm = gsap.matchMedia();
     const heroLand = $('.hero-land');
     const photo = $$('.hero-bg, .hero-fg, .hero-bag'); // the photo and its cut-out: always moved together
-    const chars = $$('#hero-word .ch');
 
-    // Hero intro: photo settles, letters rise between the photo and the subject
-    const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, onStart: () => runCounters($('.hero-stats')) });
+    // Hero intro: only the photo settles; the text is there from the start (no letter, copy, stats or header animation)
+    const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
     if (heroLand) intro.from(heroLand, { scale: 1.16, duration: 2.8, ease: 'power3.out' }, 0);
     if (photo.length) intro.from(photo, { scale: 1.06, yPercent: 3, duration: 2.4, ease: 'power3.out', transformOrigin: '50% 100%' }, 0);
-    intro.from(chars, { yPercent: 110, opacity: 0, duration: 1.4, stagger: 0.035 }, 0.25)
-      .from('.hero-copy > *', { y: 28, opacity: 0, duration: 1.2, stagger: 0.08 }, 0.7)
-      .from('.hero-stats .stat', { y: 24, opacity: 0, duration: 1, stagger: 0.08 }, 1)
-      .from('.site-header', { y: -30, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0.5);
-    if ($('.hero-photo-label')) intro.from('.hero-photo-label', { opacity: 0, x: 20, duration: 1 }, 1.1);
 
     // Hero scroll depth: the photo drifts slowly, the word faster
     const depth = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
@@ -290,8 +284,6 @@
     gsap.fromTo('.contact-inner > *', { y: 40, opacity: 0.25 }, { y: 0, opacity: 1, stagger: 0.08, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 75%', once: true } });
 
     window.addEventListener('load', () => ScrollTrigger.refresh());
-  } else {
-    runCounters($('.hero-stats'));
   }
 
   /* ---------- Vignette cards: gentle 3D tilt ---------- */

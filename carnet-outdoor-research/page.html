@@ -66,9 +66,12 @@
 <!-- ============ HERO ============ -->
 <section class="hero hero-or" id="haut" aria-labelledby="hero-title" data-scene="none">
   <div class="hero-stage" id="hero-stage">
-    <img class="hero-bg" src="assets/or-pierrier-hero.webp" alt="" width="1080" height="1920" fetchpriority="high">
-    <img class="hero-fg" src="assets/or-pierrier-hero-fg.webp" alt="Malik sur un pierrier de la GTA, la capuche de la Helium UL sur la tête, par-dessus sa casquette" width="1080" height="1920" fetchpriority="high">
+    <video class="hero-bg hero-video" id="hero-video" muted loop playsinline preload="none" poster="assets/or-hero-poster.webp" width="1080" height="1920" aria-label="Vidéo : Malik sur un pierrier de la GTA, la capuche de la Helium UL sur la tête, par-dessus sa casquette">
+      <source src="assets/or-hero.mp4" type="video/mp4" media="(min-width: 901px)">
+      <source src="assets/or-hero-720.mp4" type="video/mp4">
+    </video>
   </div>
+  <button class="hero-vtoggle" id="hero-vtoggle" type="button" aria-pressed="false" aria-label="Mettre la vidéo en pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 5l12 7-12 7z"/></svg></button>
   <h1 class="hero-word" id="hero-word"><span class="sr" id="hero-title">Outdoor Research – Helium UL</span><span class="w-rows" aria-hidden="true"><span class="w-row">Outdoor <span class="w-br">Research <span class="w-dash">–</span></span></span><span class="w-row">Helium <span class="w-size">UL</span></span></span></h1>
   <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -735,3 +738,22 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="app.js"></script>
+<script>
+(() => {
+  const v = document.getElementById('hero-video'), b = document.getElementById('hero-vtoggle');
+  if (!v || !b) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const c = navigator.connection || {};
+  const lite = c.saveData === true || /(^|-)2g$/.test(c.effectiveType || '');
+  if (lite) { b.hidden = true; return; } // data saver or very slow network: keep the still image
+  let userPaused = reduce;
+  const sync = () => { const p = v.paused; b.classList.toggle('is-paused', p); b.setAttribute('aria-pressed', String(p)); b.setAttribute('aria-label', p ? 'Lire la vidéo' : 'Mettre la vidéo en pause'); };
+  const play = () => { if (!userPaused) v.play().catch(sync); };
+  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  b.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play().catch(sync); } else { userPaused = true; v.pause(); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => e.isIntersecting ? play() : v.pause(), { threshold: 0.15 }).observe(v);
+  else play();
+  sync();
+})();
+</script>
+

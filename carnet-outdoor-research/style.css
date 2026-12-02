@@ -1218,3 +1218,13 @@ dialog::backdrop { background: rgba(6, 5, 4, .9); backdrop-filter: blur(14px); }
 }
 .frame-item { pointer-events: none; }
 .frame-item.is-on { pointer-events: auto; }
+
+/* Hero OR: looping video instead of the still + cut-out */
+.hero-or .hero-video { background: #13110f; }
+.hero-vtoggle { position: absolute; z-index: 6; right: max(var(--gutter), env(safe-area-inset-right, 0px)); top: 6.5rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; padding: 0; border: 1px solid rgba(244, 241, 235, .35); border-radius: 50%; background: rgba(var(--scrim), .35); color: rgba(244, 241, 235, .85); cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: border-color .2s, color .2s; }
+.hero-vtoggle:hover, .hero-vtoggle:focus-visible { border-color: var(--glow); color: #fff; }
+.hero-vtoggle svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hero-vtoggle .i-play { display: none; fill: currentColor; stroke: none; }
+.hero-vtoggle.is-paused .i-play { display: block; }
+.hero-vtoggle.is-paused .i-pause { display: none; }
+@media (max-width: 900px) { .hero-vtoggle { top: calc(env(safe-area-inset-top, 0px) + 5.25rem); right: var(--gutter); } }

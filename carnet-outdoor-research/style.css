@@ -1253,3 +1253,4 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .rain-cta .rain-cta-title { color: var(--snow); font-size: 1.12rem; font-weight: 600; line-height: 1.4; }
 .rain-cta-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .5rem; }
 .rain-cta .btn svg .fill { fill: currentColor; stroke: none; }
+.coeur-media.is-pair .pair img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }

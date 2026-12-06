@@ -1153,3 +1153,28 @@ dialog::backdrop { background: rgba(6, 5, 4, .9); backdrop-filter: blur(14px); }
 .author-note strong { color: var(--snow); }
 .author-note a { color: var(--glow); }
 .reel-fallback { background: linear-gradient(rgba(13, 11, 9, .55), rgba(13, 11, 9, .85)), url("assets/r-anterne-1200.webp") center / cover; }
+/* Comparatif en vignettes */
+.mats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.7rem, 1.4vw, 1.1rem); margin: 2rem 0; }
+.mat { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: rgba(13, 11, 9, .6); }
+.mat.is-chosen { border-color: rgba(227, 160, 74, .6); background: linear-gradient(170deg, rgba(227, 160, 74, .14), rgba(13, 11, 9, .6) 55%); }
+.mat-media { display: flex; align-items: center; justify-content: center; height: clamp(200px, 19vw, 260px); padding: 1rem; background: radial-gradient(100% 85% at 50% 30%, #fff 0%, #ece7dc 65%, #ddd6c7 100%); }
+.mat-media img { width: auto; height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.mat-body { display: grid; align-content: start; gap: .55rem; padding: 1rem 1rem 1.2rem; }
+.mat-flag { margin: 0; font: 700 .6rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--glow); }
+.mat h3 { margin: 0; font-size: 1.05rem; line-height: 1.2; text-transform: uppercase; }
+.mat-r { margin: 0; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
+.mat-r span { display: block; font: 700 2.2rem/1 var(--display); letter-spacing: 0; color: var(--snow); }
+.mat.is-chosen .mat-r span { color: var(--glow); }
+.mat dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; padding: .6rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.mat dt { font: 700 .58rem/1.6 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mist); }
+.mat dd { margin: 0; font-size: .9rem; }
+.mat-say { margin: 0; font-size: .88rem; line-height: 1.45; color: var(--mist); }
+.mat.is-chosen .mat-say { color: var(--snow); }
+.mats-credit { font-size: .75rem; color: var(--mist); margin: -1rem 0 2rem; }
+@media (max-width: 1100px) { .mats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .mats { grid-template-columns: minmax(0, 1fr); }
+  .mat { grid-template-rows: none; grid-template-columns: 96px minmax(0, 1fr); }
+  .mat-media { height: auto; padding: .7rem; }
+  .mat-media img { height: auto; max-height: 190px; }
+}

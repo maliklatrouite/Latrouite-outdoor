@@ -1130,3 +1130,21 @@ dialog::backdrop { background: rgba(6, 5, 4, .9); backdrop-filter: blur(14px); }
 .tools-sep { width: 1px; height: 22px; background: var(--line-strong); margin-inline: .15rem; }
 @media (max-width: 700px) { .header-tools { gap: .45rem; } .header-tools .icon-btn { width: 38px; height: 38px; } .tools-sep { display: none; } }
 @media (max-width: 350px) { .social-btn { display: none; } }
+
+/* ===== Hero mobile et tablette : le sac d'abord =====
+   Sur petit écran, la photo est agrandie et cadrée sur le sac (repère : le sac occupe
+   69–90 % de la largeur et 56–83 % de la hauteur de bd-crete.webp), sous le titre,
+   et le haut de la photo s'efface pour que le titre reste lisible. */
+@media (max-width: 900px) {
+  .hero { height: max(100svh, 1180px); }
+  .hero-stage { width: 110cqw; height: calc(110cqw * 1599 / 1200); left: -20cqw; right: auto; top: -30cqw; }
+  .hero-bag { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3; pointer-events: none; }
+  .hero-bg, .hero-fg, .hero-bag { object-position: 50% 50%; }
+  .hero-bg { -webkit-mask-image: linear-gradient(to bottom, transparent 26%, #000 47%, #000 76%, transparent 96%); mask-image: linear-gradient(to bottom, transparent 26%, #000 47%, #000 76%, transparent 96%); }
+  .hero-scrim { background: linear-gradient(to top, rgba(var(--scrim), .98) 0%, rgba(var(--scrim), .93) 36%, rgba(var(--scrim), 0) 44%), linear-gradient(to bottom, rgba(var(--scrim), .6), rgba(var(--scrim), 0) 12%); }
+}
+@media (max-width: 700px) {
+  .hero { height: max(100svh, 1120px); }
+  .hero-stage { width: 178cqw; height: calc(178cqw * 1599 / 1200); left: -70cqw; top: -42cqw; }
+  .hero-scrim { background: linear-gradient(to top, rgba(var(--scrim), .98) 0%, rgba(var(--scrim), .93) 40%, rgba(var(--scrim), 0) 46%), linear-gradient(to bottom, rgba(var(--scrim), .6), rgba(var(--scrim), 0) 12%); }
+}

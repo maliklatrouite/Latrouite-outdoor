@@ -1259,3 +1259,6 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .vigil.is-text { grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, 3vw, 1.8rem); }
 .vigil.is-text .vigil-num { position: static; }
 @media (max-width: 900px) { .vigil.is-text { grid-template-columns: minmax(0, 1fr); } }
+
+/* Hero sans signature : le chapeau garde de l’air au-dessus du bandeau de chiffres (plus haut ici à cause de la note) */
+@media (min-width: 901px) { .hero-or .hero-content { bottom: 150px; } }

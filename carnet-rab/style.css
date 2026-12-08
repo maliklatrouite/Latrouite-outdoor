@@ -1181,3 +1181,7 @@ dialog::backdrop { background: rgba(6, 5, 4, .9); backdrop-filter: blur(14px); }
 .context-photo.is-tall { max-width: 380px; justify-self: center; }
 .context-photo.is-tall button { aspect-ratio: 3 / 4; }
 .context-photo.is-tall img { object-position: 50% 62%; }
+@media (max-width: 900px) {
+  .author-portrait { aspect-ratio: 1 / 1; max-width: 420px; }
+  .author-portrait .portrait-alpi { object-position: 50% 46%; }
+}

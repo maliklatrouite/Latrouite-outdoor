@@ -1293,8 +1293,6 @@ html.head-on-dark .site-header.is-scrolled .main-nav a.is-active, html.head-on-d
 .update.is-dark { background: linear-gradient(180deg, #120e0a 0%, #120e0a 100%); padding-block: clamp(1rem, 3vw, 2rem) clamp(2rem, 4vw, 3rem); }
 .update-card { max-width: 52rem; padding: clamp(1.4rem, 3vw, 2.4rem); border: 1px solid var(--line); border-left: 3px solid var(--glow); border-radius: 14px; background: rgba(244, 241, 235, .04); }
 .aside-note { margin-top: 1.2rem; font-size: .95rem; color: var(--mist); font-style: italic; }
-#hoody .spec-trio { margin-top: 1.4rem; }
-#hoody .spec-trio > div { background: var(--ink-2); }
 .compare-outro { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
 .duel-media img { max-height: 100%; }
 /* Hero en vidéo (demande de Malik) : lui qui marche, capuche sur la casquette ; le titre passe devant */

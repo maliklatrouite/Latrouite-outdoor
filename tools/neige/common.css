@@ -1,0 +1,7 @@
+/* Éléments posés sur une photo : ils restent sombres et lisibles */
+.pin { background: rgba(20, 17, 14, .62); color: #f4f1eb; border-color: #f4f1eb; }
+.oc-state { background: rgba(20, 17, 14, .78); color: #f4f1eb; }
+.vigil-num { color: #fff; }
+body::after { opacity: .025; }
+.brand img, .footer-brand img { filter: brightness(0) saturate(100%); opacity: .9; }
+.hero-photo-label { color: rgba(var(--ink-rgb), .7); }

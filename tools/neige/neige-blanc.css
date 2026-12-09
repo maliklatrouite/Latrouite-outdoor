@@ -1,0 +1,15 @@
+/* ===== Neige, fond blanc (décision de Malik, 9 déc. 2026) =====
+   Même typo et mêmes encres que Neige v2, mais le fond de page passe au blanc pur.
+   Le papier chaud #f7f4ee ne sert plus que de surface aux cartes, pour qu'elles se détachent du blanc.
+   À placer après carnet-extra2.css et avant contraste.css. */
+:root { --ink-1: #ffffff; --ink-2: #f7f4ee; --scrim: 255, 255, 255; --paper-2: #f7f4ee; }
+.journey, .j-umber, .j-stone, .j-ochre, .j-rust, .j-dusk { background: #ffffff; }
+.hero { background: #ffffff; }
+.sec-photo::after { background: linear-gradient(90deg, rgba(255, 255, 255, .86) 0%, rgba(255, 255, 255, .58) 32%, rgba(255, 255, 255, .14) 62%, rgba(255, 255, 255, 0) 100%); }
+.has-photo .sec-head h2, .has-photo .section-intro, .has-photo .eyebrow { text-shadow: 0 0 22px rgba(255, 255, 255, .92), 0 0 2px rgba(255, 255, 255, .7); }
+.contact::before { background: radial-gradient(55% 60% at 50% 50%, rgba(255, 255, 255, .88), rgba(255, 255, 255, .38) 100%), linear-gradient(to bottom, #ffffff, transparent 22%, transparent 78%, #ffffff); }
+.mobile-menu { background: rgba(255, 255, 255, .97); }
+.has-photo .duel-col, .has-photo .fit-no, .has-photo .weigh { background: rgba(255, 255, 255, .86); }
+@media (max-width: 700px) {
+  .sec-photo::after { background: rgba(255, 255, 255, .5); }
+}

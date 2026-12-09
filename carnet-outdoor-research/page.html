@@ -1,13 +1,13 @@
 <title>Outdoor Research – Helium UL · Carnet d’Endurance</title>
-<meta name="claude:search" content="Article de blog outdoor qui teste une veste de pluie ultralégère face à une veste concurrente, au fil d'une longue traversée des Alpes. On y lit un retour terrain détaillé avec photos, vidéos, points forts et comparaison. Mise en page sombre façon magazine, grand titre sur vidéo, chiffres clés.">
+<meta name="claude:search" content="Article de blog outdoor qui teste une veste de pluie ultralégère face à une veste concurrente, au fil d'une longue traversée des Alpes. On y lit un retour terrain détaillé avec photos, vidéos, points forts et comparaison. Mise en page claire façon carnet sur fond blanc, grand titre sur la vidéo de la veste portée, photos en fondu et deux bandes sombres pour le contraste.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Le test de la veste de pluie Outdoor Research Helium UL par Malik : 162 g, portée sur les 644 km de la Grande Traversée des Alpes et comparée avant le départ à la The North Face Summit Superior FutureLight.">
-<meta name="theme-color" content="#0f0d0b">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 
 <a class="skip" href="#article">Aller au test</a>
 
@@ -166,7 +166,7 @@
 
   <!-- RESUME -->
   <section class="chapter resume has-photo" id="resume" data-title="En résumé" data-scene="umber">
-    <div class="sec-photo" data-photo="ciel" aria-hidden="true"><img src="assets/j-ciel.webp" srcset="assets/j-ciel-960.webp 960w, assets/j-ciel.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+    <div class="sec-photo" data-photo="ciel" aria-hidden="true"><img src="assets/l-ciel.webp" srcset="assets/l-ciel-960.webp 960w, assets/l-ciel.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <div class="resume-card" data-reveal>
         <div class="resume-main">
@@ -313,7 +313,7 @@
 
   <!-- COMPARAISON -->
   <section class="chapter compare has-photo" id="comparaison" data-title="Face à la concurrence" data-scene="umber">
-    <div class="sec-photo" data-photo="nuages" aria-hidden="true"><img src="assets/j-nuages.webp" srcset="assets/j-nuages-960.webp 960w, assets/j-nuages.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+    <div class="sec-photo" data-photo="nuages" aria-hidden="true"><img src="assets/l-nuages.webp" srcset="assets/l-nuages-960.webp 960w, assets/l-nuages.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow">Positionnement</p>
@@ -414,7 +414,7 @@
   </section>
 
   <!-- LIMITES : CE QUE LA TNF FAIT MIEUX -->
-  <section class="chapter limits" data-pinboard id="limites" data-title="Ce que la TNF fait mieux" data-scene="rust">
+  <section class="chapter limits is-dark" data-pinboard id="limites" data-title="Ce que la TNF fait mieux" data-scene="rust">
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow eyebrow-warn">Le revers de la médaille</p>
@@ -519,7 +519,7 @@
 
   <!-- POUR QUI -->
   <section class="chapter fit has-photo" id="pour-qui" data-title="Pour qui ?" data-scene="umber">
-    <div class="sec-photo" data-photo="foret" aria-hidden="true"><img src="assets/j-foret.webp" srcset="assets/j-foret-960.webp 960w, assets/j-foret.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+    <div class="sec-photo" data-photo="foret" aria-hidden="true"><img src="assets/l-foret.webp" srcset="assets/l-foret-960.webp 960w, assets/l-foret.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow">Le bon profil</p>
@@ -541,7 +541,7 @@
   </section>
 
   <!-- BILAN -->
-  <section class="chapter verdict" id="bilan" data-title="Le bilan" data-scene="dusk">
+  <section class="chapter verdict is-dark" id="bilan" data-title="Le bilan" data-scene="dusk">
     <div class="wrap verdict-grid">
       <div class="verdict-copy">
       <header class="sec-head">
@@ -644,7 +644,7 @@
 
 <!-- ============ CONTACT ============ -->
 <section class="contact" id="contact" data-title="Contact" data-scene="none">
-  <img class="contact-bg" src="assets/j-sommet.webp" alt="" loading="lazy" data-speed="-8">
+  <img class="contact-bg" src="assets/l-sommet.webp" alt="" loading="lazy" data-speed="-8">
   <div class="wrap contact-inner">
     <p class="eyebrow">Du côté des marques</p>
     <h2>Du matos à me faire <span>essayer ?</span></h2>
@@ -751,5 +751,21 @@
   sync();
 })();
 </script>
-
-
+<script>
+/* Bandes sombres : l'en-tête et le sommaire passent en clair quand on traverse une bande sombre */
+(() => {
+  const dark = document.querySelectorAll('.is-dark');
+  if (!dark.length || !('IntersectionObserver' in window)) return;
+  const on = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) on.add(e.target); else on.delete(e.target); });
+    document.documentElement.classList.toggle('on-dark', on.size > 0);
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  dark.forEach((s) => io.observe(s));
+  const top = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('head-dark', e.isIntersecting));
+    document.documentElement.classList.toggle('head-on-dark', [...dark].some((s) => s.classList.contains('head-dark')));
+  }, { rootMargin: '0px 0px -92% 0px' });
+  dark.forEach((s) => top.observe(s));
+})();
+</script>

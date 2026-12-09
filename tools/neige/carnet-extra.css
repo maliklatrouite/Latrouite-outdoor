@@ -1,0 +1,17 @@
+/* ===== Fonds photo bien présents, fondus dans le papier ===== */
+.sec-photo { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .6) 10%, #000 24%, #000 76%, rgba(0, 0, 0, .6) 90%, transparent 100%);
+                     mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, .6) 10%, #000 24%, #000 76%, rgba(0, 0, 0, .6) 90%, transparent 100%); }
+.sec-photo img, .sec-photo[data-photo] img { opacity: .9; filter: saturate(.92) brightness(1.04) contrast(.97); }
+/* un voile de papier côté texte, la photo respire à droite */
+.sec-photo::after { background: linear-gradient(90deg, rgba(247, 244, 238, .82) 0%, rgba(247, 244, 238, .55) 32%, rgba(247, 244, 238, .12) 62%, rgba(247, 244, 238, 0) 100%); }
+.has-photo .sec-head h2, .has-photo .section-intro, .has-photo .eyebrow { text-shadow: 0 0 22px rgba(247, 244, 238, .9), 0 0 2px rgba(247, 244, 238, .6); }
+/* cartes posées sur la photo : papier légèrement givré */
+.has-photo .duel-col, .has-photo .fit-no, .has-photo .weigh { background: rgba(255, 255, 255, .84); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.has-photo .resume-card, .has-photo .fit-yes { box-shadow: 0 40px 80px -40px rgba(40, 30, 20, .45); }
+/* contact : la photo du glacier à découvert */
+.contact-bg { filter: saturate(.95) brightness(1.04); opacity: 1; }
+.contact::before { background: radial-gradient(55% 60% at 50% 50%, rgba(247, 244, 238, .86), rgba(247, 244, 238, .35) 100%), linear-gradient(to bottom, #f7f4ee, transparent 22%, transparent 78%, #f7f4ee); }
+@media (max-width: 700px) {
+  .sec-photo img, .sec-photo[data-photo] img { opacity: .75; }
+  .sec-photo::after { background: rgba(247, 244, 238, .45); }
+}

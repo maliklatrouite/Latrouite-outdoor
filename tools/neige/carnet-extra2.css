@@ -1,0 +1,5 @@
+/* photos claires (versions éclaircies des photos du stage) */
+.sec-photo img, .sec-photo[data-photo] img { opacity: .95; filter: none; }
+/* texte plus foncé sur les photos */
+.has-photo .section-intro, .has-photo .compare-intro p, .has-photo .duel-note { color: #3a332c; }
+.has-photo .compare-intro strong { color: #1c1814; }

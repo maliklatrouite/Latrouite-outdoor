@@ -1,0 +1,35 @@
+:root {
+  --ink-rgb: 28, 24, 20;
+  --ink-0: #ffffff; --ink-1: #f7f4ee;
+  --ink-2: rgba(255, 255, 255, .72); --ink-3: rgba(28, 24, 20, .06);
+  --snow: #1c1814; --mist: #6b6259;
+  --line: rgba(28, 24, 20, .11); --line-strong: rgba(28, 24, 20, .22);
+  --glow: #a85f17; --glow-soft: rgba(168, 95, 23, .1);
+  --moss: #5c7a3a; --ember: #c4471d;
+  --paper: #ffffff; --paper-2: #f3eee5;
+  --scrim: 247, 244, 238;
+  color-scheme: light;
+}
+/* Hero : la photo garde sa lumière et se fond dans le papier à gauche */
+.hero { background: radial-gradient(60% 75% at 72% 42%, #ffffff 0%, #f5f1ea 62%, #efe9df 100%); }
+.hero::before { background: linear-gradient(to bottom, rgba(var(--scrim), .3), rgba(var(--scrim), 0) 30%); }
+.hero-bg { filter: brightness(1.04) saturate(.95) contrast(1.02); }
+.hero-fg { filter: none; }
+.w-row, .hero-word.is-split .ch { background: linear-gradient(180deg, #1c1814 0%, #2b241d 60%, rgba(28, 24, 20, .8) 100%); -webkit-background-clip: text; background-clip: text; }
+.hero-scrim { background: linear-gradient(to top, rgba(var(--scrim), .98) 0%, rgba(var(--scrim), .82) 18%, rgba(var(--scrim), 0) 50%), radial-gradient(55% 50% at 0% 85%, rgba(var(--scrim), .75), rgba(var(--scrim), 0) 75%), linear-gradient(to bottom, rgba(var(--scrim), .55), rgba(var(--scrim), 0) 16%); }
+.stats-glow { box-shadow: 0 0 14px rgba(168, 95, 23, .35); }
+/* Fonds de chapitre : des teintes de neige, de pierre et d'aube */
+.journey { background: #f7f4ee; }
+.j-umber { background: radial-gradient(70% 55% at 80% 16%, rgba(214, 150, 70, .12), transparent 70%), linear-gradient(180deg, #f8f5ef 0%, #f4f0e8 100%); }
+.j-stone { background: radial-gradient(80% 60% at 18% 82%, rgba(120, 130, 140, .07), transparent 70%), linear-gradient(180deg, #f3f2ee 0%, #eeece6 100%); }
+.j-ochre { background: radial-gradient(65% 55% at 24% 28%, rgba(214, 150, 70, .16), transparent 70%), radial-gradient(60% 50% at 86% 86%, rgba(196, 71, 29, .05), transparent 70%), #f9f2e6; }
+.j-rust { background: radial-gradient(60% 50% at 82% 72%, rgba(196, 71, 29, .09), transparent 70%), linear-gradient(180deg, #f9f1ea 0%, #f6ece4 100%); }
+.j-dusk { background: radial-gradient(100% 60% at 50% 108%, rgba(214, 150, 70, .22), transparent 65%), linear-gradient(180deg, #f7f3ec 0%, #f6ecdd 100%); }
+/* Photos de section : lavées, comme vues à travers la brume */
+.sec-photo img, .sec-photo[data-photo] img { opacity: .2; filter: saturate(.75) brightness(1.1); }
+.sec-photo::after { background: radial-gradient(95% 70% at 50% 50%, transparent 40%, rgba(247, 244, 238, .7) 100%); }
+.contact-bg { filter: blur(2px) saturate(.7) brightness(1.15); opacity: .55; }
+/* Cartes */
+.resume-card, .thanks-card, .figure-plate { border: 1px solid rgba(28, 24, 20, .08); }
+.vcard { box-shadow: 0 24px 50px -30px rgba(70, 52, 34, .35), 0 0 0 1px rgba(28, 24, 20, .06); }
+.mobile-menu { background: rgba(247, 244, 238, .97); }

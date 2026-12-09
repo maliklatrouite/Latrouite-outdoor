@@ -1,0 +1,47 @@
+/* ===== Bandeaux sombres : de temps en temps, une section de nuit pour le contraste ===== */
+.is-dark {
+  --ink-rgb: 244, 241, 235;
+  --ink-0: #0a0908; --snow: #f4f1eb; --mist: #b3aa9f;
+  --ink-2: rgba(244, 241, 235, .05); --ink-3: rgba(244, 241, 235, .09);
+  --line: rgba(244, 241, 235, .14); --line-strong: rgba(244, 241, 235, .28);
+  --glow: #e3a04a; --glow-soft: rgba(227, 160, 74, .14);
+  --ember: #ec7a35; --moss: #f1dcb5;
+  color: var(--snow); color-scheme: dark;
+  background: radial-gradient(60% 50% at 82% 72%, rgba(236, 122, 53, .14), transparent 70%), linear-gradient(180deg, #1b140e 0%, #140f0b 100%);
+}
+.verdict.is-dark { background: radial-gradient(70% 55% at 80% 20%, rgba(227, 160, 74, .12), transparent 70%), linear-gradient(180deg, #17120d 0%, #120e0a 100%); }
+.thanks.is-dark { background: radial-gradient(100% 60% at 50% 110%, rgba(227, 160, 74, .26), transparent 65%), linear-gradient(180deg, #120e0a 0%, #1c130b 100%); padding-bottom: clamp(6rem, 11vw, 10rem); }
+.verdict.is-dark { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.thanks.is-dark { padding-top: clamp(2rem, 4vw, 3rem); }
+/* le grain du papier disparaît sous la nuit, un léger grain clair le remplace */
+.is-dark .sec-head h2, .is-dark h3 { color: var(--snow); }
+.is-dark .eyebrow-warn { color: var(--ember); }
+.is-dark .limits-intro, .is-dark .verdict-copy > p, .is-dark .verdict-solo > p:not(.verdict-lead) { color: var(--mist); }
+.is-dark .verdict-copy > p strong, .is-dark .verdict-solo > p strong { color: var(--snow); }
+.is-dark .verdict-lead { color: var(--snow); }
+.is-dark .verdict-lead strong { color: var(--glow); }
+.is-dark .vigil { background: linear-gradient(120deg, rgba(236, 122, 53, .12), rgba(13, 11, 9, .55) 55%); border-color: rgba(236, 122, 53, .45); }
+.is-dark .vigil-copy > p:not(.eyebrow):not(.advice) { color: var(--mist); }
+.is-dark .advice { background: rgba(236, 122, 53, .1); color: var(--snow); border-color: rgba(236, 122, 53, .4); }
+.is-dark .pin-note { background: rgba(13, 11, 9, .86); color: var(--snow); }
+.is-dark .pin-note p { color: rgba(244, 241, 235, .86); }
+.is-dark .stamp::before { border-color: rgba(227, 160, 74, .45); }
+.is-dark .vs-frame { box-shadow: 0 70px 130px -50px rgba(0, 0, 0, 1); }
+.is-dark .verdict-scene::after { background: linear-gradient(to top, rgba(10, 9, 8, .75), transparent 30%); }
+.is-dark .verdict-scene figcaption { color: rgba(244, 241, 235, .88); }
+.is-dark .board-view figcaption, .is-dark .vigil-media + figcaption { color: var(--mist); }
+.is-dark .thanks-card { box-shadow: 0 60px 120px -50px rgba(0, 0, 0, .9); }
+.is-dark ::selection { background: var(--glow); color: #0a0908; }
+/* l'en-tête et le sommaire suivent : clairs sur la nuit */
+.site-header, .site-header .brand img, .toc-rail a, .toc-rail ol { transition: background .5s var(--ease), color .5s var(--ease), filter .5s var(--ease), border-color .5s var(--ease); }
+html.head-on-dark .site-header.is-scrolled { background: rgba(20, 16, 12, .78); color: #f4f1eb; }
+html.head-on-dark .site-header.is-scrolled .brand img { filter: none; opacity: 1; }
+html.head-on-dark .site-header.is-scrolled .icon-btn { background: rgba(244, 241, 235, .06); border-color: rgba(244, 241, 235, .14); }
+html.head-on-dark .site-header.is-scrolled .main-nav a { color: rgba(244, 241, 235, .85); }
+html.on-dark .toc-rail ol { border-color: rgba(244, 241, 235, .14); }
+html.on-dark .toc-rail a { color: rgba(244, 241, 235, .5); }
+html.on-dark .toc-rail a:hover, html.on-dark .toc-rail a.is-active { color: #f4f1eb; }
+html.on-dark .toc-rail a::before, html.on-dark .toc-title { color: #e3a04a; }
+html.on-dark .back-top { background: rgba(24, 21, 18, .85); color: #f4f1eb; }
+html.head-on-dark .site-header.is-scrolled { --snow: #f4f1eb; --line: rgba(244, 241, 235, .14); --line-strong: rgba(244, 241, 235, .28); }
+html.head-on-dark .site-header.is-scrolled .main-nav a.is-active, html.head-on-dark .site-header.is-scrolled .main-nav a:hover { color: #fff; }

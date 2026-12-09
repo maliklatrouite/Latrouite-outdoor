@@ -1,12 +1,13 @@
 <title>Black Diamond – Speed Zip 33 · Carnet d’Endurance</title>
+<meta name="claude:search" content="Article de blog outdoor qui teste un sac à dos d'alpinisme pendant un stage d'initiation en haute montagne. Retour terrain détaillé avec photos, points forts, points à surveiller et comparaison avec d'autres sacs. Mise en page claire façon carnet sur fond blanc, grand titre sur la photo du produit, photos de montagne en fondu et deux bandes sombres pour le contraste.">
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Le test du Black Diamond Speed Zip 33 par Malik : un sac d’alpinisme de 33 L pour 990 g, éprouvé pendant un stage d’initiation de 3 jours dans le massif des Écrins.">
-<meta name="theme-color" content="#0f0d0b">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 
 <a class="skip" href="#article">Aller au test</a>
 
@@ -153,7 +154,7 @@
 
   <!-- RESUME -->
   <section class="chapter resume has-photo" id="resume" data-title="En résumé" data-scene="umber">
-    <div class="sec-photo" data-photo="glacier" aria-hidden="true"><img src="assets/j-glacier.webp" srcset="assets/j-glacier-960.webp 960w, assets/j-glacier.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+    <div class="sec-photo" data-photo="glacier" aria-hidden="true"><img src="assets/l-glacier.webp" srcset="assets/l-glacier-960.webp 960w, assets/l-glacier.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <div class="resume-card" data-reveal>
         <div class="resume-main">
@@ -268,7 +269,7 @@
 
   <!-- COMPARAISON -->
   <section class="chapter compare has-photo" id="comparaison" data-title="Face à la concurrence" data-scene="umber">
-    <div class="sec-photo" data-photo="dome" aria-hidden="true"><img src="assets/j-dome.webp" srcset="assets/j-dome-960.webp 960w, assets/j-dome.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+    <div class="sec-photo" data-photo="dome" aria-hidden="true"><img src="assets/l-dome.webp" srcset="assets/l-dome-960.webp 960w, assets/l-dome.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow">Positionnement</p>
@@ -377,7 +378,7 @@
   </section>
 
   <!-- LIMITES -->
-  <section class="chapter limits" data-pinboard id="limites" data-title="Ce que j’ai moins aimé" data-scene="rust">
+  <section class="chapter limits is-dark" data-pinboard id="limites" data-title="Ce que j’ai moins aimé" data-scene="rust">
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow eyebrow-warn">Les points faibles</p>
@@ -464,7 +465,7 @@
 
   <!-- POUR QUI -->
   <section class="chapter fit has-photo" id="pour-qui" data-title="Pour qui ?" data-scene="umber">
-    <div class="sec-photo" data-photo="montee" aria-hidden="true"><img src="assets/j-montee.webp" srcset="assets/j-montee-960.webp 960w, assets/j-montee.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+    <div class="sec-photo" data-photo="montee" aria-hidden="true"><img src="assets/l-montee.webp" srcset="assets/l-montee-960.webp 960w, assets/l-montee.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <header class="sec-head">
         <p class="eyebrow">Le bon profil</p>
@@ -486,7 +487,7 @@
   </section>
 
   <!-- BILAN -->
-  <section class="chapter verdict" id="bilan" data-title="Le bilan" data-scene="dusk">
+  <section class="chapter verdict is-dark" id="bilan" data-title="Le bilan" data-scene="dusk">
     <div class="wrap verdict-grid">
       <div class="verdict-copy">
       <header class="sec-head">
@@ -512,7 +513,7 @@
   </section>
 
   <!-- MERCI -->
-  <section class="chapter thanks" id="merci" data-title="Merci à Monsieur Matos" data-scene="dusk">
+  <section class="chapter thanks is-dark" id="merci" data-title="Merci à Monsieur Matos" data-scene="dusk">
     <div class="wrap">
       <div class="thanks-card" data-reveal>
         <a class="thanks-logo" href="https://www.monsieurmatos.com/" target="_blank" rel="noopener noreferrer"><img src="assets/monsieur-matos.webp" alt="Logo de Monsieur Matos" width="360" height="324" loading="lazy" decoding="async"></a>
@@ -679,4 +680,21 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="app.js"></script>
-
+<script>
+/* Bandes sombres : l'en-tête et le sommaire passent en clair quand on traverse une bande sombre */
+(() => {
+  const dark = document.querySelectorAll('.is-dark');
+  if (!dark.length || !('IntersectionObserver' in window)) return;
+  const on = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) on.add(e.target); else on.delete(e.target); });
+    document.documentElement.classList.toggle('on-dark', on.size > 0);
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  dark.forEach((s) => io.observe(s));
+  const top = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('head-dark', e.isIntersecting));
+    document.documentElement.classList.toggle('head-on-dark', [...dark].some((s) => s.classList.contains('head-dark')));
+  }, { rootMargin: '0px 0px -92% 0px' });
+  dark.forEach((s) => top.observe(s));
+})();
+</script>

@@ -1,0 +1,5 @@
+/* Hero mobile : on reprend le voile d'origine de la fiche (le produit reste net) */
+@media (max-width: 700px) {
+  .hero-scrim { background: linear-gradient(to top, rgba(var(--scrim), .98) 0%, rgba(var(--scrim), .86) 34%, rgba(var(--scrim), 0) 60%), linear-gradient(to bottom, rgba(var(--scrim), .5), rgba(var(--scrim), 0) 14%); }
+}
+.is-dark .rain-cta { background: rgba(244, 241, 235, .05); }

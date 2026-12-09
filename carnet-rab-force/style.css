@@ -1327,3 +1327,5 @@ html.head-on-dark .site-header.is-scrolled .main-nav a.is-active, html.head-on-d
 /* Vidéo du panorama (section hoody ou tee-shirt) */
 .ctx-video { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px; box-shadow: 0 50px 100px -50px rgba(70, 52, 34, .3); background: #e9e4da; }
 .ctx-video video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+/* « Trop chaud » sans photo (Malik n'aimait pas celle du logo) */
+.vigil-solo { grid-template-columns: minmax(0, 1fr); margin-bottom: clamp(1rem, 2vw, 1.5rem); }

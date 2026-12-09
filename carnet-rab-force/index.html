@@ -242,7 +242,7 @@
         </dl>
         <p class="aside-note">À nuancer : je ne suis pas du tout sensible aux coups de soleil, j’en attrape très rarement. Mais le principe fonctionne à merveille.</p>
       </div>
-      <figure class="photo-card context-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/f-pano.webp" data-caption="Hoody, casquette et lunettes : mon trio anti-soleil." aria-label="Agrandir : Hoody, casquette et lunettes, mon trio anti-soleil."><img src="assets/f-pano.webp" alt="Malik sur un rocher face aux montagnes, capuche du Rab Force relevée sur sa casquette, lunettes de soleil sur le nez." width="1170" height="2080" loading="lazy" srcset="assets/f-pano-600.webp 600w, assets/f-pano.webp 1170w" sizes="(max-width: 900px) 92vw, 40vw" decoding="async"></button><figcaption>Hoody, casquette et lunettes : mon trio anti-soleil.</figcaption></figure>
+      <figure class="photo-card context-photo" data-reveal><div class="ctx-video"><video src="assets/rab-panorama.mp4" poster="assets/rab-panorama-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Malik, de dos sur un rocher face au panorama, en Rab Force capuche relevée, puis se retourne vers la caméra."></video></div><figcaption>Hoody, casquette et lunettes : mon trio anti-soleil.</figcaption></figure>
     </div>
   </section>
 
@@ -677,9 +677,9 @@
   }, { rootMargin: '0px 0px -92% 0px' });
   dark.forEach((s) => top.observe(s));
 })();
-/* Vidéos du face-à-face : en boucle, muettes, en pause hors écran ou si l'on réduit les animations */
+/* Vidéos en boucle : en boucle, muettes, en pause hors écran ou si l'on réduit les animations */
 (() => {
-  const vids = document.querySelectorAll('.duel-video video');
+  const vids = document.querySelectorAll('.duel-video video, .ctx-video video');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   vids.forEach((v) => { v.muted = true; if (still) { v.removeAttribute('autoplay'); v.pause(); } });
   if (still || !('IntersectionObserver' in window)) return;

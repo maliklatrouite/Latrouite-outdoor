@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="about.css?v=2">
+<link rel="stylesheet" href="about.css?v=6">
 
 <a class="skip" href="#article">Aller au contenu</a>
 
@@ -89,7 +89,7 @@
       <li><a href="#matos">Ma philosophie matos</a></li>
       <li><a href="#nuance">Ma recherche de nuance</a></li>
       <li><a href="#independance">Ma démarche indépendante</a></li>
-      <li><a href="#mes-tests">Mes tests</a></li>
+      <li><a href="#mes-tests">Mes tests matos</a></li>
     </ol>
   </nav>
 
@@ -98,6 +98,21 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
   </button>
   <div class="toc-sheet" id="toc-sheet" hidden></div>
+
+  <!-- SOMMAIRE -->
+  <nav class="about-toc wrap" aria-labelledby="about-toc-title">
+    <p class="eyebrow" id="about-toc-title">Sommaire</p>
+    <ol>
+        <li><a href="#racines"><span>01</span>Mes racines</a></li>
+        <li><a href="#parcours"><span>02</span>Mon parcours</a></li>
+        <li><a href="#sport"><span>03</span>Ma relation au sport</a></li>
+        <li><a href="#performance"><span>04</span>Ma relation à la performance</a></li>
+        <li><a href="#matos"><span>05</span>Ma philosophie matos</a></li>
+        <li><a href="#nuance"><span>06</span>Ma recherche de nuance</a></li>
+        <li><a href="#independance"><span>07</span>Ma démarche indépendante</a></li>
+        <li><a href="#mes-tests"><span>08</span>Mes tests matos</a></li>
+    </ol>
+  </nav>
 
   <!-- RACINES -->
   <section class="chapter about-chapter" id="racines" data-title="Mes racines">
@@ -116,9 +131,8 @@
 
   <!-- PARCOURS -->
   <section class="chapter about-chapter" id="parcours" data-title="Mon parcours">
-    <div class="wrap context-grid about-flip">
-      <figure class="photo-card context-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/gta-paysage.webp" data-caption="Sur les sentiers de la Grande Traversée des Alpes." aria-label="Agrandir : sur les sentiers de la Grande Traversée des Alpes."><img src="assets/gta-paysage.webp" alt="Malik qui avance sur un sentier fleuri, au pied d’une grande paroi, sous un ciel bleu." width="900" height="1600" loading="lazy" decoding="async"></button><figcaption>Sur les sentiers de la Grande Traversée des Alpes.</figcaption></figure>
-      <div class="context-copy">
+    <div class="wrap">
+      <div class="about-text">
         <header class="sec-head">
           <p class="eyebrow"><span class="ch-num">02</span>De la fac aux sommets</p>
           <h2>Mon parcours</h2>
@@ -127,34 +141,46 @@
         <p>Plus qu’une pratique, c’est devenu une manière de comprendre le corps, le mouvement, l’effort et leurs contraintes, autant dans l’action que dans l’analyse.</p>
         <p>Depuis, je navigue entre la route et la montagne : du 10 km sur le bitume aux treks itinérants, en passant par les trails longs et le terrain alpin. Que ce soit des aventures partagées avec les copains ou en solo comme ma Grande Traversée des Alpes, <strong>j’y vois une façon de vivre plus fort, plus intensément.</strong></p>
       </div>
+      <div class="mosaic mosaic-strip">
+        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/duo-10km.webp" data-caption="Sur la route : course bouclée, et un ami à mes côtés." aria-label="Agrandir : Malik et un ami, dossards sur le ventre, tout sourire au bord d’une piste d’athlétisme."><img src="assets/duo-10km.webp" alt="Malik et un ami, dossards sur le ventre, tout sourire au bord d’une piste d’athlétisme." width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>Sur la route : course bouclée, et un ami à mes côtés.</figcaption></figure>
+        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/trail-automne.webp" data-caption="En trail : l’automne, les feuilles mortes et encore quelques kilomètres." aria-label="Agrandir : Malik qui court sur un sentier couvert de feuilles d’automne, dans une forêt jaune et orange, à côté d’un autre coureur."><img src="assets/trail-automne.webp" alt="Malik qui court sur un sentier couvert de feuilles d’automne, dans une forêt jaune et orange, à côté d’un autre coureur." width="933" height="1400" loading="lazy" decoding="async"></button><figcaption>En trail : l’automne, les feuilles mortes et encore quelques kilomètres.</figcaption></figure>
+        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/glacier.webp" data-caption="En alpinisme : crampons aux pieds, piolet en main, et visiblement heureux d’être là." aria-label="Agrandir : Malik en veste rouge et casque orange, piolet planté dans la glace, qui sourit à l’objectif, suivi de sa cordée."><img src="assets/glacier.webp" alt="Malik en veste rouge et casque orange, piolet planté dans la glace, qui sourit à l’objectif, suivi de sa cordée." width="647" height="1400" loading="lazy" decoding="async"></button><figcaption>En alpinisme : crampons aux pieds, piolet en main, et visiblement heureux d’être là.</figcaption></figure>
+        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/gta-paysage.webp" data-caption="En itinérance : 644 km sur la GTA." aria-label="Agrandir : Malik qui avance sur un sentier fleuri, au pied d’une grande paroi, sous un ciel bleu."><img src="assets/gta-paysage.webp" alt="Malik qui avance sur un sentier fleuri, au pied d’une grande paroi, sous un ciel bleu." width="900" height="1600" loading="lazy" decoding="async"></button><figcaption>En itinérance : 644 km sur la GTA.</figcaption></figure>
+      </div>
     </div>
   </section>
 
   <!-- SPORT -->
   <section class="chapter about-chapter" id="sport" data-title="Ma relation au sport">
     <div class="wrap">
-      <div class="context-grid">
-        <div class="context-copy">
-          <header class="sec-head">
-            <p class="eyebrow"><span class="ch-num">03</span>Ce qui me fait avancer</p>
-            <h2>Ma relation au sport</h2>
-          </header>
-          <p class="context-lead">Pour moi, c’est d’abord une façon de ralentir.</p>
-          <p>Prendre du temps pour moi, me recentrer, dans un monde où tout va vite et où on finit par s’oublier. C’est aussi aller chercher la difficulté volontairement : me retrouver seul face à l’effort, me tester, mieux me connaître, repousser un peu mes limites.</p>
-          <p>C’est exactement ce qui m’a poussé à partir sur la Grande Traversée des Alpes en solo et en autonomie : <strong>apprendre à lutter contre mon envie de tout contrôler, apprendre à lâcher prise.</strong></p>
-        </div>
-        <figure class="photo-card context-photo photo-land" data-reveal><button class="zoomable" type="button" data-zoom="assets/carte-gta.webp" data-caption="Il y en a qui regardent la télé en mangeant. Moi, c’est la Grande Traversée des Alpes." aria-label="Agrandir : la carte de la GTA sur la table."><img src="assets/carte-gta.webp" alt="La carte de la Grande Traversée des Alpes, du Léman à Nice, étalée sur toute la longueur de la table de la salle à manger." width="1400" height="1235" loading="lazy" decoding="async"></button><figcaption>Il y en a qui regardent la télé en mangeant. Moi, c’est la Grande Traversée des Alpes.</figcaption></figure>
+      <div class="about-text">
+        <header class="sec-head">
+          <p class="eyebrow"><span class="ch-num">03</span>Ce qui me fait avancer</p>
+          <h2>Ma relation au sport</h2>
+        </header>
+        <p class="context-lead">Pour moi, c’est d’abord une façon de ralentir.</p>
+        <p>Prendre du temps pour moi, me recentrer, dans un monde où tout va vite et où on finit par s’oublier. C’est aussi aller chercher la difficulté volontairement : me retrouver seul face à l’effort, me tester, mieux me connaître, repousser un peu mes limites.</p>
+        <p>C’est exactement ce qui m’a poussé à partir sur la Grande Traversée des Alpes en solo et en autonomie : <strong>apprendre à lutter contre mon envie de tout contrôler, apprendre à lâcher prise.</strong></p>
       </div>
-      <div class="context-grid about-flip">
-        <figure class="photo-card context-photo photo-land" data-reveal><button class="zoomable" type="button" data-zoom="assets/thabor.webp" data-caption="Au sommet du Mont Thabor, notre premier 3 000 m entre copains." aria-label="Agrandir : au sommet du Mont Thabor entre copains."><img src="assets/thabor.webp" alt="Malik et trois amis, bras dessus bras dessous, au sommet du Mont Thabor, devant une ligne de sommets enneigés." width="750" height="562" loading="lazy" decoding="async"></button><figcaption>Au sommet du Mont Thabor, notre premier 3 000 m entre copains.</figcaption></figure>
-        <div class="context-copy">
-          <p class="context-lead">Et puis il y a l’inverse, tout aussi important : partager ça avec mes proches.</p>
-          <p>Le sport devient alors une langue à part entière, celle des moments où les mots ne traduisent pas ce qu’on ressent aussi bien qu’un regard, une tape sur l’épaule ou une étreinte en haut d’un sommet.</p>
-          <blockquote class="about-quote">
-            <p>Au fond, c’est toujours le même moteur : vibrer, me sentir vivant, connecté à moi et à ce qui m’entoure. <strong>Vivre pour de vrai.</strong></p>
-          </blockquote>
-        </div>
+      <div class="mosaic mosaic-solo">
+        <figure class="m-item m-wide" data-reveal><button class="zoomable" type="button" data-zoom="assets/lac.webp" data-caption="Un lac, un sentier et personne d’autre. Mon idée du calme." aria-label="Agrandir : Malik de dos, capuche relevée, face à un lac de montagne entouré de pentes boisées."><img src="assets/lac.webp" alt="Malik de dos, capuche relevée, face à un lac de montagne entouré de pentes boisées." width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>Un lac, un sentier et personne d’autre. Mon idée du calme.</figcaption></figure>
+        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/selfie-pluie.webp" data-caption="Trempé jusqu’aux os, mais ravi : le refuge est en vue." aria-label="Agrandir : Selfie de Malik sous sa capuche trempée, avec un refuge et des cascades derrière lui."><img src="assets/selfie-pluie.webp" alt="Selfie de Malik sous sa capuche trempée, avec un refuge et des cascades derrière lui." width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>Trempé jusqu’aux os, mais ravi : le refuge est en vue.</figcaption></figure>
+        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/selfie-tente.webp" data-caption="Bonnet, doudoune et nuit fraîche sous la tente. Le confort, version bivouac." aria-label="Agrandir : Selfie de Malik sous sa tente, en bonnet et doudoune remontée jusqu’au menton."><img src="assets/selfie-tente.webp" alt="Selfie de Malik sous sa tente, en bonnet et doudoune remontée jusqu’au menton." width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>Bonnet, doudoune et nuit fraîche sous la tente. Le confort, version bivouac.</figcaption></figure>
       </div>
+      <div class="about-text about-text-2">
+        <p class="context-lead">Et puis il y a l’inverse, tout aussi important : partager ça avec mes proches.</p>
+        <p>Le sport devient alors une langue à part entière, celle des moments où les mots ne traduisent pas ce qu’on ressent aussi bien qu’un regard, une tape sur l’épaule ou une étreinte en haut d’un sommet.</p>
+      </div>
+      <div class="mosaic mosaic-group">
+        <figure class="m-item m-big" data-reveal><button class="zoomable" type="button" data-zoom="assets/thabor.webp" data-caption="Sur le Mont Thabor, notre premier 3 000 m à quatre." aria-label="Agrandir : Malik et trois amis, bras dessus bras dessous, au sommet du Mont Thabor, devant les sommets des Écrins."><img src="assets/thabor.webp" alt="Malik et trois amis, bras dessus bras dessous, au sommet du Mont Thabor, devant les sommets des Écrins." width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>Sur le Mont Thabor, notre premier 3 000 m à quatre.</figcaption></figure>
+        <figure class="m-item m-land" data-reveal><button class="zoomable" type="button" data-zoom="assets/tana-quest.webp" data-caption="L’arrivée du Trail Tana Quest, en Aveyron, bien entouré." aria-label="Agrandir : Malik en tenue de course, dossard à la taille, avec trois amis devant la bâche finisher du Trail Tana Quest."><img src="assets/tana-quest.webp" alt="Malik en tenue de course, dossard à la taille, avec trois amis devant la bâche finisher du Trail Tana Quest." width="1400" height="933" loading="lazy" decoding="async"></button><figcaption>L’arrivée du Trail Tana Quest, en Aveyron, bien entouré.</figcaption></figure>
+        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/brouette.webp" data-caption="Sur la GTA, il y a des rencontres qui vous portent. Littéralement." aria-label="Agrandir : Malik assis dans une brouette, sac sur le dos, poussé par un randonneur aux cheveux blancs, tous deux hilares."><img src="assets/brouette.webp" alt="Malik assis dans une brouette, sac sur le dos, poussé par un randonneur aux cheveux blancs, tous deux hilares." width="648" height="1400" loading="lazy" decoding="async"></button><figcaption>Sur la GTA, il y a des rencontres qui vous portent. Littéralement.</figcaption></figure>
+        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/sommet-aube.webp" data-caption="Au petit matin, là-haut, emmitouflés jusqu’au nez." aria-label="Agrandir : Six amis serrés les uns contre les autres au sommet, à l’aube, en doudounes et cagoules."><img src="assets/sommet-aube.webp" alt="Six amis serrés les uns contre les autres au sommet, à l’aube, en doudounes et cagoules." width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>Au petit matin, là-haut, emmitouflés jusqu’au nez.</figcaption></figure>
+        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/trio-10km.webp" data-caption="Trois dossards et beaucoup de fous rires." aria-label="Agrandir : Malik et deux amis, dossards sur le torse, qui éclatent de rire après un 10 km."><img src="assets/trio-10km.webp" alt="Malik et deux amis, dossards sur le torse, qui éclatent de rire après un 10 km." width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>Trois dossards et beaucoup de fous rires.</figcaption></figure>
+      </div>
+      <blockquote class="about-quote about-quote-wide">
+        <p>Au fond, c’est toujours le même moteur : vibrer, me sentir vivant, connecté à moi et à ce qui m’entoure. <strong>Vivre pour de vrai.</strong></p>
+      </blockquote>
     </div>
   </section>
 
@@ -175,7 +201,10 @@
         </div>
         <p>Soyons honnêtes : ces chiffres traduisent surtout du volume d’entraînement et beaucoup de temps passé dehors. Ce que la performance m’a vraiment apporté est ailleurs. <strong>Chercher à progresser m’a obligé à sortir d’une pratique intuitive pour aller comprendre le corps, l’entraînement et le matériel.</strong> C’est de là que vient tout le reste.</p>
       </div>
-      <figure class="photo-card context-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/course-rodelle.webp" data-caption="Sur l’Ekip Trail de Rodelle, en 2025. Avec le sourire, pour l’instant. (Photo : George Pouget)" aria-label="Agrandir : Malik en course à Rodelle."><img src="assets/course-rodelle.webp" alt="Malik en pleine course sur un sentier en sous-bois, dossard à la taille et bâtons à la main, souriant derrière ses lunettes." width="1206" height="1500" loading="lazy" decoding="async"></button><figcaption>Sur l’Ekip Trail de Rodelle, en 2025. Avec le sourire, pour l’instant. <span class="credit">Photo : George Pouget</span></figcaption></figure>
+      <div class="photo-stack">
+        <figure class="photo-card context-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/piste-10km.webp" data-caption="Vu de l’intérieur, un chrono ressemble à ça. Le sourire, ce sera pour après." aria-label="Agrandir : Malik en plein effort sur une piste d’athlétisme, dossard 415, la mâchoire serrée, deux coureurs derrière lui."><img src="assets/piste-10km.webp" alt="Malik en plein effort sur une piste d’athlétisme, dossard 415, la mâchoire serrée, deux coureurs derrière lui." width="933" height="1400" loading="lazy" decoding="async"></button><figcaption>Vu de l’intérieur, un chrono ressemble à ça. Le sourire, ce sera pour après.</figcaption></figure>
+        <figure class="photo-card context-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/course-rodelle.webp" data-caption="Sur l’Ekip Trail de Rodelle, en 2025, encore frais. Pour l’instant. (Photo : George Pouget)" aria-label="Agrandir : Malik en pleine course sur un sentier en sous-bois, dossard à la taille et bâtons à la main."><img src="assets/course-rodelle.webp" alt="Malik en pleine course sur un sentier en sous-bois, dossard à la taille et bâtons à la main." width="1206" height="1500" loading="lazy" decoding="async"></button><figcaption>Sur l’Ekip Trail de Rodelle, en 2025, encore frais. Pour l’instant. <span class="credit">Photo : George Pouget</span></figcaption></figure>
+      </div>
     </div>
   </section>
 

@@ -81,3 +81,54 @@
 .photo-card figcaption .credit { display: block; margin-top: .2rem; font-size: .72rem; opacity: .75; }
 /* Contact : le lever de soleil des Écrins, un peu plus présent */
 .contact-bg { object-position: 50% 60%; }
+
+/* ---------- Sommaire ---------- */
+.about-toc { padding-block: clamp(2.5rem, 5vw, 4rem) 0; }
+.about-toc ol { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 2rem; border-top: 1px solid var(--line); }
+.about-toc li { border-bottom: 1px solid var(--line); }
+.about-toc a { display: flex; align-items: baseline; gap: .8rem; padding: .95rem 0; color: inherit; text-decoration: none; font-weight: 500; transition: color .3s var(--ease); }
+.about-toc a span { font: 700 .78rem/1 var(--display); letter-spacing: .08em; color: var(--glow); min-width: 1.6rem; }
+.about-toc a:hover, .about-toc a:focus-visible { color: var(--glow); }
+
+/* ---------- Mosaïques de photos ---------- */
+.mosaic { display: grid; gap: clamp(.8rem, 1.6vw, 1.3rem); margin-top: clamp(2rem, 4vw, 3rem); }
+.m-item { margin: 0; display: grid; grid-template-rows: auto auto; align-content: start; gap: .6rem; min-width: 0; }
+.m-item button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; box-shadow: 0 40px 80px -50px rgba(70, 52, 34, .3); }
+.m-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.m-item button:hover img { transform: scale(1.04); }
+.m-item figcaption { font-size: .8rem; line-height: 1.45; color: var(--mist); }
+
+.mosaic-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mosaic-strip .m-item button { aspect-ratio: 3 / 4; }
+
+.mosaic-solo { grid-template-columns: 2fr 1fr 1fr; }
+.mosaic-solo .m-item button { aspect-ratio: 3 / 4; }
+.mosaic-solo .m-wide button { aspect-ratio: 25 / 16; }
+
+.mosaic-group { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.mosaic-group .m-item { grid-column: span 2; }
+.mosaic-group .m-item button { aspect-ratio: 3 / 4; }
+.mosaic-group .m-big, .mosaic-group .m-land { grid-column: span 3; }
+.mosaic-group .m-big button, .mosaic-group .m-land button { aspect-ratio: 4 / 3; }
+
+.about-text-2 { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.about-quote.about-quote-wide { max-width: 52rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+.photo-stack { display: grid; gap: 1.6rem; justify-items: start; }
+
+@media (max-width: 900px) {
+  .about-toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
+  .mosaic-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-stack { justify-items: stretch; }
+}
+@media (max-width: 560px) {
+  .about-toc ol { grid-template-columns: minmax(0, 1fr); }
+  .mosaic-solo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mosaic-solo .m-wide { grid-column: 1 / -1; }
+  .mosaic-solo .m-wide button { aspect-ratio: 4 / 3; }
+  .mosaic-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mosaic-group .m-item { grid-column: span 1; }
+  .mosaic-group .m-big, .mosaic-group .m-land, .mosaic-group .m-item:last-child { grid-column: 1 / -1; }
+  .mosaic-group .m-item:last-child button { aspect-ratio: 1 / 1; }
+  .mosaic-group .m-item:last-child img { object-position: 50% 55%; }
+}

@@ -1,0 +1,29 @@
+<!-- Encart affiliation · à copier tel quel, puis remplacer les {{…}} (voir LISEZMOI.md) -->
+<aside class="affil" data-partner="{{id}}" aria-label="Partenaire : {{nom}}">
+  <span class="affil-tag">Collaboration commerciale</span>
+  <a class="affil-logo" href="{{lien}}" target="_blank" rel="sponsored noopener"><img src="assets/partenaires/{{id}}.svg" alt="{{nom}}" width="332" height="210" loading="lazy" decoding="async"></a>
+  <div class="affil-body">
+    <p class="affil-title">{{titre}}</p>
+    <p class="affil-pitch">{{presentation}}</p>
+    <div class="affil-deal">
+      <button class="affil-code" type="button" data-code="{{code}}" aria-label="Copier le code promo {{code}}"><strong>{{code}}</strong><span class="affil-copy">Copier</span></button>
+      <span class="affil-off">{{remise}}</span>
+    </div>
+    <p class="affil-why">{{pourquoi}}</p>
+    <a class="affil-link" href="{{lien}}" target="_blank" rel="sponsored noopener">{{texte_lien}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    <p class="affil-legal">{{mention}}</p>
+  </div>
+</aside>
+<script>
+/* Bouton « Copier » des encarts affiliation (une seule fois par page) */
+(function () {
+  if (window.__affilCopy) return; window.__affilCopy = true;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.affil-code'); if (!b) return;
+    var code = b.getAttribute('data-code'), lab = b.querySelector('.affil-copy');
+    var done = function () { b.classList.add('is-copied'); if (lab) lab.textContent = 'Copié !'; setTimeout(function () { b.classList.remove('is-copied'); if (lab) lab.textContent = 'Copier'; }, 2200); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done);
+    else { var t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (_) {} t.remove(); done(); }
+  });
+})();
+</script>

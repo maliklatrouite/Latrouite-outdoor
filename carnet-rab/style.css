@@ -1346,3 +1346,77 @@ html.head-on-dark .site-header.is-scrolled .main-nav a.is-active, html.head-on-d
 @media (max-width: 700px) {
   .hero-bg { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 64%, transparent 97%); mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 64%, transparent 97%); }
 }
+
+/* ===== Encart affiliation (tools/affiliation) =====
+   Composant réutilisable pour présenter un site partenaire, son code promo et le lien affilié.
+   Autonome : ne dépend que de --sans / --display / --ease s'ils existent. Style Neige fond blanc. */
+.affil {
+  --affil-ink: #1e1a16;
+  --affil-mist: #5f574e;
+  --affil-ocre: #a85f17;
+  --affil-paper: #f7f4ee;
+  --affil-line: rgba(168, 95, 23, .28);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) minmax(0, 1fr);
+  gap: clamp(1.1rem, 3vw, 2rem);
+  align-items: center;
+  max-width: 860px;
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  background: var(--affil-paper);
+  border: 1px solid var(--affil-line);
+  border-radius: 14px;
+  color: var(--affil-ink);
+  font-family: var(--sans, "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif);
+  text-align: left;
+}
+.affil-tag {
+  position: absolute; top: -.7rem; right: 1.2rem;
+  padding: .32rem .7rem; border-radius: 99px;
+  background: #fff; border: 1px solid var(--affil-line);
+  font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--affil-mist);
+}
+.affil-logo {
+  display: grid; place-items: center;
+  aspect-ratio: 1 / 1; padding: .9rem;
+  background: #fff; border: 1px solid rgba(30, 26, 22, .08); border-radius: 12px;
+  transition: transform .4s var(--ease, ease), box-shadow .4s var(--ease, ease);
+}
+.affil-logo:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(30, 26, 22, .45); }
+.affil-logo img { width: 100%; height: auto; display: block; }
+.affil-body { display: grid; gap: .75rem; }
+.affil-body p { margin: 0; }
+.affil-title { font: 700 clamp(1.2rem, 2.4vw, 1.45rem)/1.15 var(--display, "Arial Narrow", sans-serif); letter-spacing: .02em; text-transform: uppercase; color: var(--affil-ink); }
+.affil-pitch, .affil-why { font-size: .98rem; line-height: 1.6; color: var(--affil-mist); }
+.affil-why { font-style: italic; }
+.affil-deal { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; }
+.affil-code {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: .55rem .6rem .55rem 1rem; border-radius: 10px;
+  background: #fff; border: 1.5px dashed var(--affil-ocre);
+  font: inherit; color: var(--affil-ink); cursor: pointer;
+  transition: background .3s, transform .3s var(--ease, ease);
+}
+.affil-code:hover { background: #fffaf3; }
+.affil-code:active { transform: scale(.98); }
+.affil-code strong { font: 700 1.25rem/1 var(--display, "Arial Narrow", sans-serif); letter-spacing: .12em; }
+.affil-copy { padding: .32rem .55rem; border-radius: 6px; background: var(--affil-ocre); color: #fff; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.affil-code.is-copied .affil-copy { background: #3f6b3a; }
+.affil-off { font-weight: 700; color: var(--affil-ocre); }
+.affil-link {
+  justify-self: start; display: inline-flex; align-items: center; gap: .5rem;
+  font-weight: 700; font-size: .95rem; color: var(--affil-ocre); text-decoration: none;
+  border-bottom: 1px solid currentColor; padding-bottom: 2px;
+}
+.affil-link:hover { color: var(--affil-ink); }
+.affil-link svg { width: 1rem; height: 1rem; stroke: currentColor; fill: none; stroke-width: 2; transition: transform .3s var(--ease, ease); }
+.affil-link:hover svg { transform: translate(2px, -2px); }
+.affil-legal { font-size: .76rem; line-height: 1.5; color: var(--affil-mist); opacity: .85; }
+@media (max-width: 640px) {
+  .affil { grid-template-columns: minmax(0, 1fr); }
+  .affil-logo { aspect-ratio: auto; width: 150px; padding: .7rem 1rem; }
+}
+/* Petite ligne dans l'encart Transparence */
+.transparency .affil-note { font-size: .9rem; }

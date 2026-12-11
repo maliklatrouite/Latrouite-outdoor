@@ -74,3 +74,10 @@
   .about-related { grid-template-columns: minmax(0, 1fr); }
   .about-related .rel-media { aspect-ratio: 16 / 11; }
 }
+
+/* Photos à l'horizontale (enfance, carte, Thabor) */
+.about-chapter .context-photo.photo-land { width: min(100%, 560px); }
+.about-chapter .context-photo.photo-land button { aspect-ratio: 4 / 3; }
+.photo-card figcaption .credit { display: block; margin-top: .2rem; font-size: .72rem; opacity: .75; }
+/* Contact : le lever de soleil des Écrins, un peu plus présent */
+.contact-bg { object-position: 50% 60%; }

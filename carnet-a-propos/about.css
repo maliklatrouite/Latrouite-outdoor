@@ -130,3 +130,4 @@
 .dedicace-card { max-width: 52rem; padding: clamp(1.6rem, 3.5vw, 2.6rem) clamp(1.4rem, 4vw, 3rem); background: #f7f4ee; border-radius: 14px; border-left: 3px solid var(--glow); display: grid; gap: .9rem; }
 .dedicace-card h3 { margin: 0; font: 700 clamp(1.7rem, 1.2rem + 1.6vw, 2.4rem)/1.05 var(--display); text-transform: uppercase; color: var(--snow); }
 .dedicace-card p { margin: 0; }
+.about-chapter .context-copy p.perf-note, .perf-note { margin: -.4rem 0 0; max-width: 46rem; font-size: .8rem; line-height: 1.55; color: var(--mist); }

@@ -8,29 +8,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="home.css?v=5">
+<link rel="stylesheet" href="home.css?v=6">
 
-<a class="skip" href="#article">Aller au contenu</a>
+<a class="skip" href="#qui">Aller au contenu</a>
 
 <!-- ============ HEADER ============ -->
-<header class="site-header" id="site-header">
+<header class="site-header home-header" id="site-header">
   <div class="header-inner">
     <a class="brand" href="#haut" aria-label="Carnet d’Endurance, haut de la page">
       <img src="assets/logo-light.png" alt="Carnet d’Endurance" width="900" height="227">
     </a>
     <nav class="main-nav" aria-label="Navigation principale">
       <a class="is-active" href="#haut" aria-current="page">Accueil</a>
-      <a href="#tests">Tests matos</a>
+      <a href="#tests">Tests</a>
       <a href="#outils">Outils</a>
       <a href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Qui je suis</a>
+      <a href="#partenaires">Partenaires</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="header-tools">
       <a class="icon-btn social-btn" href="https://www.instagram.com/maliklatrouite/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Malik">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.5" cy="6.5" r="1.1"/></svg>
-      </a>
-      <a class="icon-btn social-btn" href="https://www.facebook.com/share/1Ji9u5Axjq/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Malik">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M22 12a10 10 0 1 0-11.6 9.9v-7H8V12h2.4V9.8c0-2.4 1.4-3.8 3.6-3.8 1.1 0 2.2.2 2.2.2v2.5H15c-1.2 0-1.6.7-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>
       </a>
       <button class="icon-btn menu-btn" id="menu-open" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
@@ -43,210 +41,227 @@
 <div class="mobile-menu" id="mobile-menu" hidden>
   <nav aria-label="Menu mobile">
     <a href="#haut" aria-current="page">Accueil</a>
-    <a href="#tests">Tests matos</a>
+    <a href="#tests">Tests</a>
     <a href="#outils">Outils</a>
     <a href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Qui je suis</a>
+    <a href="#partenaires">Partenaires</a>
     <a href="#contact">Contact</a>
   </nav>
 </div>
 
 <main>
 
-<!-- ============ HERO : un grand visuel qui défile sur les thèmes du site ============ -->
-<section class="home-hero" id="haut" aria-roledescription="carrousel" aria-label="Les thèmes du carnet">
-  <div class="hs-track" id="hs-track" aria-live="off">
+<!-- ============ HERO : un grand visuel sombre qui défile sur les thèmes du site ============ -->
+<section class="home-hero is-dark" id="haut" aria-roledescription="carrousel" aria-label="Les thèmes du carnet">
 
-    <article class="hs-slide is-active" id="hs-bienvenue" aria-roledescription="diapositive" aria-label="Bienvenue">
-      <picture class="hs-photo">
-        <source media="(max-width: 900px)" srcset="assets/gta-paysage.webp">
-        <img src="assets/lever-ecrins.webp" srcset="assets/lever-ecrins-960.webp 960w, assets/lever-ecrins.webp 2000w" sizes="100vw" alt="" width="2000" height="1500" fetchpriority="high">
-      </picture>
-      <div class="wrap hs-copy">
-        <p class="eyebrow">Bienvenue</p>
-        <h1 class="hs-title">Carnet d’<span>Endurance</span></h1>
-        <p class="hs-text">De l’aventure en montagne à la course sur route, je partage ici mes entraînements, mes tests matos et les astuces que j’apprends en chemin.</p>
-        <a class="btn" href="#qui">Faire connaissance <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <article class="hs-slide is-active" id="hs-bienvenue" aria-roledescription="diapositive" aria-label="Bienvenue">
+    <picture class="hs-photo">
+      <source media="(max-width: 900px)" srcset="assets/gta-paysage.webp">
+      <img src="assets/lever-ecrins.webp" srcset="assets/lever-ecrins-960.webp 960w, assets/lever-ecrins.webp 2000w" sizes="100vw" alt="" width="2000" height="1500" fetchpriority="high">
+    </picture>
+    <div class="wrap hs-copy">
+      <p class="hs-eyebrow">Le carnet de Malik</p>
+      <h1 class="hs-title">Bienvenue sur Carnet d’Endurance.</h1>
+      <p class="hs-text">De l’aventure en montagne à la course sur route, je partage ici mes entraînements, mes tests matos et les astuces que j’apprends en chemin.</p>
+      <div class="hs-actions">
+        <a class="pill pill-light" href="#qui">Faire connaissance <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <p class="hs-caption"><span class="pin-dot" aria-hidden="true"></span>Mon bivouac au lever du soleil, sur le tour des Écrins, en 2024</p>
-    </article>
-
-    <article class="hs-slide" id="hs-tests" aria-roledescription="diapositive" aria-label="Tests matos" aria-hidden="true">
-      <picture class="hs-photo">
-        <source media="(max-width: 900px)" srcset="assets/bd-sommet-600.webp 600w, assets/bd-sommet.webp 1200w" sizes="100vw">
-        <img src="assets/bd-montee.webp" srcset="assets/bd-montee-1200.webp 1200w, assets/bd-montee.webp 1599w" sizes="100vw" alt="" width="1599" height="1200" loading="lazy">
-      </picture>
-      <div class="wrap hs-copy">
-        <p class="eyebrow">Tests matos</p>
-        <h2 class="hs-title">Testé sur <span>le terrain</span></h2>
-        <p class="hs-text">Chaque objet passe des semaines avec moi, en course comme en itinérance, avant que j’écrive une ligne à son sujet.</p>
-        <a class="btn" href="#tests" tabindex="-1">Voir mes tests <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <p class="hs-caption"><span class="pin-dot" aria-hidden="true"></span>Mon initiation à l’alpinisme dans le massif des Écrins, en 2025</p>
-    </article>
-
-    <article class="hs-slide" id="hs-outils" aria-roledescription="diapositive" aria-label="Outils" aria-hidden="true">
-      <picture class="hs-photo">
-        <source media="(max-width: 900px)" srcset="assets/or-sommet-900.webp 900w, assets/or-sommet.webp 1170w" sizes="100vw">
-        <img src="assets/lac.webp" srcset="assets/lac-960.webp 960w, assets/lac.webp 1400w" sizes="100vw" alt="" width="1400" height="1050" loading="lazy">
-      </picture>
-      <div class="wrap hs-copy">
-        <p class="eyebrow">Outils</p>
-        <h2 class="hs-title">Choisir sans <span>se tromper</span></h2>
-        <p class="hs-text">Des comparateurs clairs pour trouver l’équipement qui vous correspond, à commencer par les montres de sport.</p>
-        <a class="btn" href="#outils" tabindex="-1">Découvrir les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </article>
-
-  </div>
-
-  <div class="wrap hs-nav">
-    <div class="hs-tabs" role="tablist" aria-label="Choisir un thème">
-      <button class="hs-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="hs-bienvenue"><span class="hs-bar"><i></i></span>Bienvenue</button>
-      <button class="hs-tab" type="button" role="tab" aria-selected="false" aria-controls="hs-tests"><span class="hs-bar"><i></i></span>Tests matos</button>
-      <button class="hs-tab" type="button" role="tab" aria-selected="false" aria-controls="hs-outils"><span class="hs-bar"><i></i></span>Outils</button>
     </div>
-    <button class="icon-btn hs-pause" id="hs-pause" type="button" aria-label="Mettre le défilement en pause" aria-pressed="false">
-      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg>
-    </button>
+    <p class="hs-caption">Mon bivouac au lever du soleil, sur le tour des Écrins, en 2024</p>
+  </article>
+
+  <article class="hs-slide" id="hs-tests" aria-roledescription="diapositive" aria-label="Tests matos" aria-hidden="true">
+    <picture class="hs-photo">
+      <source media="(max-width: 900px)" srcset="assets/bd-sommet-600.webp 600w, assets/bd-sommet.webp 1200w" sizes="100vw">
+      <img src="assets/bd-montee.webp" srcset="assets/bd-montee-1200.webp 1200w, assets/bd-montee.webp 1599w" sizes="100vw" alt="" width="1599" height="1200" loading="lazy">
+    </picture>
+    <div class="wrap hs-copy">
+      <p class="hs-eyebrow">Tests matos</p>
+      <h2 class="hs-title">Testé sur le terrain.</h2>
+      <p class="hs-text">Chaque objet passe des semaines avec moi, en course comme en itinérance, avant que j’écrive une ligne à son sujet.</p>
+      <div class="hs-actions">
+        <a class="pill pill-light" href="#tests" tabindex="-1">Voir mes tests <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <a class="hs-float hs-latest" href="https://claude.ai/artifact/XYHmLGiYFauKDc3YeDR8pC" target="_blank" rel="noopener noreferrer" tabindex="-1">
+      <img src="assets/f-sommet-600.webp" alt="" width="600" height="1067" loading="lazy">
+      <span class="hf-k">Dernier test</span>
+      <strong>Rab Force Hoody</strong>
+      <span class="hf-s">Lire mon retour →</span>
+    </a>
+    <p class="hs-caption">Mon initiation à l’alpinisme dans le massif des Écrins, en 2025</p>
+  </article>
+
+  <article class="hs-slide" id="hs-outils" aria-roledescription="diapositive" aria-label="Outils" aria-hidden="true">
+    <picture class="hs-photo">
+      <source media="(max-width: 900px)" srcset="assets/or-sommet-900.webp 900w, assets/or-sommet.webp 1170w" sizes="100vw">
+      <img src="assets/lac.webp" srcset="assets/lac-960.webp 960w, assets/lac.webp 1400w" sizes="100vw" alt="" width="1400" height="1050" loading="lazy">
+    </picture>
+    <div class="wrap hs-copy">
+      <p class="hs-eyebrow">Outils</p>
+      <h2 class="hs-title">Choisir sans se tromper.</h2>
+      <p class="hs-text">Des comparateurs clairs pour trouver l’équipement qui vous correspond, à commencer par les montres de sport.</p>
+      <div class="hs-actions">
+        <a class="pill pill-light" href="#outils" tabindex="-1">Découvrir les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div class="hs-float hs-bars" aria-hidden="true">
+      <p class="hf-head"><strong>Comparateur de montres</strong><span>Autonomie GPS</span></p>
+      <div class="hb"><span>Suunto Race 2</span><i style="--w:100%"></i><b>55 h</b></div>
+      <div class="hb"><span>Garmin Fenix 8</span><i style="--w:64%"></i><b>35 h</b></div>
+      <div class="hb"><span>Coros Pace 4</span><i style="--w:56%"></i><b>31 h</b></div>
+    </div>
+  </article>
+
+  <a class="hs-scroll" href="#qui">Découvrir</a>
+
+  <div class="hs-nav">
+    <p class="hs-now" id="hs-now">Bienvenue</p>
+    <div class="hs-tabs" role="tablist" aria-label="Choisir un thème">
+      <button class="hs-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="hs-bienvenue" aria-label="Bienvenue"><i></i></button>
+      <button class="hs-tab" type="button" role="tab" aria-selected="false" aria-controls="hs-tests" aria-label="Tests matos"><i></i></button>
+      <button class="hs-tab" type="button" role="tab" aria-selected="false" aria-controls="hs-outils" aria-label="Outils"><i></i></button>
+      <button class="hs-pause" id="hs-pause" type="button" aria-label="Mettre le défilement en pause" aria-pressed="false">
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg>
+      </button>
+    </div>
   </div>
 </section>
 
-<div class="article" id="article">
-
-<!-- ============ QUI JE SUIS ============ -->
-<section class="chapter home-me" id="qui" data-title="Qui je suis">
-  <div class="wrap home-me-grid">
-    <figure class="home-me-photo">
+<!-- ============ QUI JE SUIS : la carte qui chevauche le hero ============ -->
+<section class="home-me" id="qui">
+  <div class="me-card">
+    <figure class="me-photo">
       <button class="zoomable" type="button" data-zoom="assets/malik-portrait-alpi.webp" data-caption="Sur la Roche Faurio (3 730 m), dans les Écrins, en 2025. Un Malik heureux." aria-label="Agrandir : Malik, souriant sous son casque et sa frontale.">
-        <img src="assets/malik-portrait-alpi-600.webp" srcset="assets/malik-portrait-alpi-600.webp 553w, assets/malik-portrait-alpi.webp 921w" sizes="(max-width: 900px) 80vw, 30vw" alt="Malik, souriant sous son casque et sa frontale, en veste orange sur une arête rocheuse." width="553" height="1200" loading="lazy">
+        <img src="assets/malik-portrait-alpi-600.webp" srcset="assets/malik-portrait-alpi-600.webp 553w, assets/malik-portrait-alpi.webp 921w" sizes="(max-width: 900px) 92vw, 30vw" alt="Malik, souriant sous son casque et sa frontale, en veste orange sur une arête rocheuse." width="553" height="1200" loading="lazy">
       </button>
-      <figcaption><span class="pin-dot" aria-hidden="true"></span>Sur la Roche Faurio, dans les Écrins. Un Malik heureux.</figcaption>
+      <figcaption>Sur la Roche Faurio, dans les Écrins. Un Malik heureux.</figcaption>
     </figure>
-    <div class="home-me-copy">
-      <p class="eyebrow">Qui je suis</p>
-      <h2 class="h2-plain">Moi, c’est <span>Malik</span></h2>
-      <p class="home-me-lead">Aveyronnais et passionné de course à pied, je cours sur la route comme sur les sentiers de montagne.</p>
-      <p>Cet été, j’ai réalisé mon rêve&nbsp;: j’ai traversé les Alpes en autonomie jusqu’à Nice, entre rando et trail, sur 644&nbsp;km. Le matériel dont je parle dans ce carnet, je l’ai porté pour de vrai, et je vous dis franchement ce que j’en pense.</p>
-      <a class="btn btn-ghost" href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Découvrir mon histoire <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="me-copy">
+      <p class="k">Qui je suis</p>
+      <h2>Moi, c’est Malik.</h2>
+      <p>Aveyronnais et passionné de course à pied, je m’entraîne aussi bien sur la route que sur les sentiers de montagne. Cet été, j’ai réalisé mon rêve&nbsp;: j’ai traversé les Alpes en autonomie jusqu’à Nice, entre rando et trail, sur 644&nbsp;km.</p>
+      <p>Le matériel dont je parle ici, je l’ai porté pour de vrai.</p>
+      <a class="pill" href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Découvrir mon parcours <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
   </div>
 </section>
 
 <!-- ============ DERNIERS TESTS ============ -->
-<section class="chapter home-tests" id="tests" data-title="Mes derniers tests">
-  <div class="wrap">
-    <header class="home-head">
-      <p class="eyebrow">Sur le terrain</p>
-      <h2 class="h2-plain">Mes derniers tests</h2>
-      <p>Pour chaque objet, je raconte comment je l’ai utilisé, ce que j’ai aimé, ce qui m’a moins plu et à qui je le conseille.</p>
-    </header>
-
-    <a class="home-feature" href="https://claude.ai/artifact/XYHmLGiYFauKDc3YeDR8pC" target="_blank" rel="noopener noreferrer" data-reveal>
-      <div class="hf-media">
-        <img src="assets/f-sommet-600.webp" srcset="assets/f-sommet-600.webp 600w, assets/f-sommet.webp 1080w" sizes="(max-width: 900px) 92vw, 40vw" alt="Malik au sommet d’une crête des Cévennes, en Rab Force Hoody, capuche sur la tête." width="600" height="1067" loading="lazy">
-      </div>
-      <div class="hf-copy">
-        <p class="rel-meta"><span>Le plus récent</span></p>
-        <h3>Rab Force Hoody</h3>
-        <p class="hf-hook">Le hoody solaire qui protège jusqu’au cou.</p>
-        <p>Je l’ai emporté pendant toute ma traversée des Alpes. J’y raconte pourquoi je l’ai choisi plutôt qu’un tee-shirt, ce que je pense du synthétique face au mérinos, et ce qu’il vaut à côté du Patagonia Cap Cool Ultra.</p>
-        <span class="hf-more">Lire le test <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </div>
-    </a>
-
-    <div class="home-cards">
-      <a class="hc" href="https://claude.ai/artifact/Skb4KKVmRAotrmjSg9RVgH" target="_blank" rel="noopener noreferrer" data-reveal>
-        <div class="hc-media"><img src="assets/rel-rab-mythic.webp" alt="Malik de face en doudoune Rab Mythic Alpine Light, sur fond blanc." width="600" height="800" loading="lazy" decoding="async"></div>
-        <h3>Rab Mythic Alpine Light</h3>
-        <p class="hc-hook">La Rolls des doudounes ultralight.</p>
-        <p>Elle m’a tenu chaud lors de mes soirées de bivouac en montagne. Je parle aussi de ce qu’elle ne sait pas faire, pour que vous sachiez si elle est faite pour vous.</p>
-      </a>
-      <a class="hc" href="https://claude.ai/artifact/Kzd6hNbSfXC8TkjN4qk89d" target="_blank" rel="noopener noreferrer" data-reveal>
-        <div class="hc-media"><img src="assets/rel-rab-ultrasphere.webp" alt="Le matelas Rab Ultrasphere 5 gonflé, vu d’ensemble." width="600" height="1136" loading="lazy" decoding="async"></div>
-        <h3>Rab Ultrasphere 5</h3>
-        <p class="hc-hook">Le meilleur ratio isolation, poids et compacité.</p>
-        <p>Il m’a accompagné chaque nuit de la traversée. Je le compare au Therm-a-Rest NeoAir XLite NXT et au NEMO Tensor Elite.</p>
-      </a>
-      <a class="hc" href="https://claude.ai/artifact/JY33cMji3qRsGERJNCcxNk" target="_blank" rel="noopener noreferrer" data-reveal>
-        <div class="hc-media"><img src="assets/rel-or-produit.webp" alt="Malik en Outdoor Research Helium UL." width="506" height="900" loading="lazy" decoding="async"></div>
-        <h3>Outdoor Research Helium UL</h3>
-        <p class="hc-hook">La veste de pluie qui tient dans une ceinture de trail.</p>
-        <p>Elle ne pèse que 162&nbsp;g. Je l’oppose à la Summit Superior de The North Face pour voir ce que chacune fait de mieux.</p>
-      </a>
-      <a class="hc" href="https://claude.ai/artifact/1W7126w7efWii3mc8355vZ" target="_blank" rel="noopener noreferrer" data-reveal>
-        <div class="hc-media"><img src="assets/rel-bd-produit.webp" alt="Le Speed Zip 33 de Black Diamond, crampons et piolet sanglés dessus." width="506" height="900" loading="lazy" decoding="async"></div>
-        <h3>Black Diamond Speed Zip 33</h3>
-        <p class="hc-hook">Le sac d’alpi qui s’ouvre en grand, comme une valise.</p>
-        <p>Je l’avais sur le dos pour ma première expérience d’alpinisme, trois jours dans le massif des Écrins. Il s’est montré bien plus malin qu’il n’en a l’air.</p>
-      </a>
-      <a class="hc" href="https://claude.ai/artifact/RKHMaBmMpdR3AGfg74w1ie" target="_blank" rel="noopener noreferrer" data-reveal>
-        <div class="hc-media"><img src="assets/rel-raidlight-sac.webp" alt="Malik de dos avec le sac Raidlight Ultralight, sur fond blanc." width="506" height="900" loading="lazy" decoding="async"></div>
-        <h3>Raidlight Ultralight 24–30 L</h3>
-        <p class="hc-hook">Le sac de trail gros volume pour vos itinérances.</p>
-        <p>Avant de partir, j’ai essayé trois autres sacs d’Osprey, de Montane et de Kiprun. J’explique pourquoi c’est lui qui m’a suivi sur les 644&nbsp;km.</p>
-      </a>
-      <a class="hc hc-brands" href="#contact">
-        <p class="rel-meta"><span>Du côté des marques</span></p>
-        <h3>Du matos à me faire essayer&nbsp;?</h3>
-        <p>Je teste le matériel sur la durée, sur mes vraies sorties, et je dis ce que j’en pense, le bon comme le moins bon. Si cette démarche vous parle, je serai ravi d’en discuter.</p>
-        <span class="hf-more">Me contacter <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
+<section class="home-tests" id="tests" aria-labelledby="tests-title">
+  <div class="wrap tests-head">
+    <div>
+      <p class="k">Nouveaux tests</p>
+      <h2 id="tests-title">Mes derniers tests terrain</h2>
     </div>
+    <div class="tests-side">
+      <p>Pour chaque objet, je raconte comment je l’ai utilisé, ce que j’ai aimé, ce qui m’a moins plu et à qui je le conseille.</p>
+      <div class="car-btns">
+        <button class="round" type="button" id="car-prev" aria-label="Tests précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="round" type="button" id="car-next" aria-label="Tests suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="car" id="car" tabindex="0" aria-label="Mes tests, à faire défiler">
+    <a class="tc" href="https://claude.ai/artifact/XYHmLGiYFauKDc3YeDR8pC" target="_blank" rel="noopener noreferrer">
+      <div class="tc-media"><img src="assets/f-sommet-600.webp" alt="Malik au sommet d’une crête des Cévennes, en Rab Force Hoody." width="600" height="1067" loading="lazy"><span class="chip">Le plus récent</span></div>
+      <p class="tc-meta"><span>Hoody</span><span>Traversée des Alpes</span></p>
+      <h3>Rab Force Hoody</h3>
+      <p class="tc-hook">Le hoody solaire qui protège jusqu’au cou.</p>
+      <p>Je l’ai emporté pendant toute ma traversée. J’y raconte pourquoi je l’ai choisi plutôt qu’un tee-shirt et ce que je pense du synthétique face au mérinos.</p>
+    </a>
+    <a class="tc" href="https://claude.ai/artifact/Skb4KKVmRAotrmjSg9RVgH" target="_blank" rel="noopener noreferrer">
+      <div class="tc-media"><img src="assets/rel-rab-mythic.webp" alt="Malik de face en doudoune Rab Mythic Alpine Light, sur fond blanc." width="600" height="800" loading="lazy"></div>
+      <p class="tc-meta"><span>Doudoune</span><span>Bivouac</span></p>
+      <h3>Rab Mythic Alpine Light</h3>
+      <p class="tc-hook">La Rolls des doudounes ultralight.</p>
+      <p>Elle m’a tenu chaud lors de mes soirées de bivouac en montagne. Je parle aussi de ce qu’elle ne sait pas faire.</p>
+    </a>
+    <a class="tc" href="https://claude.ai/artifact/Kzd6hNbSfXC8TkjN4qk89d" target="_blank" rel="noopener noreferrer">
+      <div class="tc-media"><img src="assets/rel-rab-ultrasphere.webp" alt="Le matelas Rab Ultrasphere 5 gonflé, vu d’ensemble." width="600" height="1136" loading="lazy"></div>
+      <p class="tc-meta"><span>Matelas</span><span>Bivouac</span></p>
+      <h3>Rab Ultrasphere 5</h3>
+      <p class="tc-hook">Le meilleur ratio isolation, poids et compacité.</p>
+      <p>Il m’a accompagné chaque nuit de la traversée. Je le compare au Therm-a-Rest NeoAir XLite NXT et au NEMO Tensor Elite.</p>
+    </a>
+    <a class="tc" href="https://claude.ai/artifact/JY33cMji3qRsGERJNCcxNk" target="_blank" rel="noopener noreferrer">
+      <div class="tc-media"><img src="assets/rel-or-produit.webp" alt="Malik en Outdoor Research Helium UL." width="506" height="900" loading="lazy"></div>
+      <p class="tc-meta"><span>Veste de pluie</span><span>Traversée des Alpes</span></p>
+      <h3>Outdoor Research Helium UL</h3>
+      <p class="tc-hook">La veste de pluie qui tient dans une ceinture de trail.</p>
+      <p>Elle ne pèse que 162&nbsp;g. Je l’oppose à la Summit Superior de The North Face pour voir ce que chacune fait de mieux.</p>
+    </a>
+    <a class="tc" href="https://claude.ai/artifact/1W7126w7efWii3mc8355vZ" target="_blank" rel="noopener noreferrer">
+      <div class="tc-media"><img src="assets/rel-bd-produit.webp" alt="Le Speed Zip 33 de Black Diamond, crampons et piolet sanglés dessus." width="506" height="900" loading="lazy"></div>
+      <p class="tc-meta"><span>Sac</span><span>Massif des Écrins</span></p>
+      <h3>Black Diamond Speed Zip 33</h3>
+      <p class="tc-hook">Le sac d’alpi qui s’ouvre en grand, comme une valise.</p>
+      <p>Je l’avais sur le dos pour ma première expérience d’alpinisme. Il s’est montré bien plus malin qu’il n’en a l’air.</p>
+    </a>
+    <a class="tc" href="https://claude.ai/artifact/RKHMaBmMpdR3AGfg74w1ie" target="_blank" rel="noopener noreferrer">
+      <div class="tc-media"><img src="assets/rel-raidlight-sac.webp" alt="Malik de dos avec le sac Raidlight Ultralight, sur fond blanc." width="506" height="900" loading="lazy"></div>
+      <p class="tc-meta"><span>Sac</span><span>644 km</span></p>
+      <h3>Raidlight Ultralight 24–30 L</h3>
+      <p class="tc-hook">Le sac de trail gros volume pour vos itinérances.</p>
+      <p>Avant de partir, j’ai essayé trois autres sacs d’Osprey, de Montane et de Kiprun. J’explique pourquoi c’est lui qui m’a suivi.</p>
+    </a>
+    <a class="tc tc-brands" href="#contact">
+      <p class="k">Du côté des marques</p>
+      <h3>Du matos à me faire essayer&nbsp;?</h3>
+      <p>Je teste le matériel sur la durée, sur mes vraies sorties, et je dis ce que j’en pense, le bon comme le moins bon. Si cette démarche vous parle, je serai ravi d’en discuter.</p>
+      <span class="pill">Me contacter <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
   </div>
 </section>
 
 <!-- ============ OUTILS ============ -->
-<section class="chapter verdict is-dark home-tools" id="outils" data-title="Mes outils">
-  <div class="wrap">
-    <header class="home-head">
-      <p class="eyebrow">Pour bien choisir</p>
-      <h2 class="h2-plain">Mes outils</h2>
-      <p>Avant d’acheter, j’aime comparer les modèles entre eux. J’ai donc construit des comparateurs que je mets à votre disposition. Le premier est prêt, les suivants arrivent.</p>
-    </header>
-    <div class="tools-grid">
-      <a class="tool tool-live" href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer" data-reveal>
-        <div class="tool-media" aria-hidden="true">
-          <img src="assets/montre-garmin.webp" alt="" width="264" height="324" loading="lazy">
-          <img src="assets/montre-suunto.webp" alt="" width="264" height="324" loading="lazy">
-          <img src="assets/montre-coros.webp" alt="" width="264" height="324" loading="lazy">
+<section class="home-tools is-dark" id="outils" aria-labelledby="tools-title">
+  <div class="tools-in">
+    <div class="tools-copy">
+      <p class="k">Comparateurs et guides</p>
+      <h2 id="tools-title">Des outils pour mieux choisir</h2>
+      <p>Avant d’acheter, j’aime comparer les modèles entre eux. J’ai donc construit des comparateurs que je mets à votre disposition. Le premier rassemble plus de trente montres Garmin, Suunto et Coros, les suivants sont en préparation.</p>
+      <a class="pill pill-light" href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Ouvrir le comparateur <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <ul class="soon" aria-label="Bientôt">
+        <li><span>Bientôt</span>Comparateur de frontales</li>
+        <li><span>Bientôt</span>Comparateur de chaussures</li>
+      </ul>
+    </div>
+    <div class="cmp" id="cmp">
+      <div class="cmp-bar"><i></i><i></i><i></i><strong>Comparateur de montres</strong><span>Aperçu</span></div>
+      <div class="cmp-body">
+        <p class="k">Comparer selon</p>
+        <p class="cmp-crit" id="cmp-crit">Autonomie GPS</p>
+        <div class="cmp-tabs" role="tablist" aria-label="Critère">
+          <button type="button" role="tab" class="is-on" aria-selected="true" data-c="auto">Autonomie GPS</button>
+          <button type="button" role="tab" aria-selected="false" data-c="prix">Prix</button>
         </div>
-        <p class="tool-status">En ligne</p>
-        <h3>Comparateur de montres</h3>
-        <p>J’y ai rassemblé plus de trente montres Garmin, Suunto et Coros. On peut les filtrer selon son budget et sa pratique, regarder leur autonomie de près, et chaque technologie y est expliquée simplement.</p>
-        <span class="hf-more">Ouvrir le comparateur <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-      <div class="tool tool-soon">
-        <p class="tool-status">Bientôt</p>
-        <h3>Comparateur de frontales</h3>
-        <p>Il vous aidera à trouver la lampe de vos sorties de nuit selon sa puissance, son autonomie et son poids.</p>
-      </div>
-      <div class="tool tool-soon">
-        <p class="tool-status">Bientôt</p>
-        <h3>Comparateur de chaussures</h3>
-        <p>Celui-ci servira à départager les modèles de route et de trail selon leur amorti, leur poids et leur drop.</p>
+        <div class="cmp-rows">
+          <div class="cr"><img src="assets/montre-suunto.webp" alt="" width="264" height="324" loading="lazy"><p><strong>Suunto Race 2</strong><span data-auto="55 h" data-prix="environ 499 €">55 h</span></p><i data-auto="100" data-prix="50" style="--w:100%"></i></div>
+          <div class="cr"><img src="assets/montre-garmin.webp" alt="" width="264" height="324" loading="lazy"><p><strong>Garmin Fenix 8</strong><span data-auto="35 h" data-prix="dès 999 €">35 h</span></p><i data-auto="64" data-prix="100" style="--w:64%"></i></div>
+          <div class="cr"><img src="assets/montre-coros.webp" alt="" width="264" height="324" loading="lazy"><p><strong>Coros Pace 4</strong><span data-auto="31 h" data-prix="269 €">31 h</span></p><i data-auto="56" data-prix="27" style="--w:56%"></i></div>
+        </div>
+        <p class="cmp-foot"><span>Chiffres tirés de mon comparateur</span><a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Voir les trente modèles <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
       </div>
     </div>
   </div>
 </section>
 
-</div>
-
 <!-- ============ CONTACT ============ -->
-<section class="contact home-contact" id="contact" data-title="Contact">
-  <img class="contact-bg" src="assets/bg-montblanc.webp" sizes="100vw" alt="" loading="lazy" data-speed="-8">
-  <div class="wrap home-contact-grid">
-    <div class="home-contact-copy">
-      <p class="eyebrow">On en parle ?</p>
-      <h2>Une question, une idée, <span>un projet ?</span></h2>
+<section class="home-contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact-card">
+    <div class="contact-copy">
+      <p class="k">On en parle ?</p>
+      <h2 id="contact-title">Une question, une idée, un projet&nbsp;?</h2>
       <p>Que vous soyez une marque qui aimerait me confier du matos ou simplement curieux de parler sentiers, écrivez-moi. Je vous lirai avec plaisir.</p>
-      <div class="contact-actions">
-        <a class="btn btn-ghost" href="https://www.instagram.com/maliklatrouite/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.5" cy="6.5" r="1.1"/></svg>Instagram</a>
-        <a class="btn btn-ghost" href="https://www.facebook.com/share/1Ji9u5Axjq/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M22 12a10 10 0 1 0-11.6 9.9v-7H8V12h2.4V9.8c0-2.4 1.4-3.8 3.6-3.8 1.1 0 2.2.2 2.2.2v2.5H15c-1.2 0-1.6.7-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
+      <div class="contact-social">
+        <a class="pill" href="https://www.instagram.com/maliklatrouite/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.5" cy="6.5" r="1.1"/></svg>Instagram</a>
+        <a class="pill" href="https://www.facebook.com/share/1Ji9u5Axjq/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M22 12a10 10 0 1 0-11.6 9.9v-7H8V12h2.4V9.8c0-2.4 1.4-3.8 3.6-3.8 1.1 0 2.2.2 2.2.2v2.5H15c-1.2 0-1.6.7-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>Facebook</a>
       </div>
     </div>
-
-    <form class="comment-form home-form" id="contact-form" data-mail="moc.liamg@etiuortal.kilam" novalidate>
+    <form class="home-form" id="contact-form" data-mail="moc.liamg@etiuortal.kilam" novalidate>
       <div class="field-row">
         <div class="field">
           <label for="cf-name">Votre prénom</label>
@@ -266,14 +281,14 @@
         <textarea id="cf-message" name="message" rows="5" required></textarea>
       </div>
       <p class="form-error" id="cf-error" hidden>Ajoutez votre prénom et votre message pour préparer le mail.</p>
-      <button class="btn" type="submit">Préparer mon message <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="pill pill-dark" type="submit">Préparer mon message <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="note">Le formulaire prépare un mail dans votre messagerie, il ne reste plus qu’à l’envoyer.</p>
       <div class="mail-preview" id="cf-preview" hidden>
         <p class="mp-title">Votre mail est prêt</p>
         <pre class="mp-body" id="cf-body"></pre>
         <div class="mp-actions">
-          <button class="btn btn-small" id="cf-open" type="button">Ouvrir ma messagerie</button>
-          <button class="btn btn-ghost btn-small" id="cf-copy" type="button">Copier le message</button>
+          <button class="pill pill-dark" id="cf-open" type="button">Ouvrir ma messagerie</button>
+          <button class="pill" id="cf-copy" type="button">Copier le message</button>
         </div>
       </div>
     </form>
@@ -282,19 +297,49 @@
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="site-footer">
-  <p class="footer-word" aria-hidden="true">Carnet d’Endurance</p>
-  <div class="wrap footer-inner">
-    <a class="footer-brand" href="#haut"><img src="assets/logo-light.png" alt="Carnet d’Endurance" width="900" height="227" loading="lazy"></a>
-    <p>Carnet d’Endurance · Mes petites aventures et mes tests matos</p>
-    <div class="footer-links">
-      <a href="#tests">Tests matos</a>
+<footer class="home-footer is-dark">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a href="#haut"><img src="assets/logo-light.png" alt="Carnet d’Endurance" width="900" height="227" loading="lazy"></a>
+      <p>Mes tests matos, mes entraînements et mes petites aventures, de la route jusqu’aux sommets.</p>
+      <a class="foot-cta" href="#contact">Me contacter <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </div>
+    <nav class="foot-col" aria-label="Explorer">
+      <p class="k">Explorer</p>
+      <a href="#tests">Mes derniers tests</a>
       <a href="#outils">Outils</a>
       <a href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Qui je suis</a>
-      <a href="https://www.instagram.com/maliklatrouite/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://www.facebook.com/share/1Ji9u5Axjq/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a href="#haut">Haut de page ↑</a>
+      <a href="#partenaires">Partenaires</a>
+    </nav>
+    <nav class="foot-col foot-follow" aria-label="Suivre">
+      <p class="k">Suivre le terrain</p>
+      <a href="https://www.instagram.com/maliklatrouite/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="https://www.facebook.com/share/1Ji9u5Axjq/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="#contact">Contact <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </nav>
+  </div>
+
+  <div class="partner" id="partenaires" data-partner="lyophilise" aria-label="Partenaire : Lyophilise &amp; Co">
+    <div class="wrap partner-in">
+      <a class="partner-logo" href="https://www.lyophilise.fr/" target="_blank" rel="sponsored noopener"><img src="assets/partenaires/lyophilise.svg" alt="Lyophilise &amp; Co" width="332" height="210" loading="lazy"></a>
+      <div class="partner-copy">
+        <p class="k">Mon partenaire · Collaboration commerciale</p>
+        <h2>Bien plus que des repas lyophilisés.</h2>
+        <p>Lyophilise &amp; Co rassemble nutrition sportive, réchauds, filtres à eau et matériel de bivouac pour les sorties en autonomie. Utiliser mon code soutient ce carnet et m’aide à financer mes prochains projets.</p>
+      </div>
+      <div class="partner-deal">
+        <p>10&nbsp;% de réduction avec le code</p>
+        <button class="partner-code" type="button" data-code="MALIK" aria-label="Copier le code promo MALIK"><strong>MALIK</strong><span>Copier</span></button>
+        <a href="https://www.lyophilise.fr/" target="_blank" rel="sponsored noopener">Découvrir leur univers <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <small>Lien et code affiliés</small>
+      </div>
     </div>
+  </div>
+
+  <div class="wrap foot-bottom">
+    <p>© 2026 Carnet d’Endurance · Contenu indépendant</p>
+    <p>Route · Trail · Randonnée · Fastpacking</p>
+    <a href="#haut">Haut de page ↑</a>
   </div>
 </footer>
 
@@ -321,7 +366,7 @@
 <script src="app.js"></script>
 
 <script>
-/* Bandeau sombre : l'en-tête passe en clair quand on le traverse */
+/* Sections sombres : l'en-tête passe en clair quand il les survole */
 (() => {
   const dark = document.querySelectorAll('.is-dark');
   if (!dark.length || !('IntersectionObserver' in window)) return;
@@ -372,11 +417,12 @@
   });
 })();
 
-/* Hero : les thèmes défilent tout seuls, avec onglets, pause et glissé au doigt */
+/* Hero : les thèmes défilent tout seuls, avec repères, pause et glissé au doigt */
 (() => {
   const hero = document.getElementById('haut');
   const slides = [...hero.querySelectorAll('.hs-slide')];
   const tabs = [...hero.querySelectorAll('.hs-tab')];
+  const now = document.getElementById('hs-now');
   const pauseBtn = document.getElementById('hs-pause');
   const DURATION = 7000;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -391,6 +437,7 @@
       s.querySelectorAll('a').forEach((a) => { if (on) a.removeAttribute('tabindex'); else a.tabIndex = -1; });
     });
     tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', String(k === i)); });
+    now.textContent = slides[i].getAttribute('aria-label');
     restart();
   }
   function restart() {
@@ -416,5 +463,42 @@
   });
   document.addEventListener('visibilitychange', () => { hold = document.hidden; restart(); });
   if (reduce) setPaused(true); else restart();
+})();
+
+/* Carrousel des tests : flèches et clavier */
+(() => {
+  const car = document.getElementById('car');
+  const step = () => (car.querySelector('.tc')?.getBoundingClientRect().width || 300) + 24;
+  document.getElementById('car-prev').addEventListener('click', () => car.scrollBy({ left: -step(), behavior: 'smooth' }));
+  document.getElementById('car-next').addEventListener('click', () => car.scrollBy({ left: step(), behavior: 'smooth' }));
+  car.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); car.scrollBy({ left: step(), behavior: 'smooth' }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); car.scrollBy({ left: -step(), behavior: 'smooth' }); }
+  });
+})();
+
+/* Aperçu du comparateur : autonomie ou prix */
+(() => {
+  const box = document.getElementById('cmp');
+  const crit = document.getElementById('cmp-crit');
+  box.querySelectorAll('.cmp-tabs button').forEach((b) => b.addEventListener('click', () => {
+    const c = b.dataset.c;
+    box.querySelectorAll('.cmp-tabs button').forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+    crit.textContent = b.textContent;
+    box.querySelectorAll('.cr').forEach((r) => {
+      const i = r.querySelector('i'), s = r.querySelector('p span');
+      i.style.setProperty('--w', i.dataset[c] + '%'); s.textContent = s.dataset[c];
+    });
+  }));
+})();
+
+/* Code promo du partenaire : bouton Copier */
+(() => {
+  document.querySelectorAll('.partner-code').forEach((b) => b.addEventListener('click', async () => {
+    const lab = b.querySelector('span');
+    try { await navigator.clipboard.writeText(b.dataset.code); } catch (_) {}
+    b.classList.add('is-copied'); lab.textContent = 'Copié !';
+    setTimeout(() => { b.classList.remove('is-copied'); lab.textContent = 'Copier'; }, 2200);
+  }));
 })();
 </script>

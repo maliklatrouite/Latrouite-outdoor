@@ -104,11 +104,6 @@
 .mosaic-group .m-big, .mosaic-group .m-land { grid-column: span 3; }
 .mosaic-group .m-big button, .mosaic-group .m-land button { aspect-ratio: 4 / 3; }
 
-.mosaic-matos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.mosaic-matos .m-item button { aspect-ratio: 3 / 4; }
-@media (max-width: 900px) { .mosaic-matos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .mosaic-matos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
 .about-text-2 { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .about-quote.about-quote-wide { max-width: 52rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
 

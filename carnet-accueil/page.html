@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="home.css?v=1">
+<link rel="stylesheet" href="home.css?v=5">
 
 <a class="skip" href="#article">Aller au contenu</a>
 
@@ -52,37 +52,63 @@
 
 <main>
 
-<!-- ============ HERO : de la montagne à la route ============ -->
-<section class="home-hero" id="haut" aria-labelledby="hero-title">
-  <div class="home-hero-photos">
-    <figure class="hh-photo hh-mountain">
-      <button class="zoomable" type="button" data-zoom="assets/gta-paysage.webp" data-caption="Sur la Grande Traversée des Alpes (GTA), en 2026." aria-label="Agrandir : Malik sur un sentier de montagne.">
-        <img src="assets/gta-paysage.webp" srcset="assets/gta-paysage-560.webp 560w, assets/gta-paysage.webp 900w" sizes="(max-width: 900px) 100vw, 34vw" alt="Malik, sac sur le dos, sur un sentier fleuri au pied d’une grande paroi, sous un ciel bleu." width="900" height="1600" fetchpriority="high">
-      </button>
-      <figcaption>Sur la Grande Traversée des Alpes (GTA), en 2026</figcaption>
-    </figure>
-    <figure class="hh-photo hh-trail">
-      <button class="zoomable" type="button" data-zoom="assets/trail-automne.webp" data-caption="Sur le Trail des Hospitaliers, en 2025." aria-label="Agrandir : Malik en trail, dans une forêt d’automne.">
-        <img src="assets/trail-automne.webp" srcset="assets/trail-automne-560.webp 560w, assets/trail-automne.webp 933w" sizes="34vw" alt="Malik qui court sur un sentier couvert de feuilles d’automne, dans une forêt jaune et orange." width="933" height="1400">
-      </button>
-      <figcaption>Sur le Trail des Hospitaliers, en 2025</figcaption>
-    </figure>
-    <figure class="hh-photo hh-road">
-      <button class="zoomable" type="button" data-zoom="assets/piste-10km.webp" data-caption="Les derniers mètres à Tournefeuille, pour passer enfin sous la barre symbolique des 35 minutes au 10 km." aria-label="Agrandir : Malik en plein effort sur une piste d’athlétisme.">
-        <img src="assets/piste-10km.webp" srcset="assets/piste-10km-560.webp 560w, assets/piste-10km.webp 933w" sizes="34vw" alt="Malik en plein effort sur une piste d’athlétisme, dossard 415, deux coureurs derrière lui." width="933" height="1400">
-      </button>
-      <figcaption>Sur 10 km, à Tournefeuille, en 2026</figcaption>
-    </figure>
+<!-- ============ HERO : un grand visuel qui défile sur les thèmes du site ============ -->
+<section class="home-hero" id="haut" aria-roledescription="carrousel" aria-label="Les thèmes du carnet">
+  <div class="hs-track" id="hs-track" aria-live="off">
+
+    <article class="hs-slide is-active" id="hs-bienvenue" aria-roledescription="diapositive" aria-label="Bienvenue">
+      <picture class="hs-photo">
+        <source media="(max-width: 900px)" srcset="assets/gta-paysage.webp">
+        <img src="assets/lever-ecrins.webp" srcset="assets/lever-ecrins-960.webp 960w, assets/lever-ecrins.webp 2000w" sizes="100vw" alt="" width="2000" height="1500" fetchpriority="high">
+      </picture>
+      <div class="wrap hs-copy">
+        <p class="eyebrow">Bienvenue</p>
+        <h1 class="hs-title">Carnet d’<span>Endurance</span></h1>
+        <p class="hs-text">De l’aventure en montagne à la course sur route, je partage ici mes entraînements, mes tests matos et les astuces que j’apprends en chemin.</p>
+        <a class="btn" href="#qui">Faire connaissance <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <p class="hs-caption"><span class="pin-dot" aria-hidden="true"></span>Mon bivouac au lever du soleil, sur le tour des Écrins, en 2024</p>
+    </article>
+
+    <article class="hs-slide" id="hs-tests" aria-roledescription="diapositive" aria-label="Tests matos" aria-hidden="true">
+      <picture class="hs-photo">
+        <source media="(max-width: 900px)" srcset="assets/bd-sommet-600.webp 600w, assets/bd-sommet.webp 1200w" sizes="100vw">
+        <img src="assets/bd-montee.webp" srcset="assets/bd-montee-1200.webp 1200w, assets/bd-montee.webp 1599w" sizes="100vw" alt="" width="1599" height="1200" loading="lazy">
+      </picture>
+      <div class="wrap hs-copy">
+        <p class="eyebrow">Tests matos</p>
+        <h2 class="hs-title">Testé sur <span>le terrain</span></h2>
+        <p class="hs-text">Chaque objet passe des semaines avec moi, en course comme en itinérance, avant que j’écrive une ligne à son sujet.</p>
+        <a class="btn" href="#tests" tabindex="-1">Voir mes tests <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <p class="hs-caption"><span class="pin-dot" aria-hidden="true"></span>Mon initiation à l’alpinisme dans le massif des Écrins, en 2025</p>
+    </article>
+
+    <article class="hs-slide" id="hs-outils" aria-roledescription="diapositive" aria-label="Outils" aria-hidden="true">
+      <picture class="hs-photo">
+        <source media="(max-width: 900px)" srcset="assets/or-sommet-900.webp 900w, assets/or-sommet.webp 1170w" sizes="100vw">
+        <img src="assets/lac.webp" srcset="assets/lac-960.webp 960w, assets/lac.webp 1400w" sizes="100vw" alt="" width="1400" height="1050" loading="lazy">
+      </picture>
+      <div class="wrap hs-copy">
+        <p class="eyebrow">Outils</p>
+        <h2 class="hs-title">Choisir sans <span>se tromper</span></h2>
+        <p class="hs-text">Des comparateurs clairs pour trouver l’équipement qui vous correspond, à commencer par les montres de sport.</p>
+        <a class="btn" href="#outils" tabindex="-1">Découvrir les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </article>
+
   </div>
 
-  <div class="wrap home-hero-copy">
-    <p class="eyebrow">Bienvenue</p>
-    <h1 id="hero-title">Carnet d’<span>Endurance</span></h1>
-    <p class="home-hero-lead">De l’aventure en montagne à la course sur route, je partage ici mes entraînements, mes tests matos et les astuces que j’apprends en chemin.</p>
-    <div class="home-hero-actions">
-      <a class="btn" href="#tests">Lire mes tests <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-ghost" href="#qui">Faire connaissance</a>
+  <div class="wrap hs-nav">
+    <div class="hs-tabs" role="tablist" aria-label="Choisir un thème">
+      <button class="hs-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="hs-bienvenue"><span class="hs-bar"><i></i></span>Bienvenue</button>
+      <button class="hs-tab" type="button" role="tab" aria-selected="false" aria-controls="hs-tests"><span class="hs-bar"><i></i></span>Tests matos</button>
+      <button class="hs-tab" type="button" role="tab" aria-selected="false" aria-controls="hs-outils"><span class="hs-bar"><i></i></span>Outils</button>
     </div>
+    <button class="icon-btn hs-pause" id="hs-pause" type="button" aria-label="Mettre le défilement en pause" aria-pressed="false">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg>
+    </button>
   </div>
 </section>
 
@@ -208,7 +234,7 @@
 
 <!-- ============ CONTACT ============ -->
 <section class="contact home-contact" id="contact" data-title="Contact">
-  <img class="contact-bg" src="assets/lever-ecrins.webp" srcset="assets/lever-ecrins-960.webp 960w, assets/lever-ecrins.webp 2000w" sizes="100vw" alt="" loading="lazy" data-speed="-8">
+  <img class="contact-bg" src="assets/bg-montblanc.webp" sizes="100vw" alt="" loading="lazy" data-speed="-8">
   <div class="wrap home-contact-grid">
     <div class="home-contact-copy">
       <p class="eyebrow">On en parle ?</p>
@@ -344,5 +370,51 @@
     try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {}
     say(ok ? 'Message copié' : 'Sélectionnez le texte pour le copier');
   });
+})();
+
+/* Hero : les thèmes défilent tout seuls, avec onglets, pause et glissé au doigt */
+(() => {
+  const hero = document.getElementById('haut');
+  const slides = [...hero.querySelectorAll('.hs-slide')];
+  const tabs = [...hero.querySelectorAll('.hs-tab')];
+  const pauseBtn = document.getElementById('hs-pause');
+  const DURATION = 7000;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, timer = null, paused = reduce, hold = false;
+  hero.style.setProperty('--hs-dur', DURATION + 'ms');
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => {
+      const on = k === i;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', String(!on));
+      s.querySelectorAll('a').forEach((a) => { if (on) a.removeAttribute('tabindex'); else a.tabIndex = -1; });
+    });
+    tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', String(k === i)); });
+    restart();
+  }
+  function restart() {
+    clearTimeout(timer);
+    hero.classList.remove('is-running'); void hero.offsetWidth;
+    if (!paused && !hold) { hero.classList.add('is-running'); timer = setTimeout(() => show(i + 1), DURATION); }
+  }
+  tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
+  function setPaused(p) {
+    paused = p; hero.classList.toggle('is-paused', p);
+    pauseBtn.setAttribute('aria-pressed', String(p));
+    pauseBtn.setAttribute('aria-label', p ? 'Relancer le défilement' : 'Mettre le défilement en pause');
+    restart();
+  }
+  pauseBtn.addEventListener('click', () => setPaused(!paused));
+  hero.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { hold = true; restart(); } });
+  hero.addEventListener('focusout', () => { hold = false; restart(); });
+  let x0 = null;
+  hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchend', (e) => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+  });
+  document.addEventListener('visibilitychange', () => { hold = document.hidden; restart(); });
+  if (reduce) setPaused(true); else restart();
 })();
 </script>

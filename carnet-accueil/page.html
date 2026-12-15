@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="home.css?v=8">
+<link rel="stylesheet" href="home.css?v=9">
 
 <a class="skip" href="#qui">Aller au contenu</a>
 
@@ -218,21 +218,24 @@
       </ul>
     </div>
     <div class="cmp" id="cmp">
-      <div class="cmp-bar"><i></i><i></i><i></i><strong>Comparateur de montres</strong><span>Aperçu</span></div>
+      <div class="cmp-bar"><i></i><i></i><i></i><strong>Comparateur de montres</strong><span class="cmp-demo"><b></b>Démo</span></div>
       <div class="cmp-body">
-        <p class="k">Comparer selon</p>
-        <p class="cmp-crit" id="cmp-crit">Autonomie GPS</p>
+        <p class="k">Classer selon</p>
+        <p class="cmp-crit" id="cmp-crit" aria-live="polite">L’autonomie GPS</p>
         <div class="cmp-tabs" role="tablist" aria-label="Critère">
-          <button type="button" role="tab" class="is-on" aria-selected="true" data-c="auto">Autonomie GPS</button>
-          <button type="button" role="tab" aria-selected="false" data-c="prix">Prix</button>
+          <button type="button" role="tab" class="is-on" aria-selected="true" data-c="auto" data-t="L’autonomie GPS" data-best="La plus endurante">Autonomie GPS</button>
+          <button type="button" role="tab" aria-selected="false" data-c="prix" data-t="Le prix" data-best="La moins chère">Prix</button>
+          <button type="button" role="tab" aria-selected="false" data-c="poids" data-t="Le poids" data-best="La plus légère">Poids</button>
         </div>
-        <div class="cmp-rows">
-          <div class="cr"><img src="assets/montre-suunto.webp" alt="" width="264" height="324" loading="lazy"><p><strong>Suunto Race 2</strong><span data-auto="55 h" data-prix="environ 499 €">55 h</span></p><i data-auto="100" data-prix="50" style="--w:100%"></i></div>
-          <div class="cr"><img src="assets/montre-garmin.webp" alt="" width="264" height="324" loading="lazy"><p><strong>Garmin Fenix 8</strong><span data-auto="35 h" data-prix="dès 999 €">35 h</span></p><i data-auto="64" data-prix="100" style="--w:64%"></i></div>
-          <div class="cr"><img src="assets/montre-coros.webp" alt="" width="264" height="324" loading="lazy"><p><strong>Coros Pace 4</strong><span data-auto="31 h" data-prix="269 €">31 h</span></p><i data-auto="56" data-prix="27" style="--w:56%"></i></div>
+        <div class="cmp-rows" id="cmp-rows">
+          <div class="cr" data-auto="65" data-prix="599" data-poids="74"><img src="assets/montre-vertical2.webp" alt="" width="259" height="320" loading="lazy"><p><strong>Suunto Vertical 2</strong><span data-auto="65 h" data-prix="599 €" data-poids="74 g">65 h</span></p><i data-auto="100" data-prix="96" data-poids="100" style="--w:100%"></i><em class="cr-best"></em></div>
+          <div class="cr" data-auto="55" data-prix="499" data-poids="65"><img src="assets/montre-suunto.webp" alt="" width="265" height="320" loading="lazy"><p><strong>Suunto Race 2</strong><span data-auto="55 h" data-prix="environ 499 €" data-poids="65 g">55 h</span></p><i data-auto="85" data-prix="80" data-poids="88" style="--w:85%"></i><em class="cr-best"></em></div>
+          <div class="cr" data-auto="31" data-prix="625" data-poids="53"><img src="assets/montre-fr965.webp" alt="" width="261" height="320" loading="lazy"><p><strong>Garmin Forerunner 965</strong><span data-auto="31 h" data-prix="environ 625 €" data-poids="53 g">31 h</span></p><i data-auto="48" data-prix="100" data-poids="72" style="--w:48%"></i><em class="cr-best"></em></div>
+          <div class="cr" data-auto="31" data-prix="269" data-poids="32"><img src="assets/montre-coros.webp" alt="" width="238" height="320" loading="lazy"><p><strong>Coros Pace 4</strong><span data-auto="31 h" data-prix="269 €" data-poids="32 g">31 h</span></p><i data-auto="48" data-prix="43" data-poids="43" style="--w:48%"></i><em class="cr-best"></em></div>
         </div>
-        <p class="cmp-foot"><span>Chiffres tirés de mon comparateur</span><a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Voir les trente modèles <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+        <p class="cmp-foot"><span>Chiffres de mon comparateur (versions les plus légères)</span><a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Voir les trente modèles <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
       </div>
+      <span class="cmp-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M5 3l14 8.2-6.1 1.4L9.6 19z"/></svg></span>
     </div>
   </div>
 </section>
@@ -465,19 +468,69 @@
   });
 })();
 
-/* Aperçu du comparateur : autonomie ou prix */
+/* Aperçu du comparateur : mode démo qui change de critère tout seul, puis la main au visiteur */
 (() => {
   const box = document.getElementById('cmp');
+  if (!box) return;
   const crit = document.getElementById('cmp-crit');
-  box.querySelectorAll('.cmp-tabs button').forEach((b) => b.addEventListener('click', () => {
+  const list = document.getElementById('cmp-rows');
+  const tabs = [...box.querySelectorAll('.cmp-tabs button')];
+  const cursor = box.querySelector('.cmp-cursor');
+  const low = { auto: false, prix: true, poids: true };   // pour le prix et le poids, le plus bas passe devant
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function select(b) {
     const c = b.dataset.c;
-    box.querySelectorAll('.cmp-tabs button').forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); });
-    crit.textContent = b.textContent;
-    box.querySelectorAll('.cr').forEach((r) => {
+    tabs.forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+    crit.textContent = b.dataset.t;
+    const rows = [...list.children];
+    const before = new Map(rows.map((r) => [r, r.getBoundingClientRect().top]));
+    rows.forEach((r) => {
       const i = r.querySelector('i'), s = r.querySelector('p span');
       i.style.setProperty('--w', i.dataset[c] + '%'); s.textContent = s.dataset[c];
     });
+    rows.sort((x, y) => (low[c] ? 1 : -1) * (Number(x.dataset[c]) - Number(y.dataset[c])));
+    rows.forEach((r) => list.appendChild(r));
+    rows.forEach((r, k) => {
+      r.classList.toggle('is-best', k === 0);
+      r.querySelector('.cr-best').textContent = k === 0 ? b.dataset.best : '';
+      if (reduce) return;
+      const dy = before.get(r) - r.getBoundingClientRect().top;
+      if (dy) r.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.22,.8,.2,1)' });
+    });
+  }
+
+  let step = 0, timer = null, live = false, hold = false, taken = false;
+  function moveCursorTo(b, then) {
+    const bb = box.getBoundingClientRect(), r = b.getBoundingClientRect();
+    cursor.style.transform = `translate(${r.left - bb.left + r.width * 0.55}px, ${r.top - bb.top + r.height * 0.6}px)`;
+    setTimeout(() => { cursor.classList.add('is-click'); then(); setTimeout(() => cursor.classList.remove('is-click'), 420); }, 750);
+  }
+  function tick() {
+    clearTimeout(timer);
+    if (!live || hold || taken) return;
+    step = (step + 1) % tabs.length;
+    box.classList.add('is-demo');
+    moveCursorTo(tabs[step], () => select(tabs[step]));
+    timer = setTimeout(tick, 3400);
+  }
+  function stopDemo() { clearTimeout(timer); box.classList.remove('is-demo'); }
+
+  tabs.forEach((b, k) => b.addEventListener('click', (e) => {
+    if (e.isTrusted) { taken = true; stopDemo(); box.classList.add('is-manual'); }
+    step = k; select(b);
   }));
+  box.addEventListener('pointerenter', () => { hold = true; stopDemo(); });
+  box.addEventListener('pointerleave', () => { hold = false; if (!taken) timer = setTimeout(tick, 1600); });
+  box.addEventListener('focusin', () => { hold = true; stopDemo(); });
+  box.addEventListener('focusout', () => { hold = false; });
+
+  select(tabs[0]);
+  if (reduce) { box.classList.add('is-manual'); return; }
+  new IntersectionObserver(([e]) => {
+    live = e.isIntersecting;
+    if (live && !hold && !taken) timer = setTimeout(tick, 1400); else stopDemo();
+  }, { threshold: 0.45 }).observe(box);
 })();
 
 /* Code promo du partenaire : bouton Copier */

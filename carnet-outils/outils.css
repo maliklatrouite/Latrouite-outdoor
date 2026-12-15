@@ -1,0 +1,60 @@
+/* Carnet d’Endurance — page « Outils et ressources » (15 déc. 2026)
+   Même famille que la page d’accueil : fond blanc, titres en capitales condensées,
+   surtitres ocre avec trait, phrases d’introduction en Jost, une carte sombre pour le contraste. */
+
+body { background: #fff; }
+.ou-lead { font: 400 clamp(1.05rem, 1rem + .35vw, 1.25rem)/1.55 var(--futura); color: var(--mist); max-width: 40rem; }
+
+/* ---------- En-tête de page ---------- */
+.ou-hero { padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem)) 0 clamp(2rem, 4vw, 3.5rem); overflow: hidden; }
+.ou-hero-in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.ou-hero h1 { font: 700 clamp(3.2rem, 1.8rem + 5.6vw, 6.6rem)/.88 var(--display); text-transform: uppercase; letter-spacing: 0; margin: 0 0 1.5rem; }
+.ou-hero-watches { position: relative; display: flex; justify-content: center; align-items: center; aspect-ratio: 1.25; }
+.ou-hero-watches::before { content: ""; position: absolute; inset: 6% 10%; border-radius: 50%; background: radial-gradient(closest-side, #f4efe6, rgba(244, 239, 230, 0)); }
+.ou-hero-watches img { position: relative; width: 34%; height: auto; mix-blend-mode: multiply; }
+.ou-hero-watches img:nth-child(1) { transform: translate(18%, 8%) rotate(-9deg); }
+.ou-hero-watches img:nth-child(2) { z-index: 1; width: 40%; transform: translateY(-4%); }
+.ou-hero-watches img:nth-child(3) { transform: translate(-18%, 10%) rotate(8deg); }
+
+/* ---------- Les outils ---------- */
+.ou-list { padding: 0 0 clamp(4rem, 8vw, 6.5rem); }
+.ou-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.ou-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; padding: clamp(1.5rem, 2.6vw, 2.1rem); border-radius: 26px; background: var(--cream); color: #1c1814; text-decoration: none; }
+.ou-card h2 { font: 700 clamp(1.7rem, 1.3rem + 1vw, 2.2rem)/.95 var(--display); text-transform: uppercase; margin: .2rem 0 0; max-width: 14ch; }
+.ou-card p { color: #5d554d; font-size: .98rem; line-height: 1.55; }
+.ou-tag { padding: .38rem .7rem; border-radius: 99px; border: 1px solid rgba(168, 95, 23, .45); color: #a85f17; font: 700 .62rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+
+.ou-card-live {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 4rem); align-content: center;
+  min-height: 330px; padding: clamp(2rem, 4.5vw, 3.6rem); overflow: hidden; isolation: isolate;
+  background: radial-gradient(60% 80% at 92% 100%, rgba(227, 160, 74, .2), transparent 70%), radial-gradient(50% 60% at 0% 0%, rgba(236, 122, 53, .08), transparent 70%), #17120d;
+  color: #fff; transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.ou-card-live > :not(.ou-card-watches) { grid-column: 1; }
+.ou-card-live h2 { font-size: clamp(2.6rem, 1.6rem + 3.2vw, 4.4rem); color: #fff; }
+.ou-card-live p { color: rgba(244, 241, 235, .74); max-width: 34rem; font-size: 1.02rem; }
+.ou-tag-live { border-color: rgba(227, 160, 74, .55); color: #e3a04a; justify-self: start; }
+.ou-go { justify-self: start; display: inline-flex; align-items: center; gap: .6rem; margin-top: .8rem; padding: .9rem 1.35rem; border-radius: 99px; background: #f4f1eb; color: #1c1814; font: 700 .76rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; transition: background .3s, transform .3s var(--ease); }
+.ou-go svg { width: 16px; height: 16px; }
+.ou-card-live:hover { transform: translateY(-4px); box-shadow: 0 40px 70px -40px rgba(0, 0, 0, .6); }
+.ou-card-live:hover .ou-go { background: #fff; }
+.ou-card-watches { grid-column: 2; grid-row: 1 / span 4; display: flex; justify-content: center; align-items: center; gap: 0; }
+.ou-card-watches img { width: 33%; height: auto; border-radius: 50%; background: #fff; padding: 6%; aspect-ratio: 1; object-fit: contain; box-shadow: 0 30px 50px -25px rgba(0, 0, 0, .8); }
+.ou-card-watches img:nth-child(1) { transform: translate(14%, 10%) scale(.9); }
+.ou-card-watches img:nth-child(2) { z-index: 1; transform: translateY(-6%) scale(1.08); }
+.ou-card-watches img:nth-child(3) { transform: translate(-14%, 12%) scale(.9); }
+
+/* ---------- Le comparateur ---------- */
+.ou-tool { padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(4rem, 8vw, 6.5rem); border-top: 1px solid var(--line); }
+.ou-tool-head { margin-bottom: clamp(1.8rem, 3.5vw, 2.6rem); }
+.ou-tool-head h2 { margin: 0 0 1.2rem; }
+
+/* ---------- Tablette et téléphone ---------- */
+@media (max-width: 900px) {
+  .ou-hero-in { grid-template-columns: 1fr; }
+  .ou-hero-watches { max-width: 420px; width: 100%; margin: -1rem auto 0; aspect-ratio: 1.5; }
+  .ou-grid { grid-template-columns: 1fr; }
+  .ou-card-live { grid-template-columns: 1fr; }
+  .ou-card-live > * { grid-column: 1 !important; }
+  .ou-card-watches { grid-row: auto; order: -1; width: 100%; max-width: 360px; margin: 0 auto .6rem; }
+}

@@ -1,0 +1,444 @@
+/* Comparateur de montres GPS — styles d'origine, limités au bloc .cw (généré par scope_css.py), puis la couche aux couleurs du site en bas. */
+.cw, .cw * { box-sizing: border-box; margin:0; padding:0; }
+.cw { color-scheme: light;
+    --bg:#f4f5f7; --card:#fff; --ink:#1c1814; --muted:#6b6259; --line:#e5e8ec;
+    --accent:#1c1814; --accent2:#0f766e; --warn:#f97316; --ok:#10b981; }
+.cw { font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; padding-bottom:60px; }
+.cw .cw-tabs { display:flex; gap:4px; background:#1c1814; padding:0 12px; flex-wrap:wrap; position:sticky; top:0; z-index:200; }
+.cw .cw-tabs button { background:none; border:none; color:#a39a90; padding:14px 18px; font-size:14px; font-weight:600; cursor:pointer; border-bottom:3px solid transparent; }
+.cw .cw-tabs button.active { color:#fff; border-bottom-color:#3b82f6; }
+.cw .cw-tabs button:hover { color:#ebe4d7; }
+.cw .cw-main { max-width:1250px; margin:0 auto; padding:24px 20px; }
+.cw .view { display:none; }
+.cw .view.active { display:block; }
+.cw h2.view-title { font-size:20px; margin-bottom:4px; }
+.cw .view-desc { color:var(--muted); font-size:14px; margin-bottom:20px; }
+.cw .toolbar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; align-items:flex-start; }
+.cw .dd { position:relative; }
+.cw .dd-btn { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:9px 14px; font-size:13.5px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:8px; min-width:130px; justify-content:space-between; }
+.cw .dd-btn span { color:var(--ink); }
+.cw .dd-btn:hover { border-color:#d8d0c4; }
+.cw .dd-btn .cnt { background:var(--accent); color:#fff; border-radius:10px; font-size:11px; padding:1px 7px; }
+.cw .dd-panel { display:none; position:absolute; top:calc(100% + 4px); left:0; background:var(--card); border:1px solid var(--line); border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,.12); padding:12px; z-index:150; min-width:220px; max-height:320px; overflow-y:auto; }
+.cw .dd-panel.open { display:block; }
+.cw .dd-panel label { display:flex; align-items:center; gap:8px; padding:5px 6px; font-size:13.5px; font-weight:500; cursor:pointer; border-radius:6px; }
+.cw .dd-panel label:hover { background:#faf7f1; }
+.cw .dd-panel input[type=checkbox] { width:16px; height:16px; cursor:pointer; }
+.cw .dd-range { display:flex; align-items:center; gap:6px; font-size:13px; padding:4px 6px; }
+.cw .dd-range input { width:80px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font-size:13px; }
+.cw .reset-btn { background:#f4efe6; border:1px solid var(--line); border-radius:9px; padding:9px 16px; font-size:13px; cursor:pointer; font-weight:600; }
+.cw .reset-btn:hover { background:#ebe4d7; }
+.cw .count { font-size:13px; color:var(--muted); margin-bottom:10px; }
+.cw .mode-switch { display:flex; gap:0; margin-bottom:16px; border:1px solid var(--line); border-radius:9px; overflow:hidden; width:fit-content; }
+.cw .mode-switch button { background:var(--card); border:none; padding:9px 18px; font-size:13.5px; font-weight:600; cursor:pointer; color:var(--muted); }
+.cw .mode-switch button.active { background:var(--accent); color:#fff; }
+.cw .table-wrap { overflow-x:auto; background:var(--card); border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.cw table { border-collapse:collapse; width:100%; font-size:13px; }
+.cw th, .cw td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--line); white-space:nowrap; font-size:13px; }
+.cw td, .cw td *:not(.feat-ico) { font-size:13px !important; }
+.cw th { background:#eef2f7; font-size:11px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); position:sticky; top:0; z-index:3; cursor:pointer; }
+.cw th:first-child, .cw td:first-child { position:sticky; left:0; z-index:2; background:#fff; box-shadow:1px 0 0 var(--line); }
+.cw tr:nth-child(even) td:first-child { background:#fafafa; }
+.cw thead th:first-child { z-index:4; background:#eef2f7; }
+.cw tr:hover td:first-child { background:#faf7f1; }
+.cw .m-garmin { color:#1c1814; }
+.cw .m-coros { color:#b91c1c; }
+.cw .m-suunto { color:#1d4ed8; }
+.cw tr.row-garmin td { background:#faf7f1; }
+.cw tr.row-coros  td { background:#fef2f2; }
+.cw tr.row-suunto td { background:#eff6ff; }
+.cw tr.row-garmin td:first-child { background:#f4efe6; }
+.cw tr.row-coros  td:first-child { background:#fee2e2; }
+.cw tr.row-suunto td:first-child { background:#dbeafe; }
+.cw tr.row-garmin:hover td, .cw tr.row-coros:hover td, .cw tr.row-suunto:hover td { filter:brightness(0.97); }
+.cw th:hover { background:#eef2f7; }
+.cw tr:hover td { background:#faf7f1; }
+.cw .badge { display:inline-block; border-radius:5px; padding:1px 7px; font-size:11px; font-weight:600; }
+.cw .badge.actuelle { background:#dcfce7; color:#166534; }
+.cw .badge.remplacée { background:#fef9c3; color:#854d0e; }
+.cw .badge.arrêtée { background:#fee2e2; color:#991b1b; }
+.cw .yes { color:var(--ok); font-weight:700; }
+.cw .no { color:#d8d0c4; }
+.cw .marque-tag { font-weight:700; }
+.cw .model-link.m-garmin { color:#1c1814;border-bottom-color:#1c1814 }
+.cw .model-link.m-coros { color:#dc2626;border-bottom-color:#dc2626 }
+.cw .model-link.m-suunto { color:#1d4ed8;border-bottom-color:#1d4ed8 }
+.cw .model-link { color:var(--accent); font-weight:700; cursor:pointer; text-decoration:none; border-bottom:1px dotted var(--accent); }
+.cw .model-link:hover { color:#2563eb; }
+.cw .promo-price { color:#dc2626; font-weight:700; }
+.cw .promo-old { color:var(--muted); text-decoration:line-through; font-size:11px; margin-left:4px; }
+.cw .col-toggle { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:16px; }
+.cw .col-toggle h3 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:10px; }
+.cw .col-toggle .cols { display:flex; flex-wrap:wrap; gap:6px; }
+.cw .col-chip { border:1px solid var(--line); background:#faf7f1; border-radius:16px; padding:4px 12px; font-size:12.5px; cursor:pointer; user-select:none; }
+.cw .col-chip.on { background:var(--accent2); color:#fff; border-color:var(--accent2); }
+.cw .cmp-picker { background:var(--card); border-radius:12px; padding:18px 20px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.cw .cmp-search { width:100%; padding:10px 14px; border:1px solid var(--line); border-radius:8px; font-size:14px; margin-bottom:12px; }
+.cw .cmp-list { display:flex; flex-wrap:wrap; gap:8px; max-height:220px; overflow-y:auto; }
+.cw .cmp-item { border:1px solid var(--line); border-radius:8px; padding:7px 12px; font-size:13px; cursor:pointer; background:#faf7f1; }
+.cw .cmp-item.sel { background:var(--accent); color:#fff; border-color:var(--accent); }
+.cw .cmp-item:hover { border-color:#d8d0c4; }
+.cw .cmp-selected-bar { margin:12px 0; font-size:13px; color:var(--muted); }
+.cw .fiche-select, .cw .gamme-select { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
+.cw .fiche-select select, .cw .gamme-select select { padding:10px 14px; font-size:15px; border:1px solid var(--line); border-radius:8px; min-width:240px; }
+.cw .fiche-card { background:var(--card); border-radius:14px; padding:24px 28px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.cw .fiche-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:4px; }
+.cw .fiche-head h3 { font-size:24px; }
+.cw .fiche-price { font-size:18px; font-weight:700; color:var(--accent2); }
+.cw .fiche-sub { color:var(--muted); font-size:13px; margin-bottom:20px; }
+.cw .spec-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px 24px; margin-bottom:20px; }
+.cw .spec-grid .s b { display:block; font-size:11px; text-transform:uppercase; color:var(--muted); letter-spacing:.03em; margin-bottom:2px; }
+.cw .spec-grid .s span { font-size:14.5px; }
+.cw .feat-block { margin:18px 0 8px; }
+.cw .feat-block h4 { font-size:14px; margin-bottom:10px; color:#1c1814; }
+.cw .feat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(185px,1fr)); gap:8px; }
+.cw .feat-tile { display:flex; align-items:center; gap:11px; padding:10px 13px; border-radius:11px; border:1px solid var(--line); background:var(--card); }
+.cw .feat-tile .fico { font-size:26px; line-height:1; flex:0 0 auto; width:32px; text-align:center; }
+.cw .feat-tile .ftxt { font-size:13px; font-weight:600; line-height:1.25; color:var(--ink); }
+.cw .feat-tile.on { background:#f0fdf4; border-color:#bbf7d0; }
+.cw .feat-tile.off { background:#faf7f1; }
+.cw .feat-tile.off .fico { filter:grayscale(1); opacity:.35; }
+.cw .feat-tile.off .ftxt { color:var(--muted); text-decoration:line-through; opacity:.75; }
+.cw .box-change { background:#f4efe6; border-left:3px solid #6b6259; padding:10px 14px; border-radius:6px; font-size:14px; color:#3d3630; margin-top:14px; }
+.cw .box-vigil { background:#fff7ed; border-left:3px solid var(--warn); padding:10px 14px; border-radius:6px; font-size:14px; color:#7c2d12; margin-top:10px; }
+.cw .box-change ul, .cw .box-vigil ul { margin:6px 0 0 0; padding-left:18px; }
+.cw .box-change li, .cw .box-vigil li { margin:3px 0; }
+.cw .box-change b, .cw .box-vigil b { display:block; margin-bottom:2px; }
+.cw .badge.tri-yes { background:#dbeafe; color:#1e40af; }
+.cw .badge.tri-no { background:#f4efe6; color:#a39a90; }
+.cw .box-cible { background:#eff6ff; border-left:3px solid var(--accent); padding:10px 14px; border-radius:6px; font-size:14px; color:#1c1814; margin-top:10px; }
+.cw .gamme-block { margin-bottom:32px; }
+.cw .gamme-title { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#fff; background:var(--accent); display:inline-block; padding:5px 14px; border-radius:20px; margin-bottom:14px; }
+.cw .prog-card { background:var(--card); border-radius:12px; padding:16px 20px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+.cw .prog-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px; flex-wrap:wrap; gap:6px; }
+.cw .prog-name { font-size:16px; font-weight:700; }
+.cw .prog-price { font-size:13px; color:var(--muted); font-weight:600; }
+.cw .prog-change { font-size:13.5px; color:#065f46; background:#ecfdf5; border-radius:6px; padding:6px 12px; margin-top:6px; }
+.cw .arrow { text-align:center; color:#a39a90; font-size:20px; margin:-4px 0 8px; }
+.cw .empty { color:var(--muted); font-style:italic; padding:20px; text-align:center; }
+.cw .positionnement { font-size:15px; font-style:italic; color:#3d3630; background:#faf7f1; border-radius:8px; padding:12px 16px; margin-bottom:18px; border-left:3px solid #a39a90; }
+.cw .conc-block { margin-top:22px; border-top:1px solid var(--line); padding-top:16px; }
+.cw .conc-block h4 { font-size:15px; margin-bottom:10px; color:#1c1814; }
+.cw .conc-table th, .cw .conc-table td { font-size:12.5px; }
+.cw .fiche-card.row-garmin-accent { border-top:3px solid #1c1814; }
+.cw .fiche-card.row-coros-accent { border-top:3px solid #b91c1c; }
+.cw .fiche-card.row-suunto-accent { border-top:3px solid #1d4ed8; }
+.cw .howto { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin-bottom:22px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+.cw .howto h3 { font-size:16px; margin-bottom:10px; color:#1c1814; }
+.cw .howto ul { margin:0; padding-left:20px; }
+.cw .howto li { font-size:13.5px; margin:5px 0; color:#3d3630; }
+.cw .howto .intro { font-size:13.5px; color:#5d554d; margin-bottom:12px; }
+.cw .howto details { margin-top:6px; }
+.cw .howto summary { cursor:pointer; font-weight:600; font-size:13.5px; color:#1c1814; }
+.cw .prog-chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+.cw .prog-chip { background:#f4efe6; border-radius:6px; padding:3px 9px; font-size:12px; color:#3d3630; }
+.cw .prog-pos { font-size:13px; font-style:italic; color:#5d554d; margin:6px 0 10px; }
+.cw .prog-change-label { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:#16a34a; font-weight:700; margin-bottom:2px; }
+.cw .prog-card .prog-change { background:#ecfdf5; border-left:3px solid #10b981; border-radius:6px; padding:6px 12px; margin-top:2px; }
+.cw .prog-card .prog-change ul { margin:0; padding-left:18px; }
+.cw .prog-card .prog-change li { font-size:13px; margin:3px 0; color:#065f46; }
+.cw .prog-card.row-garmin-accent { border-left:4px solid #1c1814; }
+.cw .prog-card.row-coros-accent { border-left:4px solid #b91c1c; }
+.cw .prog-card.row-suunto-accent { border-left:4px solid #1d4ed8; }
+.cw .gamme-title.m-garmin-bg { background:#1c1814; }
+.cw .gamme-title.m-coros-bg { background:#b91c1c; }
+.cw .gamme-title.m-suunto-bg { background:#1d4ed8; }
+.cw .feat-icons { display:flex; flex-wrap:wrap; gap:5px; }
+.cw .feat-ico { font-size:20px; cursor:help; line-height:1.3; }
+.cw .feat-legend { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:16px; }
+.cw .feat-legend h3 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:10px; }
+.cw .feat-legend .items { display:flex; flex-wrap:wrap; gap:10px 18px; }
+.cw .feat-legend .li { font-size:12.5px; color:#3d3630; display:flex; align-items:center; gap:5px; }
+.cw .feat-legend .li span.i { font-size:15px; }
+.cw table.transposed { border-collapse:separate; border-spacing:0; }
+.cw table.transposed th, .cw table.transposed td { border-bottom:1px solid var(--line); border-right:1px solid var(--line); padding:9px 12px; font-size:13px; white-space:nowrap; text-align:left; background:#fff; }
+.cw table.transposed thead th { position:sticky; top:0; z-index:3; background:#eef2f7; font-size:12px; }
+.cw table.transposed .critcol { position:sticky; left:0; z-index:2; background:#faf7f1; font-weight:600; box-shadow:1px 0 0 var(--line); width:96px; min-width:96px; max-width:96px; white-space:normal; line-height:1.2; font-size:11.5px; padding:8px 8px; }
+.cw table.transposed thead th.critcol { z-index:4; background:#ebe4d7; }
+.cw table.transposed th.row-garmin { background:#f4efe6 }
+.cw table.transposed th.row-coros { background:#fee2e2 }
+.cw table.transposed th.row-suunto { background:#dbeafe }
+.cw table.transposed td.row-garmin { background:#fbfcfd }
+.cw table.transposed td.row-coros { background:#fef6f6 }
+.cw table.transposed td.row-suunto { background:#f6f9ff }
+.cw .sort-row { display:flex; align-items:center; gap:10px; margin:6px 0 4px; flex-wrap:wrap; }
+.cw .sort-row label { font-size:13px; font-weight:600; color:var(--muted); }
+.cw .sort-row select { padding:7px 10px; border:1px solid var(--line); border-radius:8px; font-size:13px; }
+.cw .sort-row .count { margin-left:auto; }
+.cw .scroll-hint { font-size:12px; color:var(--muted); margin:4px 0 10px; }
+.cw .gps-bold { font-weight:700; }
+.cw .gps-bold .gps-sol { font-weight:600; }
+.cw .lt-tiers { color:#b45309; font-size:12px; }
+.cw .gps-mode { color:#a39a90; font-size:11px; font-weight:400; }
+.cw .techno-brands { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px; }
+.cw .tbtn { border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;color:#5d554d; }
+.cw .tbtn:hover { background:#f4efe6; }
+.cw .tbtn-on { background:#1c1814;color:#fff;border-color:#1c1814; }
+.cw .techno-search { width:100%;max-width:520px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;margin-bottom:18px; }
+.cw .tcat { margin-bottom:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff; }
+.cw .tcat-head { width:100%;background:#f0f3f7;border:none;padding:13px 16px;font-size:14.5px;font-weight:700;color:#1c1814;cursor:pointer;display:flex;justify-content:space-between;align-items:center; }
+.cw .tcat-head:hover { background:#e7ecf2; }
+.cw .tcat-count { display:inline-block;background:#1c1814;color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle; }
+.cw .tcat-arrow { color:#6b6259;font-size:13px; }
+.cw .tcat-body { padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px; }
+.cw .tbubble { border-radius:12px;padding:13px 15px;border:1px solid transparent; }
+.cw .tbubble-head { display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px; }
+.cw .tbubble-term { font-size:14px;font-weight:700; }
+.cw .tbubble-brand { font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;background:rgba(255,255,255,.6); }
+.cw .tbubble-desc { font-size:13px;line-height:1.5;margin:0; }
+.cw .tbubble.tc-garmin { background:#eef2f8;border-color:#dbe4f0; }
+.cw .tbubble.tc-garmin .tbubble-term { color:#1e3a5f; }
+.cw .tbubble.tc-garmin .tbubble-desc { color:#3d3630; }
+.cw .tbubble.tc-suunto { background:#eaf1fe;border-color:#d4e2fc; }
+.cw .tbubble.tc-suunto .tbubble-term { color:#1d4ed8; }
+.cw .tbubble.tc-suunto .tbubble-desc { color:#33415a; }
+.cw .tbubble.tc-coros { background:#fdecea;border-color:#f8d5d1; }
+.cw .tbubble.tc-coros .tbubble-term { color:#b91c1c; }
+.cw .tbubble.tc-coros .tbubble-desc { color:#5a3a37; }
+.cw .tbubble.tc-multi { background:#f4efe6;border-color:#ebe4d7; }
+.cw .tbubble.tc-multi .tbubble-term { color:#3d3630; }
+.cw .tbubble.tc-multi .tbubble-desc { color:#3d3630; }
+.cw .gps-split { display:flex; flex-direction:column; gap:2px; }
+.cw .gps-split .gps-sol { color:#b45309; font-size:11.5px; }
+.cw .crit-toggle { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-bottom:14px; }
+.cw .crit-toggle h3 { font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:10px; }
+.cw .crit-toggle .crit-hint { text-transform:none; letter-spacing:0; font-weight:400; color:#a39a90; }
+.cw .crit-toggle .cols { display:flex; flex-wrap:wrap; gap:6px; }
+.cw .row-x { display:inline-block; width:16px; height:16px; line-height:15px; text-align:center; border-radius:4px; color:#d8d0c4; font-size:11px; cursor:pointer; margin-right:6px; }
+.cw .row-x:hover { background:#fee2e2; color:#dc2626; }
+.cw .cible-cell { font-size:12.5px; color:#1c1814; white-space:normal; display:block; max-width:220px; }
+.cw .vig-cell { font-size:12.5px; color:#92400e; white-space:normal; display:block; max-width:220px; }
+.cw table.transposed tr.sep-row td.sep { background:#1c1814; color:#fff; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.05em; padding:6px 12px; }
+.cw table.transposed tr.sep-row td.critcol.sep { background:#1c1814; }
+.cw .mus-tag { font-size:10px; background:#e0e7ff; color:#3730a3; border-radius:4px; padding:1px 5px; vertical-align:middle; }
+.cw .asterisk-note { font-size:11.5px; color:var(--muted); margin-top:10px; font-style:italic; }
+.cw .yes { color:#16a34a; font-weight:700; }
+.cw .no { color:#d8d0c4; }
+.cw .conc-phrases { margin-top:14px; }
+.cw .conc-intro { font-size:13px; font-weight:700; color:#1c1814; margin-bottom:6px; }
+.cw .conc-phrases ul { margin:0; padding-left:18px; }
+.cw .conc-phrases li { font-size:13.5px; margin:6px 0; color:#3d3630; }
+.cw .auto-block { margin-top:16px; background:#faf7f1; border-radius:10px; padding:14px 16px; }
+.cw .auto-block h4 { font-size:14px; margin-bottom:8px; color:#1c1814; }
+.cw .auto-table { width:100%; border-collapse:collapse; }
+.cw .auto-table td { padding:5px 8px; font-size:13.5px; border-bottom:1px solid #eef0f3; }
+.cw .auto-table .auto-mode { color:#5d554d; }
+.cw .auto-table .auto-val { text-align:right; font-weight:700; color:#1c1814; white-space:nowrap; }
+.cw .auto-note { font-size:12px; color:var(--muted); font-style:italic; margin-top:8px; }
+.cw .auto-table2 { width:100%; border-collapse:collapse; font-size:12.5px; }
+.cw .auto-table2 th { background:#eef2f7; color:#5d554d; font-size:11px; text-transform:uppercase; padding:5px 8px; text-align:left; white-space:nowrap; }
+.cw .auto-table2 td { padding:5px 8px; border-bottom:1px solid #eef0f3; white-space:nowrap; }
+.cw .auto-table2 .auto-cfg { font-weight:600; color:#1c1814; }
+.cw .auto-table2 .auto-val { font-weight:700; color:#0f766e; }
+.cw .box-plus { background:#f0fdf4; border-left:3px solid #22c55e; padding:10px 14px; border-radius:6px; font-size:14px; color:#14532d; margin-top:10px; }
+.cw .box-plus b { display:block; margin-bottom:4px; }
+.cw .box-plus ul { margin:6px 0 0 0; padding-left:18px; }
+.cw .box-plus li { margin:3px 0; }
+.cw .journal-block { margin-top:14px; background:#eef6ff; border-left:3px solid #3b82f6; border-radius:8px; padding:12px 16px; }
+.cw .journal-block h4 { font-size:14px; margin-bottom:6px; color:#1c1814; }
+.cw .journal-block p { font-size:13.5px; color:#3d3630; margin:0; }
+.cw .cascade-sep { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#6b6259; margin:26px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+.cw .fiche-card { margin-bottom:18px; }
+.cw .fiche-photo { text-align:center;margin-bottom:14px; }
+.cw .fiche-photo img { max-width:180px;max-height:180px;object-fit:contain;mix-blend-mode:multiply; }
+@media(max-width:640px){
+.cw .cw-tabs button { padding:12px 12px; font-size:13px; }
+}
+.cw { --bg:#f3eee3; --card:#fffdf8; --ink:#212d34; --muted:#747d80; --line:#e7decd;
+    --accent:#202c33; --accent2:#3f6b5e; --warn:#c98a3f; --ok:#4f8a5b;
+    --dark:#202c33; --cream:#f4efe1; --gold:#c0a05c; }
+.cw { font-family:'Inter',-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+.cw h1, .cw h2, .cw h3, .cw h4, .cw .view-title, .cw .fiche-head h3, .cw .gamme-title, .cw .prog-name, .cw .feat-block h4, .cw .conc-block h4, .cw .howto h3, .cw .tcat-head, .cw .cascade-sep, .cw .feat-legend h3, .cw .col-toggle h3, .cw .crit-toggle h3, .cw .auto-block h4, .cw .cw-tabs button { font-family:'Archivo','Inter',sans-serif; }
+.cw .view-title, .cw .fiche-head h3 { text-transform:uppercase; letter-spacing:.006em; }
+.cw .view-title { font-size:23px; }
+.cw .cw-tabs { background:var(--dark); padding:0 16px 20px; justify-content:center; border:none; }
+.cw .cw-tabs button { color:rgba(244,239,225,.70); padding:10px 20px; font-weight:600; font-size:14px; border-bottom:none !important; border-radius:999px; transition:all .15s; }
+.cw .cw-tabs button:hover { color:var(--cream); background:rgba(255,255,255,.06); }
+.cw .cw-tabs button.active { background:var(--cream); color:var(--dark); border-bottom:none !important; }
+.cw th { background:#efe8da; color:var(--muted); }
+.cw thead th:first-child, .cw th:hover { background:#efe8da; }
+.cw th:first-child, .cw td:first-child { background:var(--card); }
+.cw tr:nth-child(even) td:first-child { background:#f7f1e6; }
+.cw tr:hover td, .cw tr:hover td:first-child { background:#f7f1e6; }
+.cw .table-wrap { box-shadow:0 1px 3px rgba(32,44,51,.09); border:1px solid var(--line); }
+.cw table.transposed th, .cw table.transposed td { background:var(--card); }
+.cw table.transposed thead th { background:#efe8da; }
+.cw table.transposed .critcol { background:#f3ecdd; }
+.cw table.transposed thead th.critcol { background:#e7dcc7; }
+.cw table.transposed tr.sep-row td.sep { background:var(--dark); }
+.cw table.transposed tr.sep-row td.critcol.sep { background:#17222a; }
+.cw .m-garmin, .cw .model-link.m-garmin { color:#202c33; border-bottom-color:#202c33; }
+.cw .m-coros, .cw .model-link.m-coros { color:#b23a2e; border-bottom-color:#b23a2e; }
+.cw .m-suunto, .cw .model-link.m-suunto { color:#2f63a6; border-bottom-color:#2f63a6; }
+.cw .model-link { color:var(--accent); border-bottom-color:var(--accent); }
+.cw .model-link:hover { color:var(--gold); }
+.cw tr.row-garmin td { background:#f5f1e7; }
+.cw tr.row-coros td { background:#faeee8; }
+.cw tr.row-suunto td { background:#eef2f4; }
+.cw tr.row-garmin td:first-child { background:#ece6d8; }
+.cw tr.row-coros td:first-child { background:#f6ddd4; }
+.cw tr.row-suunto td:first-child { background:#dde7ec; }
+.cw table.transposed th.row-garmin { background:#ece6d8 }
+.cw table.transposed th.row-coros { background:#f6ddd4 }
+.cw table.transposed th.row-suunto { background:#dde7ec }
+.cw table.transposed td.row-garmin { background:#f6f2e9 }
+.cw table.transposed td.row-coros { background:#fbf1ec }
+.cw table.transposed td.row-suunto { background:#f1f5f7 }
+.cw .gamme-title.m-garmin-bg { background:#202c33 }
+.cw .gamme-title.m-coros-bg { background:#b23a2e }
+.cw .gamme-title.m-suunto-bg { background:#2f63a6 }
+.cw .prog-card.row-garmin-accent { border-left-color:#202c33 }
+.cw .prog-card.row-coros-accent { border-left-color:#b23a2e }
+.cw .prog-card.row-suunto-accent { border-left-color:#2f63a6 }
+.cw .fiche-card.row-garmin-accent { border-top-color:#202c33 }
+.cw .fiche-card.row-coros-accent { border-top-color:#b23a2e }
+.cw .fiche-card.row-suunto-accent { border-top-color:#2f63a6 }
+.cw .table-wrap, .cw .prog-card, .cw .fiche-card, .cw .cmp-picker, .cw .howto, .cw .feat-legend { box-shadow:0 1px 3px rgba(32,44,51,.08); }
+.cw .fiche-card, .cw .prog-card, .cw .cmp-picker, .cw .howto, .cw .feat-legend, .cw .col-toggle, .cw .crit-toggle, .cw .tcat { border:1px solid var(--line); }
+.cw .gamme-title { color:var(--cream); border-radius:999px; letter-spacing:.08em; }
+.cw .mode-switch { border-color:var(--line); }
+.cw .mode-switch button { background:var(--card); }
+.cw .col-chip, .cw .cmp-item { background:#f3ecdd; }
+.cw .reset-btn { background:#ece5d6; }
+.cw .reset-btn:hover { background:#e2d8c4; }
+.cw .positionnement { background:#f3ecdd; color:#3b3a33; border-left-color:var(--gold); }
+.cw .auto-block { background:#f3ecdd; }
+.cw .box-change { background:#f0e9db; color:#3a3830; border-left-color:#9a9280; }
+.cw .box-cible { background:#f1ede2; color:#4a4433; border-left-color:var(--gold); }
+.cw .box-plus { background:#eef4ec; color:#2f3d31; border-left-color:#6b9a74; }
+.cw .prog-card .prog-change { background:#eef4ec; border-left-color:#6b9a74; }
+.cw .prog-card .prog-change li { color:#2f3d31; }
+.cw .prog-change-label { color:#5f8a69; }
+.cw .journal-block { background:#f1ede2; border-left-color:var(--gold); }
+.cw .journal-block h4 { color:#5a5234; }
+.cw .howto summary { color:var(--accent); }
+.cw .cible-cell { color:#4a4433; }
+.cw .tbtn { background:var(--card); color:var(--muted); }
+.cw .tbtn:hover { background:#f1eadc; }
+.cw .tbtn-on { background:var(--dark); color:var(--cream); border-color:var(--dark); }
+.cw .tcat-head { background:#f0e9db; color:var(--ink); }
+.cw .tcat-head:hover { background:#e9e0cf; }
+.cw .tcat-count, .cw .dd-btn .cnt { background:var(--dark); }
+.cw .tbubble.tc-multi { background:#f2ecdf; border-color:#e4dbca; }
+.cw .mus-tag { background:#efe8da; color:#6b5a2e; }
+.cw .feat-tile { background:var(--card); }
+.cw .feat-tile.on { background:#eef4ec; border-color:#cfe0cb; }
+.cw .feat-tile.off { background:#f3ecdd; }
+@media(max-width:640px){
+.cw .cw-tabs { padding:0 10px 16px; }
+.cw .cw-tabs button { padding:9px 14px; font-size:13px; }
+}
+.cw td.photo-cell { padding:7px 8px !important; text-align:center; }
+.cw .tbl-thumb { height:60px; width:auto; max-width:80px; object-fit:contain; cursor:zoom-in; display:block; margin:0 auto; border-radius:6px; mix-blend-mode:multiply; transition:transform .12s; }
+.cw .tbl-thumb:hover { transform:scale(1.1); }
+.cw .photo-row td.critcol, .cw td.photo-crit { font-size:11px !important; color:var(--muted); }
+.cw .no-photo { color:var(--muted); font-size:13px; }
+.cw table.transposed tr.photo-row td { border-bottom:2px solid var(--line); }
+.cw .cw-lightbox { display:none; position:fixed; inset:0; z-index:9999; background:rgba(20,26,30,.86); align-items:center; justify-content:center; padding:28px; cursor:zoom-out; }
+.cw .cw-lightbox.open { display:flex; }
+.cw .cw-lightbox img { max-width:90vw; max-height:86vh; object-fit:contain; border-radius:16px; background:#fff; padding:16px; box-shadow:0 24px 70px rgba(0,0,0,.55); }
+.cw .cw-lightbox-close { position:absolute; top:14px; right:26px; color:#fff; font-size:34px; line-height:1; cursor:pointer; }
+.cw .feat-ico { font-size:24px !important; }
+.cw .feat-icons { gap:6px; }
+
+
+/* =====================================================================
+   COUCHE « CARNET D'ENDURANCE » (Neige, fond blanc) — mêmes polices et
+   même ocre que les tests matos et la page d'accueil.
+   ===================================================================== */
+.cw {
+  --bg: #fff; --card: #fff; --ink: #1c1814; --muted: #6b6259; --line: #e9e3d8;
+  --accent: #1c1814; --accent2: #a85f17; --warn: #c2711f; --ok: #4f8a5b;
+  --dark: #1c1814; --cream: #f4efe6; --gold: #a85f17;
+  font-family: "Nunito Sans", "Avenir Next", Arial, sans-serif; font-size: 15px; line-height: 1.55;
+  color: var(--ink); background: transparent; padding-bottom: 0;
+  color-scheme: light;
+}
+/* home.css met les h2/h3 de <main> en très grandes capitales : on revient à la taille du comparateur */
+.cw h2, .cw h3, .cw h4 { font-size: inherit; text-transform: none; line-height: 1.25; letter-spacing: 0; text-wrap: pretty; }
+.cw h1, .cw h2, .cw h3, .cw h4, .cw .view-title, .cw .fiche-head h3, .cw .gamme-title, .cw .prog-name,
+.cw .feat-block h4, .cw .conc-block h4, .cw .howto h3, .cw .tcat-head, .cw .cascade-sep, .cw .feat-legend h3,
+.cw .col-toggle h3, .cw .crit-toggle h3, .cw .auto-block h4, .cw .cw-tabs button { font-family: "Nunito Sans", Arial, sans-serif; }
+
+/* Titres : capitales condensées, comme sur le reste du site */
+.cw h2.view-title { font: 700 clamp(2rem, 1.4rem + 2vw, 2.8rem)/.95 "Barlow Condensed", "DIN Condensed", sans-serif; text-transform: uppercase; letter-spacing: .005em; margin-bottom: .5rem; }
+.cw .view-desc { font: 400 1.05rem/1.5 "Jost", Futura, sans-serif; color: var(--muted); max-width: 62ch; margin-bottom: 1.6rem; }
+.cw .fiche-head h3, .cw .prog-name { font-family: "Barlow Condensed", "DIN Condensed", sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+.cw .fiche-head h3 { font-size: 2rem; line-height: 1; }
+.cw .prog-name { font-size: 1.35rem; }
+.cw .feat-legend h3, .cw .col-toggle h3, .cw .crit-toggle h3, .cw .cascade-sep {
+  font: 700 .7rem/1.2 "Nunito Sans", sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--gold);
+}
+.cw .crit-toggle .crit-hint { letter-spacing: 0; text-transform: none; color: var(--muted); font-weight: 400; }
+.cw .gamme-title { font: 700 .72rem/1 "Nunito Sans", sans-serif; letter-spacing: .16em; padding: .55rem 1rem; }
+
+/* Onglets : une pilule comme la navigation du site, collée sous l'en-tête */
+.cw .cw-tabs {
+  position: sticky; top: var(--tabs-top, 0px); z-index: 60; display: flex; justify-content: center;
+  padding: .8rem max(var(--gutter, 20px), env(safe-area-inset-left, 0px)); margin: 0;
+  background: rgba(255, 255, 255, .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line); transition: top .5s cubic-bezier(.22, .8, .2, 1);
+}
+.cw .cw-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: .15rem; padding: .3rem; border-radius: 99px; background: rgba(28, 24, 20, .04); border: 1px solid var(--line); }
+.cw .cw-tabs button {
+  padding: .6rem 1.05rem; border-radius: 99px; border: 0 !important; background: transparent;
+  font: 600 .88rem/1 "Nunito Sans", sans-serif; color: rgba(28, 24, 20, .72); cursor: pointer; transition: background .3s, color .3s;
+}
+.cw .cw-tabs button:hover { background: rgba(28, 24, 20, .06); color: var(--ink); }
+.cw .cw-tabs button.active { background: #1c1814; color: #fff; }
+.cw .cw-main { max-width: 1250px; padding: clamp(1.8rem, 4vw, 3rem) max(var(--gutter, 20px), env(safe-area-inset-left, 0px)) 0; }
+
+/* Mode d'emploi : une carte crème */
+.cw .howto { background: var(--cream); border: 0; box-shadow: none; border-radius: 22px; padding: 1.4rem 1.6rem; margin-bottom: 2.4rem; }
+.cw .howto h3 { font: 700 1.5rem/1 "Barlow Condensed", sans-serif; text-transform: uppercase; margin-bottom: .6rem; }
+.cw .howto .intro, .cw .howto li { font-size: .95rem; color: #3d3630; }
+.cw .howto summary { color: var(--gold); font-size: .92rem; }
+
+/* Boutons, listes, champs */
+.cw .mode-switch { border-radius: 99px; padding: 3px; background: var(--cream); border: 0; gap: 2px; }
+.cw .mode-switch button { border-radius: 99px; background: transparent; color: var(--muted); padding: .6rem 1.1rem; font-size: .86rem; }
+.cw .mode-switch button.active { background: #1c1814; color: #fff; }
+.cw .dd-btn, .cw .reset-btn, .cw .sort-row select, .cw .fiche-select select, .cw .gamme-select select, .cw .cmp-search, .cw .techno-search { border-radius: 99px; border-color: var(--line); font-family: inherit; }
+.cw .fiche-select select, .cw .gamme-select select, .cw .sort-row select { padding-inline: 1rem 2rem; background-color: #fff; }
+.cw .cmp-search, .cw .techno-search { padding-inline: 1.1rem; }
+.cw .dd-btn:hover, .cw .reset-btn:hover { border-color: #1c1814; }
+.cw .reset-btn { background: #fff; }
+.cw .dd-panel { border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(28, 24, 20, .35); }
+.cw .col-chip, .cw .cmp-item { background: #fff; border-radius: 99px; }
+.cw .cmp-item.sel { background: #1c1814; border-color: #1c1814; color: #fff; }
+.cw .col-chip.on { background: #fff; border-color: rgba(28, 24, 20, .35); color: #1c1814; }
+.cw .col-chip:not(.on) { color: var(--muted); text-decoration: line-through; opacity: .7; }
+.cw .tbtn-on { background: #1c1814; border-color: #1c1814; }
+
+/* Cartes et encadrés : blancs, bord fin, coins plus ronds */
+.cw .table-wrap, .cw .fiche-card, .cw .prog-card, .cw .cmp-picker, .cw .feat-legend, .cw .col-toggle, .cw .crit-toggle, .cw .tcat {
+  border-radius: 18px; border: 1px solid var(--line); box-shadow: none; background: #fff;
+}
+.cw .feat-legend, .cw .crit-toggle { background: #fbf9f5; }
+.cw .fiche-price { color: var(--gold); }
+.cw .model-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+.cw .positionnement { font-family: "Jost", Futura, sans-serif; font-style: normal; }
+
+/* Tableau : en-têtes crème, marques gardées pour s'y retrouver */
+.cw th, .cw thead th:first-child, .cw th:hover, .cw table.transposed thead th { background: #f4efe6; color: var(--muted); }
+.cw table.transposed thead th.critcol { background: #ece5d8; }
+.cw table.transposed .critcol { background: #faf7f1; }
+.cw table.transposed tr.sep-row td.sep { background: #1c1814; }
+.cw table.transposed tr.sep-row td.critcol.sep { background: #110d0a; }
+.cw .m-garmin, .cw .model-link.m-garmin { color: #1c1814; border-bottom-color: #1c1814; }
+.cw .gamme-title.m-garmin-bg { background: #1c1814; }
+.cw .prog-card.row-garmin-accent { border-left-color: #1c1814; }
+.cw .fiche-card.row-garmin-accent { border-top-color: #1c1814; }
+.cw .scroll-hint, .cw .asterisk-note, .cw .count { color: var(--muted); }
+
+/* Photo agrandie */
+.cw .cw-lightbox { background: rgba(17, 13, 10, .86); z-index: 120; }
+.cw .cw-lightbox img { border-radius: 22px; }
+
+@media (max-width: 640px) {
+  .cw .cw-tabs { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .cw .cw-tabs::-webkit-scrollbar { display: none; }
+  .cw .cw-pills { flex-wrap: nowrap; }
+  .cw .cw-tabs button { white-space: nowrap; padding: .55rem .85rem; font-size: .82rem; }
+  .cw .howto { padding: 1.2rem; }
+}

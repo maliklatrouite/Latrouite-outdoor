@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="home.css?v=10">
+<link rel="stylesheet" href="home.css?v=13">
 </head>
 <body>
 
@@ -211,38 +211,83 @@
   </div>
 </section>
 
-<!-- ============ OUTILS ============ -->
+<!-- ============ OUTILS : démo animée du vrai comparateur ============ -->
 <section class="home-tools is-dark" id="outils" aria-labelledby="tools-title">
   <div class="tools-in">
     <div class="tools-copy">
       <p class="k">Comparateurs et guides</p>
       <h2 id="tools-title">Des outils pour mieux choisir</h2>
-      <p>Avant d’acheter, j’aime comparer les modèles entre eux. J’ai donc construit des comparateurs que je mets à votre disposition. Le premier rassemble plus de trente montres Garmin, Suunto et Coros, les suivants sont en préparation.</p>
-      <a class="pill pill-light" href="https://claude.ai/artifact/1zJNkLq2vxw18Hpk5cRLBz" target="_blank" rel="noopener noreferrer">Voir tous les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <p>Avant d’acheter, j’aime comparer les modèles entre eux. J’ai donc construit des comparateurs que je mets à votre disposition. Le premier rassemble trente-sept montres Garmin, Suunto et Coros, les suivants sont en préparation.</p>
+      <ol class="tl-steps" id="tl-steps" aria-label="Ce que fait le comparateur">
+        <li><button type="button" data-s="0"><b>Comparer</b>toutes les montres dans un seul tableau, triées selon ce qui compte pour vous<i></i></button></li>
+        <li><button type="button" data-s="1"><b>Ouvrir la fiche</b>d’une montre en un clic, avec ses chiffres et son positionnement<i></i></button></li>
+        <li><button type="button" data-s="2"><b>Comprendre</b>les technologies dont parlent les marques<i></i></button></li>
+      </ol>
+      <a class="pill pill-light" href="https://claude.ai/artifact/1zJNkLq2vxw18Hpk5cRLBz" target="_blank" rel="noopener noreferrer">Essayer le comparateur <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
       <ul class="soon" aria-label="Bientôt">
+        <li><span>Bientôt</span>Comparateur de vestes de pluie</li>
+        <li><span>Bientôt</span>Comparateur de chaussures de running et de trail</li>
         <li><span>Bientôt</span>Comparateur de frontales</li>
-        <li><span>Bientôt</span>Comparateur de chaussures</li>
       </ul>
     </div>
-    <div class="cmp" id="cmp">
-      <div class="cmp-bar"><i></i><i></i><i></i><strong>Comparateur de montres</strong><span class="cmp-demo"><b></b>Démo</span></div>
-      <div class="cmp-body">
-        <p class="k">Classer selon</p>
-        <p class="cmp-crit" id="cmp-crit" aria-live="polite">L’autonomie GPS</p>
-        <div class="cmp-tabs" role="tablist" aria-label="Critère">
-          <button type="button" role="tab" class="is-on" aria-selected="true" data-c="auto" data-t="L’autonomie GPS" data-best="La plus endurante">Autonomie GPS</button>
-          <button type="button" role="tab" aria-selected="false" data-c="prix" data-t="Le prix" data-best="La moins chère">Prix</button>
-          <button type="button" role="tab" aria-selected="false" data-c="poids" data-t="Le poids" data-best="La plus légère">Poids</button>
+
+    <div class="tl-stage" aria-hidden="true">
+      <div class="tl-ghost"><div class="tl-bar"><i></i><i></i><i></i><span class="tl-url">Comparateur de vestes de pluie</span></div><p>Bientôt</p></div>
+      <div class="tl-win" id="tl-win" data-scene="0">
+        <div class="tl-bar"><i></i><i></i><i></i><span class="tl-url">Carnet d’Endurance · Outils</span><span class="tl-demo"><b></b>Démo</span></div>
+        <div class="tl-tabs"><span class="is-on" data-t="0">Comparateur global</span><span data-t="1">Fiche détaillée</span><span>Vue par gamme</span><span>Par segment</span><span data-t="2">Technologies</span></div>
+        <div class="tl-screens">
+
+          <div class="tl-screen tl-s0 is-on">
+            <div class="tl-tool">
+              <span class="tl-lab">Trier par</span>
+              <span class="tl-select" id="tl-select"><em id="tl-sort">Prix croissant</em><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                <span class="tl-menu" id="tl-menu"><span>Prix croissant</span><span id="tl-opt-gps">Autonomie GPS ↓</span><span>Poids</span></span>
+              </span>
+              <span class="tl-count">37 montres sur 37</span>
+            </div>
+            <div class="tl-table">
+              <div class="tl-crit"><span class="tl-h">Modèle</span><span class="tl-ph">Photo</span><span>Prix</span><span>Autonomie GPS</span><span>Poids</span></div>
+              <div class="tl-cols" id="tl-cols">
+                <div class="tl-col m-coros" data-prix="269" data-gps="31"><span class="tl-h">Pace 4</span><span class="tl-ph"><img src="assets/montre-coros.webp" alt="" width="238" height="320" loading="lazy"></span><span>269 €</span><span class="tl-g"><b>31 h</b><i style="--w:48%"></i></span><span>32 g</span></div>
+                <div class="tl-col m-suunto" data-prix="499" data-gps="55"><span class="tl-h">Race 2</span><span class="tl-ph"><img src="assets/montre-suunto.webp" alt="" width="265" height="320" loading="lazy"></span><span>499 €</span><span class="tl-g"><b>55 h</b><i style="--w:85%"></i></span><span>65 g</span></div>
+                <div class="tl-col m-suunto tl-target" data-prix="599" data-gps="65"><span class="tl-h" id="tl-name">Vertical 2</span><span class="tl-ph"><img src="assets/montre-vertical2.webp" alt="" width="259" height="320" loading="lazy"></span><span>599 €</span><span class="tl-g"><b>65 h</b><i style="--w:100%"></i></span><span>74 g</span></div>
+                <div class="tl-col m-garmin" data-prix="625" data-gps="31"><span class="tl-h">Forerunner 965</span><span class="tl-ph"><img src="assets/montre-fr965.webp" alt="" width="261" height="320" loading="lazy"></span><span>624,99 €</span><span class="tl-g"><b>31 h</b><i style="--w:48%"></i></span><span>53 g</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-screen tl-s1">
+            <div class="tl-fiche">
+              <img src="assets/montre-vertical2.webp" alt="" width="259" height="320" loading="lazy">
+              <div class="tl-fi">
+                <p class="tl-fh"><strong>Suunto Vertical 2</strong><em>599 €</em></p>
+                <p class="tl-fs">Vertical · <span>Actuelle</span></p>
+                <p class="tl-pos">L’outdoor grand format de Suunto : lampe LED, carto et robustesse pour l’aventure en montagne.</p>
+                <div class="tl-specs">
+                  <span><b>Autonomie GPS</b>65 h<i></i></span>
+                  <span><b>Autonomie montre</b>20 j</span>
+                  <span><b>Poids</b>74 g (titane)</span>
+                  <span><b>Écran</b>AMOLED, 2000 nits</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tl-screen tl-s2">
+            <p class="tl-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span id="tl-typed"></span><i class="tl-caret"></i></p>
+            <div class="tl-brands"><span class="is-on">Toutes</span><span>Garmin</span><span>Suunto</span><span>Coros</span></div>
+            <div class="tl-bubble" id="tl-bubble">
+              <p class="tl-bh"><strong>SatIQ</strong><span>Garmin</span></p>
+              <p>Mode GPS automatique qui bascule tout seul entre les modes (multibande, multi-GNSS, GPS simple) selon la qualité du signal. En ville il passe en multibande pour la précision, en terrain dégagé il économise la batterie.</p>
+            </div>
+          </div>
+
         </div>
-        <div class="cmp-rows" id="cmp-rows">
-          <div class="cr" data-auto="65" data-prix="599" data-poids="74"><img src="assets/montre-vertical2.webp" alt="" width="259" height="320" loading="lazy"><p><strong>Suunto Vertical 2</strong><span data-auto="65 h" data-prix="599 €" data-poids="74 g">65 h</span></p><i data-auto="100" data-prix="96" data-poids="100" style="--w:100%"></i><em class="cr-best"></em></div>
-          <div class="cr" data-auto="55" data-prix="499" data-poids="65"><img src="assets/montre-suunto.webp" alt="" width="265" height="320" loading="lazy"><p><strong>Suunto Race 2</strong><span data-auto="55 h" data-prix="environ 499 €" data-poids="65 g">55 h</span></p><i data-auto="85" data-prix="80" data-poids="88" style="--w:85%"></i><em class="cr-best"></em></div>
-          <div class="cr" data-auto="31" data-prix="625" data-poids="53"><img src="assets/montre-fr965.webp" alt="" width="261" height="320" loading="lazy"><p><strong>Garmin Forerunner 965</strong><span data-auto="31 h" data-prix="environ 625 €" data-poids="53 g">31 h</span></p><i data-auto="48" data-prix="100" data-poids="72" style="--w:48%"></i><em class="cr-best"></em></div>
-          <div class="cr" data-auto="31" data-prix="269" data-poids="32"><img src="assets/montre-coros.webp" alt="" width="238" height="320" loading="lazy"><p><strong>Coros Pace 4</strong><span data-auto="31 h" data-prix="269 €" data-poids="32 g">31 h</span></p><i data-auto="48" data-prix="43" data-poids="43" style="--w:48%"></i><em class="cr-best"></em></div>
-        </div>
-        <p class="cmp-foot"><span>Chiffres de mon comparateur (versions les plus légères)</span><a href="https://claude.ai/artifact/1zJNkLq2vxw18Hpk5cRLBz" target="_blank" rel="noopener noreferrer">Voir les 37 montres <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+        <span class="tl-cursor" id="tl-cursor"><svg viewBox="0 0 24 24"><path class="fill" d="M5 3l14 8.2-6.1 1.4L9.6 19z"/></svg></span>
       </div>
-      <span class="cmp-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M5 3l14 8.2-6.1 1.4L9.6 19z"/></svg></span>
+      <p class="tl-chip tl-chip-a"><b>37</b>montres comparées</p>
+      <p class="tl-chip tl-chip-b"><b>3</b>marques</p>
     </div>
   </div>
 </section>
@@ -476,69 +521,87 @@
   });
 })();
 
-/* Aperçu du comparateur : mode démo qui change de critère tout seul, puis la main au visiteur */
+/* Bande Outils : démo animée du vrai comparateur (tableau trié, fiche, glossaire), en boucle tant qu'elle est visible */
 (() => {
-  const box = document.getElementById('cmp');
-  if (!box) return;
-  const crit = document.getElementById('cmp-crit');
-  const list = document.getElementById('cmp-rows');
-  const tabs = [...box.querySelectorAll('.cmp-tabs button')];
-  const cursor = box.querySelector('.cmp-cursor');
-  const low = { auto: false, prix: true, poids: true };   // pour le prix et le poids, le plus bas passe devant
+  const win = document.getElementById('tl-win');
+  if (!win) return;
+  const $ = (id) => document.getElementById(id);
+  const cursor = $('tl-cursor'), cols = $('tl-cols'), sort = $('tl-sort'), menu = $('tl-menu');
+  const typed = $('tl-typed'), bubble = $('tl-bubble');
+  const steps = [...document.querySelectorAll('#tl-steps button')];
+  const screens = [...win.querySelectorAll('.tl-screen')];
+  const tabs = [...win.querySelectorAll('.tl-tabs span')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LEN = [6200, 4600, 5200];           // durée de chaque scène (ms)
+  let run = 0, live = false, hold = false, scene = 0;
 
-  function select(b) {
-    const c = b.dataset.c;
-    tabs.forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); });
-    crit.textContent = b.dataset.t;
-    const rows = [...list.children];
-    const before = new Map(rows.map((r) => [r, r.getBoundingClientRect().top]));
-    rows.forEach((r) => {
-      const i = r.querySelector('i'), s = r.querySelector('p span');
-      i.style.setProperty('--w', i.dataset[c] + '%'); s.textContent = s.dataset[c];
-    });
-    rows.sort((x, y) => (low[c] ? 1 : -1) * (Number(x.dataset[c]) - Number(y.dataset[c])));
-    rows.forEach((r) => list.appendChild(r));
-    rows.forEach((r, k) => {
-      r.classList.toggle('is-best', k === 0);
-      r.querySelector('.cr-best').textContent = k === 0 ? b.dataset.best : '';
-      if (reduce) return;
-      const dy = before.get(r) - r.getBoundingClientRect().top;
-      if (dy) r.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.22,.8,.2,1)' });
+  const wait = (ms, r) => new Promise((ok, ko) => setTimeout(() => (r === run ? ok() : ko('stop')), ms));
+  function point(el, r) {                   // le curseur glisse sur l'élément, puis « clique »
+    const w = win.getBoundingClientRect(), b = el.getBoundingClientRect();
+    cursor.style.transform = `translate(${b.left - w.left + b.width * 0.5}px, ${b.top - w.top + b.height * 0.55}px)`;
+    return wait(800, r).then(() => { cursor.classList.remove('is-click'); void cursor.offsetWidth; cursor.classList.add('is-click'); });
+  }
+  function order(key) {                     // les colonnes se reclassent en glissant
+    const list = [...cols.children];
+    const before = new Map(list.map((c) => [c, c.getBoundingClientRect().left]));
+    list.sort((a, b) => key === 'gps' ? b.dataset.gps - a.dataset.gps : a.dataset.prix - b.dataset.prix).forEach((c) => cols.appendChild(c));
+    list.forEach((c, k) => {
+      c.classList.toggle('is-best', key === 'gps' && k === 0);
+      const dx = before.get(c) - c.getBoundingClientRect().left;
+      if (dx && !reduce) c.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,.8,.2,1)' });
     });
   }
-
-  let step = 0, timer = null, live = false, hold = false, taken = false;
-  function moveCursorTo(b, then) {
-    const bb = box.getBoundingClientRect(), r = b.getBoundingClientRect();
-    cursor.style.transform = `translate(${r.left - bb.left + r.width * 0.55}px, ${r.top - bb.top + r.height * 0.6}px)`;
-    setTimeout(() => { cursor.classList.add('is-click'); then(); setTimeout(() => cursor.classList.remove('is-click'), 420); }, 750);
+  function show(s) {
+    scene = s; win.dataset.scene = s;
+    screens.forEach((x, k) => x.classList.toggle('is-on', k === s));
+    tabs.forEach((t) => t.classList.toggle('is-on', t.dataset.t === String(s)));
+    steps.forEach((b, k) => {
+      b.parentElement.classList.toggle('is-on', k === s);
+      b.style.setProperty('--d', LEN[s] + 'ms');
+    });
   }
-  function tick() {
-    clearTimeout(timer);
-    if (!live || hold || taken) return;
-    step = (step + 1) % tabs.length;
-    box.classList.add('is-demo');
-    moveCursorTo(tabs[step], () => select(tabs[step]));
-    timer = setTimeout(tick, 3400);
-  }
-  function stopDemo() { clearTimeout(timer); box.classList.remove('is-demo'); }
+  function reset() { sort.textContent = 'Prix croissant'; menu.classList.remove('is-open'); order('prix'); typed.textContent = ''; bubble.classList.remove('is-on'); }
 
-  tabs.forEach((b, k) => b.addEventListener('click', (e) => {
-    if (e.isTrusted) { taken = true; stopDemo(); box.classList.add('is-manual'); }
-    step = k; select(b);
+  async function play(from) {
+    const r = ++run;
+    try {
+      for (let s = from; ; s = (s + 1) % 3) {
+        if (s === 0) reset();
+        show(s);
+        if (s === 0) {
+          await wait(700, r); await point($('tl-select'), r); menu.classList.add('is-open');
+          await wait(450, r); await point($('tl-opt-gps'), r);
+          menu.classList.remove('is-open'); sort.textContent = 'Autonomie GPS ↓'; order('gps');
+          await wait(LEN[0] - 2900, r);
+          await point($('tl-name'), r);
+        } else if (s === 1) {
+          await wait(LEN[1] - 1000, r);
+          await point(tabs[4], r);
+        } else {
+          await wait(500, r); await point(win.querySelector('.tl-search'), r);
+          for (const ch of 'SatIQ') { typed.textContent += ch; await wait(130, r); }
+          bubble.classList.add('is-on');
+          await wait(LEN[2] - 2300, r);
+        }
+      }
+    } catch (e) { /* démo arrêtée */ }
+  }
+  function stop() { run++; win.classList.remove('is-live'); }
+  function start(from = scene) { if (!live || hold || reduce) return; win.classList.add('is-live'); play(from); }
+
+  steps.forEach((b, k) => b.addEventListener('click', () => {
+    stop(); if (k === 0) reset();
+    if (k === 1) { order('gps'); sort.textContent = 'Autonomie GPS ↓'; }
+    if (k === 2) { typed.textContent = 'SatIQ'; bubble.classList.add('is-on'); }
+    show(k); if (!hold) start(k);
   }));
-  box.addEventListener('pointerenter', () => { hold = true; stopDemo(); });
-  box.addEventListener('pointerleave', () => { hold = false; if (!taken) timer = setTimeout(tick, 1600); });
-  box.addEventListener('focusin', () => { hold = true; stopDemo(); });
-  box.addEventListener('focusout', () => { hold = false; });
+  const stage = win.closest('.tl-stage');
+  stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hold = true; stop(); } });
+  stage.addEventListener('pointerleave', () => { if (hold) { hold = false; start(); } });
 
-  select(tabs[0]);
-  if (reduce) { box.classList.add('is-manual'); return; }
-  new IntersectionObserver(([e]) => {
-    live = e.isIntersecting;
-    if (live && !hold && !taken) timer = setTimeout(tick, 1400); else stopDemo();
-  }, { threshold: 0.45 }).observe(box);
+  show(0);
+  if (reduce) { order('gps'); sort.textContent = 'Autonomie GPS ↓'; return; }
+  new IntersectionObserver(([e]) => { live = e.isIntersecting; live ? start() : stop(); }, { threshold: 0.35 }).observe(win);
 })();
 
 /* Code promo du partenaire : bouton Copier */

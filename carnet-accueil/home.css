@@ -19,6 +19,8 @@
 }
 main h2, .home-footer h2 { font-size: var(--fs-h2); }
 .k { display: flex; align-items: center; gap: .85rem; margin: 0 0 1rem; font: 700 .72rem/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--glow); }
+/* ocre plus foncé sur fond crème : contraste ≥ 4,5:1 */
+.me-copy > .k, .contact-copy > .k, .partner-copy > .k { color: #8f4f12; }
 .k::before { content: ""; width: 2rem; height: 1px; background: currentColor; opacity: .8; flex: none; }
 
 /* ---------- Boutons pilule ---------- */
@@ -133,6 +135,7 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 }
 .hs-now { font: 700 1.15rem/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
 .hs-tabs { display: flex; align-items: center; gap: .5rem; margin-top: .55rem; }
+.hs-tablist { display: contents; }
 .hs-tab { flex: 1; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; }
 .hs-tab i { position: relative; display: block; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .24); overflow: hidden; }
 .hs-tab i::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; transform: scaleX(0); }

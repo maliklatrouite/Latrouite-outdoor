@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="home.css?v=14">
+<link rel="stylesheet" href="home.css?v=15">
 
 <a class="skip" href="#qui">Aller au contenu</a>
 
@@ -125,10 +125,10 @@
             <span class="tbj-dot" style="--x:41.2%;--y:70.6%;--d:0.55s" data-n="Salomon Bonatti WP" data-v="200 g · 200 €"></span>
             <span class="tbj-dot" style="--x:51.8%;--y:58.8%;--d:0.66s" data-n="Odlo X-Alp Pro" data-v="218 g · 220 €"></span>
             <span class="tbj-dot" style="--x:39.4%;--y:88.2%;--d:0.77s" data-n="Odlo X-Alp" data-v="197 g · 170 €"></span>
-            <span class="tbj-dot" style="--x:8.8%;--y:70.6%;--d:0.88s" data-n="Scott Endurance SL" data-v="145 g · 200 €"></span>
+            <span class="tbj-dot" style="--x:8.8%;--y:70.6%;--d:0.88s" data-n="Scott Endurance SL" data-v="145 g · 199,90 €"></span>
             <span class="tbj-dot" style="--x:41.2%;--y:82.4%;--d:0.99s" data-n="Raidlight Top Extreme" data-v="200 g · 180 €"></span>
             <span class="tbj-dot" style="--x:55.9%;--y:58.8%;--d:1.10s" data-n="Raidlight Top Extreme Ultra" data-v="225 g · 220 €"></span>
-            <span class="tbj-dot" style="--x:91.2%;--y:76.5%;--d:1.21s" data-n="Cimalp Storm Pro 5" data-v="285 g · 190 €"></span>
+            <span class="tbj-dot" style="--x:91.2%;--y:76.5%;--d:1.21s" data-n="Cimalp Storm Pro 5" data-v="285 g · 189,90 €"></span>
               <em class="tbj-tip"><b></b><span></span></em>
             </div>
             <span class="tbj-ax tbj-ax-x">Poids →</span><span class="tbj-ax tbj-ax-y">Prix →</span>
@@ -159,20 +159,14 @@
 
   <a class="hs-scroll" href="#qui">Découvrir</a>
 
-  <div class="hs-nav">
-    <p class="hs-now" id="hs-now">Bienvenue</p>
-    <div class="hs-tabs">
-      <div class="hs-tablist" role="tablist" aria-label="Choisir un thème">
-      <button class="hs-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="hs-bienvenue" aria-label="Bienvenue"><i></i></button>
-      <button class="hs-tab" type="button" role="tab" aria-selected="false" aria-controls="hs-tests" aria-label="Tests matos"><i></i></button>
-      <button class="hs-tab" type="button" role="tab" aria-selected="false" aria-controls="hs-outils" aria-label="Outils"><i></i></button>
-      </div>
-      <button class="hs-pause" id="hs-pause" type="button" aria-label="Mettre le défilement en pause" aria-pressed="false">
-        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M8 5.5v13l10.5-6.5z"/></svg>
-      </button>
-    </div>
-  </div>
+  <button class="hs-arrow hs-prev" type="button" aria-label="Diapositive précédente">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+  </button>
+  <button class="hs-arrow hs-next" type="button" aria-label="Diapositive suivante">
+    <svg class="hs-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.5"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </button>
+  <p class="sr-only" id="hs-now" aria-live="polite"></p>
 </section>
 
 <!-- ============ QUI JE SUIS : la carte qui chevauche le hero ============ -->
@@ -200,9 +194,9 @@
     <div>
       <p class="k">Nouveaux tests</p>
       <h2 id="tests-title">Mes derniers tests terrain</h2>
+      <p class="tests-intro">Pour chaque objet, je raconte comment je l’ai utilisé, ce que j’ai aimé, ce qui m’a moins plu et à qui je le conseille.</p>
     </div>
     <div class="tests-side">
-      <p>Pour chaque objet, je raconte comment je l’ai utilisé, ce que j’ai aimé, ce qui m’a moins plu et à qui je le conseille.</p>
       <div class="car-btns">
         <button class="round" type="button" id="car-prev" aria-label="Tests précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button class="round" type="button" id="car-next" aria-label="Tests suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -262,24 +256,27 @@
     <div class="tools-copy">
       <p class="k">Comparateurs et guides</p>
       <h2 id="tools-title">Des outils pour mieux choisir</h2>
-      <p>Avant d’acheter, j’aime comparer les modèles entre eux. J’ai donc construit des comparateurs que je mets à votre disposition, en commençant par les montres de sport.</p>
+      <p>Avant d’acheter, j’aime comparer les modèles entre eux. J’ai donc construit des comparateurs que je mets à votre disposition, pour les montres de sport et les vestes de pluie, et d’autres arrivent.</p>
       <ul class="tool-list">
         <li class="is-live"><a href="https://claude.ai/artifact/1zJNkLq2vxw18Hpk5cRLBz" target="_blank" rel="noopener noreferrer"><span class="tl-name">Montres GPS</span><span class="tl-state">37 modèles · Disponible</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        <li class="is-live"><a href="https://claude.ai/artifact/MqPcBHcgPjms3uB3qbPxK5" target="_blank" rel="noopener noreferrer"><span class="tl-name">Vestes de pluie</span><span class="tl-state">14 modèles · Disponible</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
         <li><span class="tl-name">Chaussures running et trail</span><span class="tl-state">Bientôt</span></li>
         <li><span class="tl-name">Frontales</span><span class="tl-state">Bientôt</span></li>
-        <li><span class="tl-name">Vestes de pluie</span><span class="tl-state">Bientôt</span></li>
-      </ul>
+              </ul>
       <a class="pill pill-light" href="https://claude.ai/artifact/1zJNkLq2vxw18Hpk5cRLBz" target="_blank" rel="noopener noreferrer">Voir tous les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
 
     <div class="tools-stage">
       <div class="stage-chip chip-a" aria-hidden="true"><b>37</b> montres comparées</div>
-      <div class="stage-chip chip-b" aria-hidden="true">Garmin · Suunto · Coros</div>
+      <div class="stage-chip chip-b" aria-hidden="true"><b>14</b> vestes de pluie</div>
       <div class="cmp" id="cmp">
-        <div class="cmp-bar"><i></i><i></i><i></i><span class="cmp-url">carnet-endurance / outils / montres</span><span class="cmp-demo"><b></b>Démo</span></div>
+        <div class="cmp-bar"><i></i><i></i><i></i><span class="cmp-url" id="cmp-url">carnet-endurance / outils / montres</span><span class="cmp-demo"><b></b>Démo</span></div>
         <div class="cmp-app">
-          <p class="cmp-app-k">Comparateur</p>
-          <p class="cmp-app-t">Montres GPS</p>
+          <div class="cmp-tools" role="tablist" aria-label="Comparateur">
+            <button type="button" role="tab" class="is-on" aria-selected="true" data-tool="montres">Montres GPS</button>
+            <button type="button" role="tab" aria-selected="false" data-tool="vestes">Vestes de pluie</button>
+          </div>
+          <p class="cmp-app-t" id="cmp-title">Montres GPS</p>
           <div class="cmp-views" role="tablist" aria-label="Vue">
             <button type="button" role="tab" class="is-on" aria-selected="true" data-v="list">Comparatif</button>
             <button type="button" role="tab" aria-selected="false" data-v="fiche">Fiche détaillée</button>
@@ -289,10 +286,10 @@
           <div class="cmp-body cmp-list">
             <p class="k">Classer selon</p>
             <p class="cmp-crit" id="cmp-crit" aria-live="polite">L’autonomie GPS</p>
-            <div class="cmp-tabs" role="tablist" aria-label="Critère">
-              <button type="button" role="tab" class="is-on" aria-selected="true" data-c="auto" data-t="L’autonomie GPS" data-best="La plus endurante">Autonomie GPS</button>
-              <button type="button" role="tab" aria-selected="false" data-c="prix" data-t="Le prix" data-best="La moins chère">Prix</button>
-              <button type="button" role="tab" aria-selected="false" data-c="poids" data-t="Le poids" data-best="La plus légère">Poids</button>
+            <div class="cmp-tabs" role="tablist" aria-label="Critère" id="cmp-tabs">
+              <button type="button" role="tab" class="is-on" aria-selected="true">Autonomie GPS</button>
+              <button type="button" role="tab" aria-selected="false">Prix</button>
+              <button type="button" role="tab" aria-selected="false">Poids</button>
             </div>
             <div class="cmp-rows" id="cmp-rows">
           <div class="cr" data-auto="65" data-prix="599" data-poids="74" data-atm="10 ATM"><img src="assets/montre-vertical2.webp" alt="" width="259" height="320" loading="lazy"><p><strong>Suunto Vertical 2</strong><span data-auto="65 h" data-prix="599 €" data-poids="74 g">65 h</span></p><i data-auto="100" data-prix="96" data-poids="100" style="--w:100%"></i><em class="cr-best"></em></div>
@@ -306,16 +303,16 @@
             <div class="cf-copy">
               <p class="cf-best" id="cf-best">La plus endurante</p>
               <p class="cf-name" id="cf-name">Suunto Vertical 2</p>
-              <dl class="cf-specs">
-                <div><dt>Autonomie GPS</dt><dd id="cf-auto">65 h</dd></div>
-                <div><dt>Prix</dt><dd id="cf-prix">599 €</dd></div>
-                <div><dt>Poids</dt><dd id="cf-poids">74 g</dd></div>
-                <div><dt>Étanchéité</dt><dd id="cf-atm">10 ATM</dd></div>
+              <dl class="cf-specs" id="cf-specs">
+                <div><dt>Autonomie GPS</dt><dd>65 h</dd></div>
+                <div><dt>Prix</dt><dd>599 €</dd></div>
+                <div><dt>Poids</dt><dd>74 g</dd></div>
+                <div><dt>Étanchéité</dt><dd>10 ATM</dd></div>
               </dl>
             </div>
           </div>
         </div>
-        <p class="cmp-foot"><span>Chiffres de mon comparateur (versions les plus légères)</span><a href="https://claude.ai/artifact/1zJNkLq2vxw18Hpk5cRLBz" target="_blank" rel="noopener noreferrer">Voir les 37 montres <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
+        <p class="cmp-foot"><span id="cmp-note">Chiffres de mon comparateur (versions les plus légères)</span><a id="cmp-more" href="https://claude.ai/artifact/1zJNkLq2vxw18Hpk5cRLBz" target="_blank" rel="noopener noreferrer"><span id="cmp-more-t">Voir les 37 montres</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>
         <span class="cmp-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="fill" d="M5 3l14 8.2-6.1 1.4L9.6 19z"/></svg></span>
       </div>
     </div>
@@ -493,18 +490,16 @@
   });
 })();
 
-/* Hero : les thèmes défilent tout seuls, avec repères, pause et glissé au doigt */
+/* Hero : les thèmes défilent tout seuls ; flèches, glissé au doigt, pause au survol */
 (() => {
   const hero = document.getElementById('haut');
   const slides = [...hero.querySelectorAll('.hs-slide')];
-  const tabs = [...hero.querySelectorAll('.hs-tab')];
   const now = document.getElementById('hs-now');
-  const pauseBtn = document.getElementById('hs-pause');
   const DURATION = 7000;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, timer = null, paused = reduce, hold = false;
+  let i = 0, timer = null, hold = false;
   hero.style.setProperty('--hs-dur', DURATION + 'ms');
-  function show(n) {
+  function show(n, announce) {
     i = (n + slides.length) % slides.length;
     slides.forEach((s, k) => {
       const on = k === i;
@@ -512,33 +507,33 @@
       s.setAttribute('aria-hidden', String(!on));
       s.querySelectorAll('a').forEach((a) => { if (on) a.removeAttribute('tabindex'); else a.tabIndex = -1; });
     });
-    tabs.forEach((t, k) => { t.classList.toggle('is-active', k === i); t.setAttribute('aria-selected', String(k === i)); });
-    now.textContent = slides[i].getAttribute('aria-label');
+    if (announce) now.textContent = slides[i].getAttribute('aria-label');
     restart();
   }
   function restart() {
     clearTimeout(timer);
     hero.classList.remove('is-running'); void hero.offsetWidth;
-    if (!paused && !hold) { hero.classList.add('is-running'); timer = setTimeout(() => show(i + 1), DURATION); }
+    if (!reduce && !hold) { hero.classList.add('is-running'); timer = setTimeout(() => show(i + 1), DURATION); }
   }
-  tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
-  function setPaused(p) {
-    paused = p; hero.classList.toggle('is-paused', p);
-    pauseBtn.setAttribute('aria-pressed', String(p));
-    pauseBtn.setAttribute('aria-label', p ? 'Relancer le défilement' : 'Mettre le défilement en pause');
-    restart();
-  }
-  pauseBtn.addEventListener('click', () => setPaused(!paused));
-  hero.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { hold = true; restart(); } });
-  hero.addEventListener('focusout', () => { hold = false; restart(); });
+  hero.querySelector('.hs-prev').addEventListener('click', () => show(i - 1, true));
+  hero.querySelector('.hs-next').addEventListener('click', () => show(i + 1, true));
+  const setHold = (h) => { hold = h; hero.classList.toggle('is-held', h); restart(); };
+  hero.addEventListener('mouseenter', () => setHold(true));
+  hero.addEventListener('mouseleave', () => setHold(false));
+  hero.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) setHold(true); });
+  hero.addEventListener('focusout', () => setHold(false));
+  hero.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(i + 1, true);
+    if (e.key === 'ArrowLeft') show(i - 1, true);
+  });
   let x0 = null;
   hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   hero.addEventListener('touchend', (e) => {
     if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1), true);
   });
   document.addEventListener('visibilitychange', () => { hold = document.hidden; restart(); });
-  if (reduce) setPaused(true); else restart();
+  restart();
 })();
 
 /* Hero Outils : le fond rejoue les vrais comparateurs (tri des montres, nuage des vestes) pendant que la diapositive est affichée */
@@ -610,55 +605,107 @@
   });
 })();
 
-/* Aperçu du comparateur : une démo qui trie les montres, ouvre la fiche de la meilleure, puis revient. Le visiteur reprend la main au premier clic. */
+/* Aperçu des comparateurs : une démo qui passe des montres aux vestes de pluie, trie, ouvre la fiche de la meilleure, puis revient. Le visiteur reprend la main au premier clic. */
 (() => {
   const box = document.getElementById('cmp');
   if (!box) return;
   const $ = (id) => document.getElementById(id);
-  const crit = $('cmp-crit'), list = $('cmp-rows');
-  const tabs = [...box.querySelectorAll('.cmp-tabs button')];
+  const TOOLS = {
+    montres: {
+      title: 'Montres GPS', url: 'carnet-endurance / outils / montres',
+      note: 'Chiffres de mon comparateur (versions les plus légères)',
+      more: ['https://claude.ai/artifact/1zJNkLq2vxw18Hpk5cRLBz', 'Voir les 37 montres'],
+      crits: [
+        { c: 'auto', label: 'Autonomie GPS', t: 'L’autonomie GPS', best: 'La plus endurante', low: false },
+        { c: 'prix', label: 'Prix', t: 'Le prix', best: 'La moins chère', low: true },
+        { c: 'poids', label: 'Poids', t: 'Le poids', best: 'La plus légère', low: true },
+      ],
+      specs: [['Autonomie GPS', 'auto'], ['Prix', 'prix'], ['Poids', 'poids'], ['Étanchéité', 'atm']],
+      items: [
+        { n: 'Suunto Vertical 2', img: 'assets/montre-vertical2.webp', auto: [65, '65 h'], prix: [599, '599 €'], poids: [74, '74 g'], atm: '10 ATM' },
+        { n: 'Suunto Race 2', img: 'assets/montre-suunto.webp', auto: [55, '55 h'], prix: [499, 'environ 499 €'], poids: [65, '65 g'], atm: '10 ATM' },
+        { n: 'Garmin Forerunner 965', img: 'assets/montre-fr965.webp', auto: [31, '31 h'], prix: [625, 'environ 625 €'], poids: [53, '53 g'], atm: '5 ATM' },
+        { n: 'Coros Pace 4', img: 'assets/montre-coros.webp', auto: [31, '31 h'], prix: [269, '269 €'], poids: [32, '32 g'], atm: '5 ATM' },
+      ],
+    },
+    vestes: {
+      title: 'Vestes de pluie', url: 'carnet-endurance / outils / vestes-de-pluie',
+      note: 'Valeurs officielles des marques, relevées dans mon comparateur',
+      more: ['https://claude.ai/artifact/MqPcBHcgPjms3uB3qbPxK5', 'Voir les 14 vestes'],
+      crits: [
+        { c: 'resp', label: 'Respirabilité', t: 'La respirabilité', best: 'La plus respirante', low: false },
+        { c: 'poids', label: 'Poids', t: 'Le poids', best: 'La plus légère', low: true },
+        { c: 'prix', label: 'Prix', t: 'Le prix', best: 'La moins chère', low: true },
+      ],
+      specs: [['Imperméabilité', 'imp'], ['Respirabilité', 'resp'], ['Prix', 'prix'], ['Poids', 'poids']],
+      items: [
+        { n: 'Scott Endurance SL', img: 'assets/veste-scott.webp', imp: '20 000 mm', resp: [20000, '20 000 g/m²'], prix: [199.9, '199,90 €'], poids: [145, '145 g'] },
+        { n: 'Compressport Tempest', img: 'assets/veste-compressport.webp', imp: '20 000 mm', resp: [20000, '20 000 g/m²'], prix: [250, '250 €'], poids: [149, '149 g'] },
+        { n: 'Odlo X-Alp', img: 'assets/veste-odlo.webp', imp: '10 000 mm', resp: [10000, '10 000 g/m²'], prix: [170, '170 €'], poids: [197, '197 g'] },
+        { n: 'Cimalp Storm Pro 5', img: 'assets/veste-cimalp.webp', imp: '20 000 mm', resp: [80000, '80 000 g/m²'], prix: [189.9, '189,90 €'], poids: [285, '285 g'] },
+      ],
+    },
+  };
+  const toolBtns = [...box.querySelectorAll('.cmp-tools button')];
+  const tabsBox = $('cmp-tabs'), list = $('cmp-rows'), crit = $('cmp-crit');
   const views = [...box.querySelectorAll('.cmp-views button')];
   const cursor = box.querySelector('.cmp-cursor');
-  const low = { auto: false, prix: true, poids: true };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let current = tabs[0];
-
-  function fillFiche(row, best) {
-    const sp = row.querySelector('p span');
-    $('cf-img').src = row.querySelector('img').src;
-    $('cf-name').textContent = row.querySelector('strong').textContent;
-    $('cf-best').textContent = best;
-    $('cf-auto').textContent = sp.dataset.auto; $('cf-prix').textContent = sp.dataset.prix;
-    $('cf-poids').textContent = sp.dataset.poids; $('cf-atm').textContent = row.dataset.atm;
+  let tool = 'montres', cur = null, tabs = [];
+  const val = (it, c) => (Array.isArray(it[c]) ? it[c][0] : 0);
+  const lab = (it, c) => (Array.isArray(it[c]) ? it[c][1] : it[c]);
+  function fillFiche(it, best) {
+    $('cf-img').src = it.img;
+    $('cf-name').textContent = it.n;
+    $('cf-best').textContent = best || '';
+    $('cf-specs').innerHTML = TOOLS[tool].specs.map(([t, k]) => `<div><dt>${t}</dt><dd>${lab(it, k)}</dd></div>`).join('');
   }
   function showView(v) {
     views.forEach((x) => { const on = x.dataset.v === v; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', String(on)); });
     box.classList.toggle('show-fiche', v === 'fiche');
   }
-  function select(b) {
-    current = b;
-    const c = b.dataset.c;
-    tabs.forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-selected', String(x === b)); });
-    crit.textContent = b.dataset.t;
+  function buildTool(name) {
+    tool = name; const T = TOOLS[name];
+    toolBtns.forEach((b) => { const on = b.dataset.tool === name; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
+    $('cmp-title').textContent = T.title; $('cmp-url').textContent = T.url; $('cmp-note').textContent = T.note;
+    $('cmp-more').href = T.more[0]; $('cmp-more-t').textContent = T.more[1];
+    tabsBox.innerHTML = T.crits.map((k, j) => `<button type="button" role="tab" aria-selected="${j === 0}" class="${j === 0 ? 'is-on' : ''}">${k.label}</button>`).join('');
+    tabs = [...tabsBox.children];
+    tabs.forEach((b, j) => b.addEventListener('click', (e) => { if (e.isTrusted) takeOver(); select(j); }));
+    list.innerHTML = T.items.map((it, j) => `<div class="cr" data-i="${j}"><img src="${it.img}" alt="" width="42" height="52" loading="lazy"><p><strong>${it.n}</strong><span></span></p><i></i><em class="cr-best"></em></div>`).join('');
+    showView('list');
+    select(0, true);
+  }
+  function select(j, instant) {
+    const T = TOOLS[tool], k = T.crits[j]; cur = k;
+    tabs.forEach((x, m) => { x.classList.toggle('is-on', m === j); x.setAttribute('aria-selected', String(m === j)); });
+    crit.textContent = k.t;
     const rows = [...list.children];
     const before = new Map(rows.map((r) => [r, r.getBoundingClientRect().top]));
-    rows.forEach((r) => { const i = r.querySelector('i'), s = r.querySelector('p span'); i.style.setProperty('--w', i.dataset[c] + '%'); s.textContent = s.dataset[c]; });
-    rows.sort((x, y) => (low[c] ? 1 : -1) * (Number(x.dataset[c]) - Number(y.dataset[c])));
+    const vals = T.items.map((it) => val(it, k.c));
+    const max = Math.max(...vals), min = Math.min(...vals);
+    rows.forEach((r) => {
+      const it = T.items[r.dataset.i], v = val(it, k.c);
+      r.querySelector('i').style.setProperty('--w', Math.round((k.low ? min / v : v / max) * 100) + '%');
+      r.querySelector('p span').textContent = lab(it, k.c);
+    });
+    rows.sort((x, y) => (k.low ? 1 : -1) * (val(T.items[x.dataset.i], k.c) - val(T.items[y.dataset.i], k.c)));
     rows.forEach((r) => list.appendChild(r));
-    rows.forEach((r, k) => {
-      r.classList.toggle('is-best', k === 0);
-      r.querySelector('.cr-best').textContent = k === 0 ? b.dataset.best : '';
-      if (reduce) return;
+    rows.forEach((r, m) => {
+      r.classList.toggle('is-best', m === 0);
+      r.querySelector('.cr-best').textContent = m === 0 ? k.best : '';
+      if (reduce || instant) return;
       const dy = before.get(r) - r.getBoundingClientRect().top;
       if (dy) r.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.22,.8,.2,1)' });
     });
-    fillFiche(rows[0], b.dataset.best);
+    fillFiche(T.items[rows[0].dataset.i], k.best);
   }
-
-  /* la démo : une suite de gestes */
+  /* la démo : une suite de gestes, des montres aux vestes */
+  const tb = (name) => toolBtns.find((b) => b.dataset.tool === name);
   const script = [
-    () => tabs[1], () => tabs[2], () => tabs[0],
-    () => list.firstElementChild, () => views[0],
+    () => tabs[1], () => tabs[2], () => list.firstElementChild, () => views[0],
+    () => tb('vestes'), () => tabs[1], () => tabs[2], () => list.firstElementChild, () => views[0],
+    () => tb('montres'),
   ];
   let step = -1, timer = null, live = false, hold = false, taken = false;
   function point(el, then) {
@@ -667,9 +714,10 @@
     setTimeout(() => { cursor.classList.add('is-click'); then(); setTimeout(() => cursor.classList.remove('is-click'), 420); }, 800);
   }
   function act(el) {
-    if (el.classList.contains('cr')) { fillFiche(el, current.dataset.best); showView('fiche'); }
+    if (el.dataset.tool) buildTool(el.dataset.tool);
+    else if (el.classList.contains('cr')) { fillFiche(TOOLS[tool].items[el.dataset.i], el.classList.contains('is-best') ? cur.best : ''); showView('fiche'); }
     else if (el.dataset.v) showView(el.dataset.v);
-    else select(el);
+    else select(tabs.indexOf(el));
   }
   function tick() {
     clearTimeout(timer);
@@ -682,14 +730,12 @@
   }
   function stopDemo() { clearTimeout(timer); box.classList.remove('is-demo'); }
   function takeOver() { taken = true; stopDemo(); box.classList.add('is-manual'); }
-
-  tabs.forEach((b) => b.addEventListener('click', (e) => { if (e.isTrusted) takeOver(); select(b); }));
+  toolBtns.forEach((b) => b.addEventListener('click', (e) => { if (e.isTrusted) takeOver(); buildTool(b.dataset.tool); }));
   views.forEach((b) => b.addEventListener('click', (e) => { if (e.isTrusted) takeOver(); showView(b.dataset.v); }));
-  list.addEventListener('click', (e) => { const r = e.target.closest('.cr'); if (!r || !e.isTrusted) return; takeOver(); fillFiche(r, r.classList.contains('is-best') ? current.dataset.best : ''); showView('fiche'); });
+  list.addEventListener('click', (e) => { const r = e.target.closest('.cr'); if (!r || !e.isTrusted) return; takeOver(); fillFiche(TOOLS[tool].items[r.dataset.i], r.classList.contains('is-best') ? cur.best : ''); showView('fiche'); });
   box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hold = true; stopDemo(); } });
   box.addEventListener('pointerleave', () => { if (!hold) return; hold = false; if (!taken) timer = setTimeout(tick, 1500); });
-
-  select(tabs[0]);
+  buildTool('montres');
   if (reduce) { box.classList.add('is-manual'); return; }
   const stage = box.closest('.tools-stage');
   new IntersectionObserver(([e]) => {
@@ -698,7 +744,6 @@
     if (live && !hold && !taken) timer = setTimeout(tick, 1200); else stopDemo();
   }, { threshold: 0.4 }).observe(box);
 })();
-
 /* Code promo du partenaire : bouton Copier */
 (() => {
   document.querySelectorAll('.partner-code').forEach((b) => b.addEventListener('click', async () => {

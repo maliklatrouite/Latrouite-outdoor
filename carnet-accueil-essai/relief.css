@@ -1,0 +1,92 @@
+/* Essai « hero en relief » (skill scroll-craft) — page d’aperçu, l’accueil publié n’est pas touché.
+   Plans, du fond vers l’avant : la photo sans Malik (plaque), le grand mot BIENVENUE, Malik détouré, le voile et le texte.
+   Les deux images partagent le même point d’appui (ses pieds sur le rocher) : elles grossissent à des vitesses
+   différentes sans que Malik ne flotte. */
+
+.rl-hero {
+  --p: 0;
+  --scene-w: min(36vw, 500px);
+  position: relative; height: 175vh; background: #0d0b09; color: #f4f1eb;
+}
+.rl-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; isolation: isolate; }
+
+/* lueur chaude derrière la scène */
+.rl-glow {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(40% 55% at calc(100% - var(--edge) - var(--scene-w) / 2) 62%, rgba(227, 160, 74, .22), transparent 70%),
+    radial-gradient(70% 60% at 0% 100%, rgba(236, 122, 53, .08), transparent 70%),
+    linear-gradient(180deg, #120e0b 0%, #0d0b09 100%);
+  transform: translateY(calc(var(--p) * -4vh));
+}
+
+/* la scène : un cadre photo, Malik en sort par le haut */
+.rl-scene {
+  position: absolute; z-index: 1; right: var(--edge); bottom: 6vh;
+  width: var(--scene-w); aspect-ratio: 520 / 640;
+}
+.rl-frame { position: absolute; inset: 0; overflow: hidden; border-radius: 26px; box-shadow: 0 60px 120px -40px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .06); }
+.rl-scene-cut { z-index: 3; pointer-events: none; }
+.rl-frame-cut { overflow: visible; box-shadow: none; clip-path: inset(-60% -40% 0 -40%); }
+.rl-img {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-width: none;
+  transform-origin: 54% 92.5%;              /* ses pieds : le point qui ne bouge pas */
+  will-change: transform;
+}
+.rl-plate { transform: scale(calc(1.02 + var(--p) * .06)); filter: saturate(.95) brightness(.92); }
+.rl-cut { transform: scale(calc(1 + var(--p) * .13)); filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .35)); }
+
+/* le texte du haut : derrière Malik */
+.rl-hero { --ht: clamp(6rem, 21vh, 12rem); --word: min(12.6vw, 13.6rem); }
+.rl-head { position: absolute; z-index: 2; left: 0; right: 0; top: var(--ht); }
+.rl-eyebrow { display: flex; align-items: center; gap: .8rem; font: 700 .74rem/1.2 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #e3a04a; }
+.rl-eyebrow::before { content: ""; width: 1.8rem; height: 1px; background: currentColor; }
+.rl-title { margin-top: .6rem; font-weight: 700; text-transform: none; }
+.rl-word {
+  display: block; width: max-content; font: 700 var(--word)/.8 var(--display); text-transform: uppercase;
+  letter-spacing: -.005em; color: #fff;
+  transform: translateX(calc(var(--p) * -5vw)); opacity: calc(1 - var(--p) * .35);
+}
+.rl-sub { display: block; margin-top: .9rem; font: 500 clamp(1.3rem, 1rem + 1vw, 2rem)/1.2 var(--futura); color: rgba(244, 241, 235, .92); }
+
+/* voile et texte du bas : devant tout */
+.rl-veil { position: absolute; inset: auto 0 0; height: 30%; z-index: 4; pointer-events: none; background: linear-gradient(to top, rgba(13, 11, 9, .55), rgba(13, 11, 9, 0)); opacity: calc(.4 + var(--p) * .6); }
+.rl-foot { position: absolute; z-index: 5; left: 0; right: 0; top: calc(var(--ht) + 7.2rem + var(--word) * .8); transform: translateY(calc(var(--p) * -3vh)); }
+.rl-foot > * { max-width: calc(100% - var(--scene-w) - 3rem); }
+.rl-text { max-width: 30rem; font: 400 clamp(1.05rem, .95rem + .4vw, 1.3rem)/1.5 var(--futura); color: rgba(244, 241, 235, .84); }
+.rl-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; }
+.rl-links .pill:not(.pill-light) { --snow: #f4f1eb; --ink-0: #1c1814; --line-strong: rgba(244, 241, 235, .32); }
+
+/* apparition : la photo d’abord, puis Malik ; rien du texte n’est animé */
+.rl-frame, .rl-scene-cut { opacity: 0; transition: opacity .9s var(--ease); }
+.rl-scene-cut { transition-delay: .25s; }
+.rl-hero.is-ready .rl-frame, .rl-hero.is-ready .rl-scene-cut { opacity: 1; }
+
+/* la carte « Moi, c’est Malik » se pose sur la fin du relief */
+.rl-hero + .home-me { margin-top: calc(-1 * var(--lap) - 2vh); }
+
+/* ---------- Téléphone et tablette : la photo remplit l’écran, le texte du haut passe derrière la tête ---------- */
+@media (max-width: 900px) {
+  .rl-hero { height: 140vh; --scene-w: 100vw; }
+  .rl-scene { inset: 0; width: auto; aspect-ratio: auto; }
+  .rl-frame { border-radius: 0; box-shadow: none; }
+  .rl-frame-cut { clip-path: none; }
+  .rl-img { left: 50%; bottom: auto; top: 6vh; width: max(100%, 100svh * 1170 / 2080); translate: -40% 0; }
+  .rl-plate { transform: scale(calc(1.02 + var(--p) * .04)); }
+  .rl-cut { transform: scale(calc(1 + var(--p) * .07)); }
+  .rl-head { top: calc(var(--header-h) + 1rem); }
+  .rl-hero { --word: clamp(3.6rem, 19vw, 7rem); }
+  .rl-word { transform: none; }
+  .rl-sub { font-size: 1.25rem; text-shadow: 0 1px 14px rgba(0, 0, 0, .35); }
+  .rl-eyebrow { text-shadow: 0 1px 10px rgba(0, 0, 0, .4); }
+  .rl-veil { height: 58%; opacity: 1; background: linear-gradient(to top, rgba(13, 11, 9, .95) 0%, rgba(13, 11, 9, .82) 38%, rgba(13, 11, 9, 0) 100%); }
+  .rl-foot { top: auto; bottom: calc(var(--lap) + 2rem); transform: none; }
+  .rl-foot > * { max-width: none; }
+  .rl-glow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-hero { height: auto; }
+  .rl-pin { position: relative; }
+  .rl-frame, .rl-scene-cut { opacity: 1; transition: none; }
+}

@@ -446,7 +446,7 @@
   });
 })();
 
-/* Hero : les thèmes défilent tout seuls ; flèches, glissé au doigt, pause au survol */
+/* Hero : les thèmes défilent tout seuls ; flèches, glissé au doigt (pause seulement pendant la navigation au clavier) */
 (() => {
   const hero = document.getElementById('haut');
   const slides = [...hero.querySelectorAll('.hs-slide')];
@@ -474,8 +474,6 @@
   hero.querySelector('.hs-prev').addEventListener('click', () => show(i - 1, true));
   hero.querySelector('.hs-next').addEventListener('click', () => show(i + 1, true));
   const setHold = (h) => { hold = h; hero.classList.toggle('is-held', h); restart(); };
-  hero.addEventListener('mouseenter', () => setHold(true));
-  hero.addEventListener('mouseleave', () => setHold(false));
   hero.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) setHold(true); });
   hero.addEventListener('focusout', () => setHold(false));
   hero.addEventListener('keydown', (e) => {

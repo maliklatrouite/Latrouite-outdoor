@@ -53,6 +53,7 @@ html.head-on-dark .home-header .main-nav { background: rgba(255, 255, 255, .08);
 html.head-on-dark .home-header .main-nav a { color: rgba(244, 241, 235, .86); }
 html.head-on-dark .home-header .main-nav a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
 html.head-on-dark .home-header .main-nav a.is-active { background: #f4f1eb; color: #1c1814; }
+html.head-on-dark .site-header.home-header .main-nav a.is-active, html.head-on-dark .site-header.home-header.is-scrolled .main-nav a.is-active { background: #f4f1eb; color: #1c1814; }
 html.head-on-dark .home-header .icon-btn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255, .16); }
 

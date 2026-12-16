@@ -249,7 +249,6 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 }
 .stage-chip b { font: 700 1.25rem/1 var(--display); color: #e3a04a; }
 .chip-a { top: -.2rem; left: -1.4rem; animation: chip-float 6s ease-in-out infinite; }
-.chip-b { bottom: .4rem; right: -1rem; animation: chip-float 7s ease-in-out -2s infinite; }
 .tools-stage.is-in .stage-chip { opacity: 1; }
 @keyframes chip-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 
@@ -328,11 +327,23 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 .cmp.is-demo .cmp-cursor { opacity: 1; }
 
 /* ---------- Contact ---------- */
-.home-contact { padding: clamp(5rem, 9vw, 7.5rem) max(var(--gutter), env(safe-area-inset-right, 0px)); background: var(--cream); }
+.home-contact { --cpad: clamp(5rem, 9vw, 7.5rem); position: relative; overflow: hidden; padding: var(--cpad) max(var(--gutter), env(safe-area-inset-right, 0px)); background: var(--cream); }
 .contact-card {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem);
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "media copy" "media form";
+  column-gap: clamp(2rem, 5vw, 5rem); row-gap: clamp(2rem, 3.5vw, 3rem);
   max-width: calc(1200px - 2 * var(--gutter)); margin-inline: auto;
 }
+.contact-copy { grid-area: copy; }
+.home-form { grid-area: form; }
+/* Vidéo de trail en fond, collée au bord gauche de l'écran, qui se fond dans le crème */
+.contact-media {
+  grid-area: media; position: relative; --vedge: calc(max(0px, (100vw - 1200px) / 2) + max(var(--gutter), env(safe-area-inset-left, 0px)));
+  margin: calc(-1 * var(--cpad)) 0 calc(-1 * var(--cpad)) calc(-1 * var(--vedge));
+  min-height: 34rem; background: #2a2520;
+  -webkit-mask-image: linear-gradient(to right, #000 72%, transparent), linear-gradient(to bottom, transparent, #000 14%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, #000 72%, transparent), linear-gradient(to bottom, transparent, #000 14%); mask-composite: intersect;
+}
+.contact-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
 .contact-copy h2 { margin-bottom: 1.3rem; max-width: 12ch; }
 .contact-copy > p:not(.k) { color: #4a423a; max-width: 30rem; }
 .contact-social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
@@ -438,7 +449,9 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
   .me-photo img { object-position: 50% 42%; }
   .tests-head { grid-template-columns: 1fr; align-items: start; }
   .tools-in { grid-template-columns: 1fr; }
-  .contact-card { grid-template-columns: 1fr; }
+  .contact-card { grid-template-columns: 1fr; grid-template-areas: "media" "copy" "form"; }
+  .contact-media { margin: calc(-1 * var(--cpad)) calc(-1 * var(--vedge)) 0; min-height: 0; height: min(68vh, 34rem);
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
   .foot-top { grid-template-columns: 1fr 1fr; }
   .foot-brand { grid-column: 1 / -1; }
 }
@@ -446,14 +459,12 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 @media (max-width: 900px) {
   .tools-stage .cmp, .tools-stage.is-in .cmp, .tools-stage.is-in .cmp:hover { transform: none; }
   .chip-a { left: .4rem; top: -.4rem; }
-  .chip-b { right: .4rem; bottom: -.2rem; }
 }
 
 @media (max-width: 560px) {
   .cmp-fiche { grid-template-columns: 1fr; }
   .cf-media { aspect-ratio: 16 / 9; }
   .cf-media img { width: auto; height: 80%; }
-  .chip-b { display: none; }
   .cmp-url { display: none; }
   .cmp-demo { margin-left: auto; }
   .home-me { padding-inline: 12px; }

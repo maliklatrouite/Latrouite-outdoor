@@ -1348,75 +1348,107 @@ html.head-on-dark .site-header.is-scrolled .main-nav a.is-active, html.head-on-d
 }
 
 /* ===== Encart affiliation (tools/affiliation) =====
-   Composant réutilisable pour présenter un site partenaire, son code promo et le lien affilié.
+   Composant réutilisable : un « ticket » qui présente un site partenaire, avec le code promo sur le talon.
    Autonome : ne dépend que de --sans / --display / --ease s'ils existent. Style Neige fond blanc. */
+.affil-zone { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(1rem, 3vw, 2rem); }
 .affil {
   --affil-ink: #1e1a16;
   --affil-mist: #5f574e;
   --affil-ocre: #a85f17;
+  --affil-gold: #e3a04a;
   --affil-paper: #f7f4ee;
-  --affil-line: rgba(168, 95, 23, .28);
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(120px, 170px) minmax(0, 1fr);
-  gap: clamp(1.1rem, 3vw, 2rem);
-  align-items: center;
-  max-width: 860px;
-  margin: clamp(2rem, 4vw, 3rem) auto 0;
-  padding: clamp(1.2rem, 3vw, 1.8rem);
-  background: var(--affil-paper);
-  border: 1px solid var(--affil-line);
-  border-radius: 14px;
-  color: var(--affil-ink);
+  --affil-night: #1f1a15;
+  --affil-stub: 250px;
+  --affil-notch: 13px;
+  max-width: 900px;
+  margin: 0 auto;
+  filter: drop-shadow(0 22px 34px rgba(30, 26, 22, .16)) drop-shadow(0 2px 4px rgba(30, 26, 22, .06));
   font-family: var(--sans, "Avenir Next", Avenir, "Helvetica Neue", Arial, sans-serif);
+  color: var(--affil-ink);
   text-align: left;
 }
+.affil-ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--affil-stub);
+  border-radius: 18px;
+  overflow: hidden;
+  /* les deux encoches du ticket, de part et d'autre de la ligne prédécoupée */
+  -webkit-mask: radial-gradient(circle var(--affil-notch) at calc(100% - var(--affil-stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--affil-notch) at calc(100% - var(--affil-stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle var(--affil-notch) at calc(100% - var(--affil-stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--affil-notch) at calc(100% - var(--affil-stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+.affil-main {
+  display: grid; gap: .85rem; align-content: center;
+  padding: clamp(1.4rem, 3.4vw, 2.3rem) clamp(1.4rem, 3.4vw, 2.4rem);
+  background: radial-gradient(120% 140% at 0% 0%, #fff 0%, var(--affil-paper) 60%);
+}
+.affil-main p { margin: 0; }
+.affil-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.affil-logo { display: block; line-height: 0; }
+.affil-logo img { height: 52px; width: auto; display: block; }
 .affil-tag {
-  position: absolute; top: -.7rem; right: 1.2rem;
-  padding: .32rem .7rem; border-radius: 99px;
-  background: #fff; border: 1px solid var(--affil-line);
-  font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--affil-mist);
+  padding: .34rem .7rem; border-radius: 99px;
+  border: 1px solid rgba(30, 26, 22, .14);
+  font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--affil-mist);
 }
-.affil-logo {
-  display: grid; place-items: center;
-  aspect-ratio: 1 / 1; padding: .9rem;
-  background: #fff; border: 1px solid rgba(30, 26, 22, .08); border-radius: 12px;
-  transition: transform .4s var(--ease, ease), box-shadow .4s var(--ease, ease);
-}
-.affil-logo:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(30, 26, 22, .45); }
-.affil-logo img { width: 100%; height: auto; display: block; }
-.affil-body { display: grid; gap: .75rem; }
-.affil-body p { margin: 0; }
-.affil-title { font: 700 clamp(1.2rem, 2.4vw, 1.45rem)/1.15 var(--display, "Arial Narrow", sans-serif); letter-spacing: .02em; text-transform: uppercase; color: var(--affil-ink); }
-.affil-pitch, .affil-why { font-size: .98rem; line-height: 1.6; color: var(--affil-mist); }
-.affil-why { font-style: italic; }
-.affil-deal { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; }
-.affil-code {
-  display: inline-flex; align-items: center; gap: .6rem;
-  padding: .55rem .6rem .55rem 1rem; border-radius: 10px;
-  background: #fff; border: 1.5px dashed var(--affil-ocre);
-  font: inherit; color: var(--affil-ink); cursor: pointer;
-  transition: background .3s, transform .3s var(--ease, ease);
-}
-.affil-code:hover { background: #fffaf3; }
-.affil-code:active { transform: scale(.98); }
-.affil-code strong { font: 700 1.25rem/1 var(--display, "Arial Narrow", sans-serif); letter-spacing: .12em; }
-.affil-copy { padding: .32rem .55rem; border-radius: 6px; background: var(--affil-ocre); color: #fff; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.affil-code.is-copied .affil-copy { background: #3f6b3a; }
-.affil-off { font-weight: 700; color: var(--affil-ocre); }
+.affil-title { font: 700 clamp(1.35rem, 2.6vw, 1.7rem)/1.1 var(--display, "Arial Narrow", sans-serif); letter-spacing: .01em; text-transform: uppercase; color: var(--affil-ink); margin-top: .2rem !important; }
+.affil-pitch { font-size: .98rem; line-height: 1.6; color: var(--affil-mist); }
+.affil-why { font-size: .98rem; line-height: 1.6; color: var(--affil-ink); padding-left: .9rem; border-left: 2px solid var(--affil-ocre); }
+.affil-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.2rem; margin-top: .2rem; }
 .affil-link {
-  justify-self: start; display: inline-flex; align-items: center; gap: .5rem;
+  display: inline-flex; align-items: center; gap: .45rem;
   font-weight: 700; font-size: .95rem; color: var(--affil-ocre); text-decoration: none;
   border-bottom: 1px solid currentColor; padding-bottom: 2px;
+  transition: color .3s;
 }
 .affil-link:hover { color: var(--affil-ink); }
 .affil-link svg { width: 1rem; height: 1rem; stroke: currentColor; fill: none; stroke-width: 2; transition: transform .3s var(--ease, ease); }
 .affil-link:hover svg { transform: translate(2px, -2px); }
-.affil-legal { font-size: .76rem; line-height: 1.5; color: var(--affil-mist); opacity: .85; }
-@media (max-width: 640px) {
-  .affil { grid-template-columns: minmax(0, 1fr); }
-  .affil-logo { aspect-ratio: auto; width: 150px; padding: .7rem 1rem; }
+.affil-legal { font-size: .74rem; line-height: 1.45; color: var(--affil-mist); opacity: .85; }
+
+/* Talon du ticket : la remise et le code */
+.affil-stub {
+  position: relative;
+  display: grid; justify-items: center; align-content: center; gap: .55rem;
+  padding: 1.6rem 1.2rem;
+  background: radial-gradient(120% 90% at 50% 0%, #2c241c 0%, var(--affil-night) 70%);
+  color: #f4f1eb; text-align: center;
+}
+.affil-stub::before { /* ligne prédécoupée */
+  content: ""; position: absolute; left: 0; top: calc(var(--affil-notch) + 6px); bottom: calc(var(--affil-notch) + 6px);
+  border-left: 2px dashed rgba(244, 241, 235, .22);
+}
+.affil-stub p { margin: 0; }
+.affil-off { font: 700 clamp(3rem, 6vw, 3.8rem)/.9 var(--display, "Arial Narrow", sans-serif); color: var(--affil-gold); letter-spacing: -.01em; }
+.affil-off-sub { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(244, 241, 235, .7); }
+.affil-code {
+  display: grid; justify-items: center; gap: .55rem; margin-top: .35rem;
+  padding: .8rem 1.1rem .7rem; border-radius: 12px;
+  background: rgba(244, 241, 235, .05); border: 1.5px dashed rgba(227, 160, 74, .7);
+  font: inherit; color: #fff; cursor: pointer;
+  transition: background .3s, transform .3s var(--ease, ease), border-color .3s;
+}
+.affil-code:hover { background: rgba(244, 241, 235, .1); border-color: var(--affil-gold); }
+.affil-code:active { transform: scale(.97); }
+.affil-code strong { font: 700 1.9rem/1 var(--display, "Arial Narrow", sans-serif); letter-spacing: .18em; padding-left: .18em; }
+.affil-copy { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border-radius: 99px; background: var(--affil-gold); color: var(--affil-night); font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.affil-copy svg { width: .8rem; height: .8rem; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.affil-code.is-copied .affil-copy { background: #9cc58f; }
+
+@media (max-width: 700px) {
+  .affil { --affil-stub-h: 215px; }
+  .affil-ticket {
+    grid-template-columns: minmax(0, 1fr);
+    -webkit-mask: radial-gradient(circle var(--affil-notch) at 0 calc(100% - var(--affil-stub-h)), #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle var(--affil-notch) at 100% calc(100% - var(--affil-stub-h)), #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle var(--affil-notch) at 0 calc(100% - var(--affil-stub-h)), #0000 98%, #000) left / 51% 100% no-repeat,
+                  radial-gradient(circle var(--affil-notch) at 100% calc(100% - var(--affil-stub-h)), #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+  .affil-stub { height: var(--affil-stub-h); box-sizing: border-box; padding: 1.2rem; }
+  .affil-stub::before { left: calc(var(--affil-notch) + 6px); right: calc(var(--affil-notch) + 6px); top: 0; bottom: auto; border-left: 0; border-top: 2px dashed rgba(244, 241, 235, .22); }
+  .affil-logo img { height: 44px; }
+  .affil-foot { flex-direction: column; align-items: flex-start; }
 }
 /* Petite ligne dans l'encart Transparence */
 .transparency .affil-note { font-size: .9rem; }

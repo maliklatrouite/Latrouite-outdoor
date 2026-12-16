@@ -1,7 +1,7 @@
 /* Essai « relief au défilement » sur l’accueil publié (skill scroll-craft) : page d’aperçu, l’accueil public n’est pas touché.
    Le carrousel des trois thèmes reste le même. On ajoute de la profondeur quand on fait défiler :
    - les photos descendent moins vite que la page (elles restent en arrière) ;
-   - les textes et la carte « Dernier test » montent un peu plus vite (ils passent devant) ;
+   - les textes montent un peu plus vite (ils passent devant) ;
    - sur « Bienvenue », la photo du bivouac est coupée le long des crêtes : le mot est glissé entre le ciel
      et les montagnes et il se couche derrière elles, comme le soleil.
    --p va de 0 (haut de page) à 1 (le hero est sorti de l’écran). */
@@ -11,7 +11,7 @@
 /* ---------- toutes les diapositives ---------- */
 .hs-photo { transform: translate3d(0, calc(var(--p) * 32%), 0) scale(calc(1 + var(--p) * .06)); transform-origin: 50% 0; will-change: transform; }
 .hs-copy { translate: 0 calc(var(--p) * -14vh); }
-.hs-float { margin-top: calc(var(--p) * -26vh); }
+
 
 /* ---------- « Bienvenue » : ciel, mot, montagnes ---------- */
 #hs-bienvenue {

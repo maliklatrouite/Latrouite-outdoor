@@ -509,16 +509,83 @@
   sync();
 })();
 
-/* Carrousel des tests : flèches et clavier */
+/* Carrousel des tests : défilement automatique en boucle, glissé doux, flèches, clavier et doigt */
 (() => {
   const car = document.getElementById('car');
-  const step = () => (car.querySelector('.tc')?.getBoundingClientRect().width || 300) + 24;
-  document.getElementById('car-prev').addEventListener('click', () => car.scrollBy({ left: -step(), behavior: 'smooth' }));
-  document.getElementById('car-next').addEventListener('click', () => car.scrollBy({ left: step(), behavior: 'smooth' }));
-  car.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); car.scrollBy({ left: step(), behavior: 'smooth' }); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); car.scrollBy({ left: -step(), behavior: 'smooth' }); }
+  if (!car) return;
+  const originals = [...car.children];
+  const n = originals.length;
+  originals.forEach((el) => {
+    const c = el.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.setAttribute('tabindex', '-1');
+    c.inert = true;
+    car.appendChild(c);
   });
+  const items = [...car.children];
+  const pos = (i) => items[i].offsetLeft - items[0].offsetLeft;
+  const loopW = () => pos(n);
+  const nearest = () => {
+    let best = 0, d = Infinity;
+    items.forEach((_, i) => { const x = Math.abs(pos(i) - car.scrollLeft); if (x < d) { d = x; best = i; } });
+    return best;
+  };
+  const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  let anim = 0;
+  const glide = (to, dur = 1300) => new Promise((done) => {
+    cancelAnimationFrame(anim);
+    const from = car.scrollLeft, dist = to - from, t0 = performance.now();
+    car.style.scrollSnapType = 'none';
+    const tick = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      car.scrollLeft = from + dist * ease(t);
+      if (t < 1) anim = requestAnimationFrame(tick);
+      else { car.style.scrollSnapType = ''; done(); }
+    };
+    anim = requestAnimationFrame(tick);
+  });
+  const jump = (x) => { car.style.scrollSnapType = 'none'; car.scrollLeft = x; car.style.scrollSnapType = ''; };
+  const wrap = () => { if (car.scrollLeft >= loopW() - 2) jump(car.scrollLeft - loopW()); };
+  let busy = false;
+  const go = async (dir) => {
+    if (busy) return;
+    busy = true;
+    let i = nearest();
+    if (dir < 0 && i === 0) { jump(pos(n)); i = n; }
+    await glide(pos(i + dir));
+    wrap();
+    busy = false;
+  };
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const DWELL = 3800;
+  let timer = 0, inView = false, held = false, restUntil = 0;
+  const schedule = () => {
+    clearTimeout(timer);
+    if (reduce.matches || !inView || held || document.hidden) return;
+    timer = setTimeout(() => {
+      if (Date.now() < restUntil) return schedule();
+      go(1).then(schedule);
+    }, DWELL);
+  };
+  const rest = (ms = 7000) => { restUntil = Date.now() + ms; schedule(); };
+
+  document.getElementById('car-prev').addEventListener('click', () => { go(-1); rest(); });
+  document.getElementById('car-next').addEventListener('click', () => { go(1); rest(); });
+  car.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+  /* Au doigt ou au pavé tactile, le visiteur garde la main quelques secondes */
+  ['pointerdown', 'wheel', 'touchstart'].forEach((ev) => car.addEventListener(ev, () => { cancelAnimationFrame(anim); car.style.scrollSnapType = ''; busy = false; rest(); }, { passive: true }));
+  let st = 0;
+  car.addEventListener('scroll', () => { if (busy) return; clearTimeout(st); st = setTimeout(wrap, 160); }, { passive: true });
+  /* Pause pendant la navigation au clavier dans le carrousel */
+  car.addEventListener('focusin', () => { if (car.matches(':focus-visible') || car.querySelector(':focus-visible')) { held = true; clearTimeout(timer); } });
+  car.addEventListener('focusout', () => { held = false; schedule(); });
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; schedule(); }, { threshold: .35 }).observe(car);
+  document.addEventListener('visibilitychange', schedule);
+  reduce.addEventListener?.('change', schedule);
 })();
 
 /* Aperçu des comparateurs : une démo qui passe des montres aux vestes de pluie, trie, ouvre la fiche de la meilleure, puis revient. Le visiteur reprend la main au premier clic. */

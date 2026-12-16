@@ -148,7 +148,7 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 
 
 /* ---------- Moi, c’est Malik ---------- */
-.home-me { position: relative; z-index: 5; background: linear-gradient(transparent 0 var(--lap), #f1ebe1 var(--lap)); margin-top: calc(-1 * var(--lap)); padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)); }
+.home-me { position: relative; z-index: 5; margin-top: calc(-1 * var(--lap)); padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-bottom: clamp(9rem, 30vh, 20rem); }
 .me-card {
   display: grid; grid-template-columns: clamp(13rem, 22vw, 17rem) minmax(0, 1fr);
   max-width: 54rem; margin-inline: auto;
@@ -167,7 +167,9 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 .me-copy .pill { margin-top: 1.4rem; }
 
 /* ---------- Derniers tests ---------- */
-.home-tests { position: relative; padding: clamp(3.5rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 6.5rem); background: #f1ebe1; }
+.home-tests { position: relative; z-index: 6; padding: clamp(3.5rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 6.5rem); background: #f1ebe1; }
+/* la photo du hero se fond dans le sable des tests, sans coupure nette */
+.home-tests::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: clamp(8rem, 26vh, 16rem); pointer-events: none; background: linear-gradient(to bottom, rgba(241, 235, 225, 0), rgba(241, 235, 225, .55) 55%, #f1ebe1); }
 .home-tests .k, .home-tests .tc-hook { color: #8f4f12; }
 .tests-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: end; }
 .tests-head h2 { max-width: 14ch; }
@@ -495,4 +497,17 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 }
 @media (prefers-reduced-motion: reduce) {
   .tv-screen { transition: none; }
+}
+
+/* ---------- Hero resté en place au défilement ---------- */
+.hero-pin { position: relative; }
+.hero-pin > .home-hero.is-dark { position: sticky; top: 0; max-height: none; --p: 0; }
+.home-hero .hs-photo:not(.tv) { scale: calc(1 + var(--p) * .06); transform-origin: 50% 40%; }
+.home-hero::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #0d0b09; opacity: calc(var(--p) * .4); }
+.home-hero .hs-copy, .home-hero .hs-caption, .home-hero .hs-scroll { opacity: calc(1 - var(--p) * 1.8); translate: 0 calc(var(--p) * -70px); }
+.home-hero .hs-arrow { opacity: calc(1 - var(--p) * 2.2); }
+.home-hero.is-covered .hs-copy, .home-hero.is-covered .hs-caption, .home-hero.is-covered .hs-scroll, .home-hero.is-covered .hs-arrow { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .home-hero .hs-photo:not(.tv) { scale: none; }
+  .home-hero .hs-copy, .home-hero .hs-caption, .home-hero .hs-scroll { translate: none; }
 }

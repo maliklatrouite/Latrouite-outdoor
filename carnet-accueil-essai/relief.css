@@ -1,36 +1,36 @@
-/* Essai « hero en relief » (skill scroll-craft), page d’aperçu : l’accueil publié n’est pas touché.
-   La photo du bivouac remplit l’écran. Elle est coupée en deux plans le long des crêtes :
-   le ciel derrière, les montagnes devant. Le mot BIENVENUE est glissé entre les deux.
-   Au défilement, la vue descend vers la tente et le mot se couche derrière les crêtes, comme le soleil. */
+/* Essai « relief au défilement » sur l’accueil publié (skill scroll-craft) : page d’aperçu, l’accueil public n’est pas touché.
+   Le carrousel des trois thèmes reste le même. On ajoute de la profondeur quand on fait défiler :
+   - les photos descendent moins vite que la page (elles restent en arrière) ;
+   - les textes et la carte « Dernier test » montent un peu plus vite (ils passent devant) ;
+   - sur « Bienvenue », la photo du bivouac est coupée le long des crêtes : le mot est glissé entre le ciel
+     et les montagnes et il se couche derrière elles, comme le soleil.
+   --p va de 0 (haut de page) à 1 (le hero est sorti de l’écran). */
 
-.rl-hero {
-  --p: 0;
-  /* la scène garde les proportions de la photo (4:3) et couvre tout l’écran */
+.home-hero.is-dark { --p: 0; }
+
+/* ---------- toutes les diapositives ---------- */
+.hs-photo { transform: translate3d(0, calc(var(--p) * 32%), 0) scale(calc(1 + var(--p) * .06)); transform-origin: 50% 0; will-change: transform; }
+.hs-copy { translate: 0 calc(var(--p) * -14vh); }
+.hs-float { margin-top: calc(var(--p) * -26vh); }
+
+/* ---------- « Bienvenue » : ciel, mot, montagnes ---------- */
+#hs-bienvenue {
+  /* la scène garde les proportions de la photo (4:3) et couvre tout le hero */
   --sw: max(100vw, 100svh * 4 / 3);
-  --sh: calc(var(--sw) * .75);
-  /* calage horizontal : part de la photo cachée à gauche */
   --sx: calc((var(--sw) - 100vw) * -.5);
-  /* le mot : position et taille en part de la largeur de la photo */
-  --wx: 41%; --wy: 18%; --wf: 12.4cqw;
-  position: relative; height: 170vh; background: #0d0b09; color: #f4f1eb;
+  --wx: 41%; --wy: 19%; --wf: 12.4cqw;
 }
-.rl-pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate; }
-
-.rl-stage {
-  position: absolute; left: 0; top: 0; width: var(--sw); height: var(--sh);
+#hs-bienvenue .rl-stage {
+  inset: auto; left: 0; top: 0; width: var(--sw); height: calc(var(--sw) * .75);
   container-type: inline-size;
-  /* la caméra descend : on part du ciel, on finit sur la tente */
-  transform: translate3d(var(--sx), calc(var(--p) * (100svh - var(--sh)) * .5), 0);
-  will-change: transform;
+  transform: translate3d(var(--sx), calc(var(--p) * 32vh), 0);
 }
-.rl-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; will-change: transform; }
-.rl-sky { transform-origin: 50% 0; transform: translateY(calc(var(--p) * 5cqw)) scale(1.06); }
-.rl-mont { transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * .05)); }
-
-/* le mot, entre le ciel et les montagnes */
-.rl-head { position: absolute; z-index: 1; left: var(--wx); top: var(--wy); transform: translateY(calc(var(--p) * 14cqw)); }
+#hs-bienvenue .hs-photo .rl-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+#hs-bienvenue .hs-photo .rl-sky { transform-origin: 50% 0; transform: scale(1.06); transition: none; }
+#hs-bienvenue .hs-photo .rl-mont { z-index: 2; transform-origin: 50% 100%; transform: scale(calc(1 + var(--p) * .05)); transition: none; }
+.rl-head { position: absolute; z-index: 1; left: var(--wx); top: var(--wy); transform: translateY(calc(var(--p) * 13cqw)); }
 .rl-eyebrow {
-  display: flex; align-items: center; gap: .8rem; margin-bottom: .4cqw;
+  display: flex; align-items: center; gap: .8rem; margin-bottom: .5cqw;
   font: 700 .78rem/1.2 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: #fff;
   text-shadow: 0 1px 8px rgba(10, 30, 70, .35);
 }
@@ -40,38 +40,20 @@
   font: 700 var(--wf)/.78 var(--display); text-transform: uppercase; letter-spacing: -.005em; color: #fff;
   text-shadow: 0 .4cqw 1.6cqw rgba(10, 30, 70, .28);
 }
-.rl-mont { z-index: 2; }
-
-/* voile : seulement là où le texte du bas se pose */
-.rl-veil {
-  position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 58%; pointer-events: none;
-  background: linear-gradient(to top, rgba(13, 11, 9, .86) 0%, rgba(13, 11, 9, .55) 40%, rgba(13, 11, 9, 0) 100%);
+/* le voile ne couvre que le bas à gauche, là où se pose le texte : le ciel et le mot restent clairs */
+#hs-bienvenue::after {
+  background:
+    radial-gradient(70% 80% at 0% 100%, rgba(10, 8, 6, .72) 0%, rgba(10, 8, 6, .4) 45%, rgba(10, 8, 6, 0) 75%),
+    linear-gradient(to top, rgba(10, 8, 6, .5) 0%, rgba(10, 8, 6, 0) 40%),
+    linear-gradient(to bottom, rgba(10, 8, 6, .3) 0%, rgba(10, 8, 6, 0) 16%);
 }
-.rl-foot { position: absolute; z-index: 4; left: 0; right: 0; bottom: calc(var(--lap) + clamp(2rem, 6vh, 4rem)); transform: translateY(calc(var(--p) * -4vh)); }
-.rl-text { max-width: 31rem; font: 400 clamp(1.05rem, .95rem + .45vw, 1.35rem)/1.5 var(--futura); color: #f4f1eb; text-shadow: 0 1px 12px rgba(0, 0, 0, .45); }
-.rl-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
-.rl-links .pill:not(.pill-light) { --snow: #f4f1eb; --ink-0: #1c1814; --line-strong: rgba(244, 241, 235, .4); background: rgba(13, 11, 9, .28); backdrop-filter: blur(6px); }
-
-/* apparition douce de la photo ; le texte n’est pas animé */
-.rl-stage { opacity: 0; transition: opacity 1s var(--ease); }
-.rl-hero.is-ready .rl-stage { opacity: 1; }
-
-/* la carte « Moi, c’est Malik » se pose sur la fin du hero */
-.rl-hero + .home-me { margin-top: calc(-1 * var(--lap) - 2vh); }
+#hs-bienvenue .hs-text { margin-top: 0; color: #f4f1eb; text-shadow: 0 1px 12px rgba(0, 0, 0, .4); }
 
 /* ---------- Téléphone et tablette en portrait : on cadre sur le creux de la vallée et le soleil ---------- */
 @media (max-width: 900px) {
-  .rl-hero { height: 150vh; --sx: calc(-1 * min(var(--sw) * .53, var(--sw) - 100vw)); --wx: 55.5%; --wy: 27.5%; --wf: 5.6cqw; }
-  .rl-stage { transform: translate3d(var(--sx), calc(var(--p) * min(0px, 100svh - var(--sh))), 0); }
-  .rl-sky { transform: translateY(calc(var(--p) * 3cqw)) scale(1.06); }
-  .rl-head { transform: translateY(calc(var(--p) * 5cqw)); }
+  #hs-bienvenue { --sx: calc(-1 * min(var(--sw) * .53, var(--sw) - 100vw)); --wx: 55.5%; --wy: 27.5%; --wf: 5.6cqw; }
+  #hs-bienvenue .rl-stage { transform: translate3d(var(--sx), calc(var(--p) * 24vh), 0); }
+  .rl-head { transform: translateY(calc(var(--p) * 6cqw)); }
   .rl-eyebrow { font-size: .7rem; margin-bottom: .6rem; }
-  .rl-veil { height: 55%; }
-  .rl-foot { bottom: calc(var(--lap) + 1.6rem); transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rl-hero { height: auto; }
-  .rl-pin { position: relative; }
-  .rl-stage { opacity: 1; transition: none; }
+  #hs-bienvenue::after { background: linear-gradient(to top, rgba(10, 8, 6, .9) 0%, rgba(10, 8, 6, .7) 30%, rgba(10, 8, 6, 0) 58%), linear-gradient(to bottom, rgba(10, 8, 6, .35) 0%, rgba(10, 8, 6, 0) 18%); }
 }

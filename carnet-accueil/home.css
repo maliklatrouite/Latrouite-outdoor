@@ -327,23 +327,37 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 .cmp.is-demo .cmp-cursor { opacity: 1; }
 
 /* ---------- Contact ---------- */
-.home-contact { --cpad: clamp(5rem, 9vw, 7.5rem); position: relative; overflow: hidden; padding: var(--cpad) max(var(--gutter), env(safe-area-inset-right, 0px)); background: var(--cream); }
+.home-contact { --cpad: clamp(5rem, 9vw, 7.5rem); position: relative; z-index: 9; overflow: clip; min-height: 100vh; min-height: 100svh; padding: var(--cpad) max(var(--gutter), env(safe-area-inset-right, 0px)); }
+.home-contact.is-dark { background: #0d0b09; }
+/* Vidéo de trail plein écran, qui reste en place pendant que le texte et le formulaire passent dessus (comme le hero) */
+.contact-bg { --cx: max(var(--gutter), env(safe-area-inset-right, 0px)); position: sticky; top: 0; z-index: 0; height: 100vh; height: 100svh; width: calc(100% + 2 * var(--cx)); max-width: none; margin: calc(-1 * var(--cpad)) 0 calc(-100svh + var(--cpad)) calc(-1 * var(--cx)); overflow: hidden; }
+.contact-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.contact-bg::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(10, 8, 6, .2) 0%, rgba(10, 8, 6, .3) 38%, rgba(10, 8, 6, .78) 58%, rgba(10, 8, 6, .86) 100%),
+    linear-gradient(to top, rgba(10, 8, 6, .55) 0%, rgba(10, 8, 6, 0) 35%),
+    linear-gradient(to bottom, rgba(10, 8, 6, .45) 0%, rgba(10, 8, 6, 0) 25%); }
+.home-contact .contact-copy > .k { color: #e3a04a; }
+.home-contact .contact-copy h2 { color: #fff; }
+.home-contact .contact-copy > p:not(.k) { color: rgba(244, 241, 235, .84); }
+.home-contact .field label { color: rgba(244, 241, 235, .72); }
+.home-contact .field input, .home-contact .field select, .home-contact .field textarea { color: #f4f1eb; border-bottom-color: rgba(244, 241, 235, .4); }
+.home-contact .field select { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4f1eb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>"); }
+.home-contact .field option { color: #1c1814; background: #fff; }
+.home-contact .field input:focus, .home-contact .field select:focus, .home-contact .field textarea:focus { border-color: #e3a04a; box-shadow: 0 1px 0 0 #e3a04a; }
+.home-contact .note { color: rgba(244, 241, 235, .7); }
+.home-contact .form-error { color: #ffab85; }
+.home-contact .mail-preview { color: #1c1814; }
+.home-contact .mail-preview .pill { --snow: #1c1814; --line-strong: rgba(28, 24, 20, .3); --ink-0: #fff; color: #1c1814; }
+.home-contact .mail-preview .pill:hover { background: #1c1814; color: #fff; }
 .contact-card {
-  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "media copy" "media form";
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-areas: ". copy" ". form";
   column-gap: clamp(2rem, 5vw, 5rem); row-gap: clamp(2rem, 3.5vw, 3rem);
   max-width: calc(1200px - 2 * var(--gutter)); margin-inline: auto;
 }
 .contact-copy { grid-area: copy; }
 .home-form { grid-area: form; }
-/* Vidéo de trail en fond, collée au bord gauche de l'écran, qui se fond dans le crème */
-.contact-media {
-  grid-area: media; position: relative; --vedge: calc(max(0px, (100vw - 1200px) / 2) + max(var(--gutter), env(safe-area-inset-left, 0px)));
-  margin: calc(-1 * var(--cpad)) 0 calc(-1 * var(--cpad)) calc(-1 * var(--vedge));
-  min-height: 34rem; background: #2a2520;
-  -webkit-mask-image: linear-gradient(to right, #000 72%, transparent), linear-gradient(to bottom, transparent, #000 14%);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, #000 72%, transparent), linear-gradient(to bottom, transparent, #000 14%); mask-composite: intersect;
-}
-.contact-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
 .contact-copy h2 { margin-bottom: 1.3rem; max-width: 12ch; }
 .contact-copy > p:not(.k) { color: #4a423a; max-width: 30rem; }
 .contact-social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
@@ -449,9 +463,7 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
   .me-photo img { object-position: 50% 42%; }
   .tests-head { grid-template-columns: 1fr; align-items: start; }
   .tools-in { grid-template-columns: 1fr; }
-  .contact-card { grid-template-columns: 1fr; grid-template-areas: "media" "copy" "form"; }
-  .contact-media { margin: calc(-1 * var(--cpad)) calc(-1 * var(--vedge)) 0; min-height: 0; height: min(68vh, 34rem);
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+  .contact-card { grid-template-columns: 1fr; grid-template-areas: "copy" "form"; }
   .foot-top { grid-template-columns: 1fr 1fr; }
   .foot-brand { grid-column: 1 / -1; }
 }
@@ -521,4 +533,20 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 @media (prefers-reduced-motion: reduce) {
   .home-hero .hs-photo:not(.tv) { scale: none; }
   .home-hero .hs-copy, .home-hero .hs-caption, .home-hero .hs-scroll { translate: none; }
+}
+
+/* ---------- Sections qui glissent les unes sur les autres ---------- */
+.stack, .home-tools.is-dark.stack { position: sticky; top: var(--stick, 0px); --cov: 0; filter: brightness(calc(1 - var(--cov) * .32)); }
+.home-tests.stack { z-index: 6; }
+.home-tools.stack { z-index: 7; box-shadow: 0 -30px 60px -30px rgba(0, 0, 0, .45); }
+.home-partner.stack { z-index: 8; box-shadow: 0 -30px 60px -30px rgba(0, 0, 0, .25); }
+.home-contact { box-shadow: 0 -30px 60px -30px rgba(0, 0, 0, .4); }
+.home-footer { position: relative; z-index: 10; }
+@media (max-width: 900px) {
+  .contact-card { grid-template-areas: "copy" "form"; }
+  .contact-bg video { object-position: 50% 50%; }
+  .contact-bg::after { background: linear-gradient(to bottom, rgba(10, 8, 6, .35) 0%, rgba(10, 8, 6, .62) 45%, rgba(10, 8, 6, .8) 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack { filter: none; }
 }

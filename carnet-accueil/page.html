@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="home.css?v=21">
+<link rel="stylesheet" href="home.css?v=22">
 
 <a class="skip" href="#qui">Aller au contenu</a>
 
@@ -148,7 +148,7 @@
 </section>
 
 <!-- ============ DERNIERS TESTS ============ -->
-<section class="home-tests" id="tests" aria-labelledby="tests-title">
+<section class="home-tests stack" id="tests" aria-labelledby="tests-title">
   <div class="wrap tests-head">
     <div>
       <p class="k">Nouveaux tests</p>
@@ -209,10 +209,9 @@
   </div>
 </section>
 
-</div><!-- /hero-pin -->
 
 <!-- ============ OUTILS ============ -->
-<section class="home-tools is-dark" id="outils" aria-labelledby="tools-title">
+<section class="home-tools is-dark stack" id="outils" aria-labelledby="tools-title">
   <div class="tools-in">
     <div class="tools-copy">
       <p class="k">Comparateurs et guides</p>
@@ -280,7 +279,7 @@
 </section>
 
 <!-- ============ PARTENAIRE ============ -->
-<section class="home-partner" id="partenaires" data-partner="lyophilise" aria-labelledby="partner-title">
+<section class="home-partner stack" id="partenaires" data-partner="lyophilise" aria-labelledby="partner-title">
   <div class="partner-card">
     <a class="partner-logo" href="https://www.lyophilise.fr/" target="_blank" rel="sponsored noopener"><img src="assets/partenaires/lyophilise.svg" alt="Lyophilise &amp; Co" width="332" height="210" loading="lazy"></a>
     <div class="partner-copy">
@@ -298,14 +297,14 @@
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="home-contact" id="contact" aria-labelledby="contact-title">
+<section class="home-contact is-dark" id="contact" aria-labelledby="contact-title">
+  <div class="contact-bg" aria-hidden="true">
+    <video muted playsinline loop preload="none" poster="assets/contact-trail-poster.webp" width="540" height="960">
+      <source src="assets/contact-trail.webm" type="video/webm">
+      <source src="assets/contact-trail.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="contact-card">
-    <div class="contact-media" aria-hidden="true">
-      <video muted playsinline loop preload="none" poster="assets/contact-trail-poster.webp" width="540" height="960">
-        <source src="assets/contact-trail.webm" type="video/webm">
-        <source src="assets/contact-trail.mp4" type="video/mp4">
-      </video>
-    </div>
     <div class="contact-copy">
       <p class="k">On en parle ?</p>
       <h2 id="contact-title">Une question, une idée, un projet&nbsp;?</h2>
@@ -335,7 +334,7 @@
         <textarea id="cf-message" name="message" rows="5" required></textarea>
       </div>
       <p class="form-error" id="cf-error" hidden>Ajoutez votre prénom et votre message pour préparer le mail.</p>
-      <button class="pill pill-dark" type="submit">Préparer mon message <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="pill pill-light" type="submit">Préparer mon message <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="note">Le formulaire prépare un mail dans votre messagerie, il ne reste plus qu’à l’envoyer.</p>
       <div class="mail-preview" id="cf-preview" hidden>
         <p class="mp-title">Votre mail est prêt</p>
@@ -348,6 +347,8 @@
     </form>
   </div>
 </section>
+
+</div><!-- /hero-pin -->
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -405,25 +406,59 @@
 <script src="app.js"></script>
 
 <script>
-/* Sections sombres : l'en-tête passe en clair quand il les survole */
+/* Sections sombres : l'en-tête passe en clair quand il survole une partie sombre. On regarde ce qui est vraiment visible à l'écran, car les sections glissent les unes sur les autres. */
 (() => {
-  const dark = document.querySelectorAll('.is-dark');
-  if (!dark.length || !('IntersectionObserver' in window)) return;
-  /* Blocs clairs qui passent par-dessus le hero resté en place */
-  const light = document.querySelectorAll('.home-tests');
-  const isLight = (el) => el.matches('.home-tests');
-  const mid = new Set(), midL = new Set();
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { const set = isLight(e.target) ? midL : mid; if (e.isIntersecting) set.add(e.target); else set.delete(e.target); });
-    document.documentElement.classList.toggle('on-dark', mid.size > 0 && midL.size === 0);
-  }, { rootMargin: '-50% 0px -50% 0px' });
-  [...dark, ...light].forEach((s) => io.observe(s));
-  const topD = new Set(), topL = new Set();
-  const top = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { const set = isLight(e.target) ? topL : topD; if (e.isIntersecting) set.add(e.target); else set.delete(e.target); });
-    document.documentElement.classList.toggle('head-on-dark', topD.size > 0 && topL.size === 0);
-  }, { rootMargin: '0px 0px -92% 0px' });
-  [...dark, ...light].forEach((s) => top.observe(s));
+  const root = document.documentElement;
+  const header = document.querySelector('.site-header');
+  const darkAt = (y) => {
+    const x = Math.round(window.innerWidth / 2);
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (header && header.contains(el)) continue;
+      if (el.closest('.back-top-nav')) continue;
+      return !!el.closest('.is-dark');
+    }
+    return false;
+  };
+  let raf = 0;
+  const upd = () => {
+    raf = 0;
+    root.classList.toggle('head-on-dark', darkAt(Math.max(8, Math.round(window.innerHeight * .04))));
+    root.classList.toggle('on-dark', darkAt(Math.round(window.innerHeight * .5)));
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(upd); };
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  window.addEventListener('load', req);
+  upd();
+})();
+
+/* Les sections glissent les unes sur les autres : chacune reste en place (collée par le bas si elle est plus haute que l'écran) pendant que la suivante la recouvre, et s'assombrit un peu */
+(() => {
+  const stacks = [...document.querySelectorAll('.stack')];
+  if (!stacks.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const size = () => {
+    const vh = window.innerHeight;
+    stacks.forEach((s) => s.style.setProperty('--stick', Math.min(0, vh - s.offsetHeight) + 'px'));
+  };
+  let raf = 0;
+  const upd = () => {
+    raf = 0;
+    const vh = window.innerHeight;
+    stacks.forEach((s) => {
+      const next = s.nextElementSibling;
+      if (!next) return;
+      const top = next.getBoundingClientRect().top;
+      const p = reduce.matches ? 0 : Math.min(1, Math.max(0, 1 - top / vh));
+      s.style.setProperty('--cov', p.toFixed(3));
+    });
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(upd); };
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', () => { size(); req(); });
+  window.addEventListener('load', () => { size(); req(); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { size(); req(); }).observe(document.body);
+  size(); upd();
 })();
 
 /* Formulaire de contact : prépare un mail, l'adresse n'est jamais écrite en clair */
@@ -534,7 +569,7 @@
 
 /* Contact : la vidéo de trail ne tourne que lorsqu'elle est à l'écran */
 (() => {
-  const v = document.querySelector('.contact-media video');
+  const v = document.querySelector('.contact-bg video');
   if (!v || !('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let seen = false;

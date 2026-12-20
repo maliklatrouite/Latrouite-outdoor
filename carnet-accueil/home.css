@@ -173,6 +173,8 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 .home-tests .k, .home-tests .tc-hook { color: #8f4f12; }
 .tests-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: end; }
 .tests-head h2 { max-width: 14ch; }
+.tests-side { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.2rem; }
+.tests-side .car-btns { margin-top: 0; }
 .tests-intro { max-width: 34rem; margin-top: 1.1rem; color: #4a423a; font: 400 clamp(1.02rem, .95rem + .3vw, 1.18rem)/1.55 var(--futura); }
 .car-btns { display: flex; gap: .6rem; margin-top: 1.4rem; }
 .round { display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; color: #1c1814; cursor: pointer; transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), opacity .3s; }

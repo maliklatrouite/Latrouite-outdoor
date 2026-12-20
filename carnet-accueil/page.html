@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="home.css?v=28">
+<link rel="stylesheet" href="home.css?v=29">
 
 <a class="skip" href="#qui">Aller au contenu</a>
 
@@ -27,7 +27,19 @@
     </a>
     <nav class="main-nav" aria-label="Navigation principale">
       <a class="is-active" href="#haut" aria-current="page">Accueil</a>
-      <a href="#tests">Tests</a>
+      <div class="nav-dd">
+        <a href="tests.html">Tests</a>
+        <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="dd-tests" aria-label="Afficher les tests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-dd-menu" id="dd-tests"><div>
+          <a href="https://claude.ai/artifact/XYHmLGiYFauKDc3YeDR8pC" target="_blank" rel="noopener noreferrer"><span>Rab Force Hoody</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://claude.ai/artifact/Skb4KKVmRAotrmjSg9RVgH" target="_blank" rel="noopener noreferrer"><span>Rab Mythic Alpine Light</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://claude.ai/artifact/Kzd6hNbSfXC8TkjN4qk89d" target="_blank" rel="noopener noreferrer"><span>Rab Ultrasphere 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://claude.ai/artifact/JY33cMji3qRsGERJNCcxNk" target="_blank" rel="noopener noreferrer"><span>Outdoor Research Helium UL</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://claude.ai/artifact/1W7126w7efWii3mc8355vZ" target="_blank" rel="noopener noreferrer"><span>Black Diamond Speed Zip 33</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://claude.ai/artifact/RKHMaBmMpdR3AGfg74w1ie" target="_blank" rel="noopener noreferrer"><span>Raidlight Ultralight 24–30 L</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="dd-all" href="tests.html">Tous les tests <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div></div>
+      </div>
       <div class="nav-dd">
         <a href="outils.html">Outils</a>
         <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="dd-outils" aria-label="Afficher les comparateurs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -60,7 +72,7 @@
 <div class="mobile-menu" id="mobile-menu" hidden>
   <nav aria-label="Menu mobile">
     <a href="#haut" aria-current="page">Accueil</a>
-    <a href="#tests">Tests</a>
+    <a href="tests.html">Tests</a>
     <a href="outils.html">Outils</a>
     <span class="mm-sub"><a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Montres GPS ↗</a><a href="https://claude.ai/artifact/MqPcBHcgPjms3uB3qbPxK5" target="_blank" rel="noopener noreferrer">Vestes de pluie ↗</a></span>
     <a href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Qui je suis</a>
@@ -103,7 +115,7 @@
       <h2 class="hs-title">Testé sur le terrain</h2>
       <p class="hs-text">Chaque objet passe des semaines avec moi, en course comme en itinérance, avant que j’écrive une ligne à son sujet.</p>
       <div class="hs-actions">
-        <a class="pill pill-light" href="#tests" tabindex="-1">Voir mes tests <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="pill pill-light" href="tests.html" tabindex="-1">Voir mes tests <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
     <p class="hs-caption">Mon initiation à l’alpinisme dans le massif des Écrins, en 2025</p>
@@ -166,6 +178,7 @@
       <p class="tests-intro">Pour chaque objet, je raconte comment je l’ai utilisé, ce que j’ai aimé, ce qui m’a moins plu et à qui je le conseille.</p>
     </div>
     <div class="tests-side">
+      <a class="pill pill-dark" href="tests.html">Voir tous mes tests <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <div class="car-btns">
         <button class="round" type="button" id="car-prev" aria-label="Tests précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button class="round" type="button" id="car-next" aria-label="Tests suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -373,7 +386,7 @@
     </div>
     <nav class="foot-col" aria-label="Explorer">
       <p class="k">Explorer</p>
-      <a href="#tests">Mes derniers tests</a>
+      <a href="tests.html">Tests matos</a>
       <a href="outils.html">Outils</a>
       <a href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Qui je suis</a>
       <a href="#partenaires">Partenaires</a>

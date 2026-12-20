@@ -1,0 +1,113 @@
+/* Carnet d’Endurance — accueil de la section Tests matos (20 déc. 2026)
+   Hero sombre avec les produits testés, la démarche en quelques lignes,
+   les trois derniers tests, puis tous les tests classés avec recherche et catégories.
+   Se pose après style.css et home.css. */
+
+/* ---------- Hero : les produits testés, posés comme des tirages ---------- */
+.tt-hero { position: relative; display: flex; align-items: flex-end; min-height: 82vh; min-height: 82svh; overflow: clip;
+  padding: calc(var(--header-h, 76px) + 3rem) var(--edge) clamp(3.5rem, 9vh, 6rem); background: #0d0b09; color: #f4f1eb; }
+.tt-bg { position: absolute; inset: 0;
+  background: radial-gradient(70% 80% at 85% 30%, rgba(227, 160, 74, .14), transparent 65%), radial-gradient(60% 60% at 10% 100%, rgba(60, 80, 100, .22), transparent 70%), #0d0b09; }
+.tt-print { position: absolute; margin: 0; width: clamp(10rem, 13vw, 14rem); aspect-ratio: 3 / 4.4; overflow: hidden; border-radius: 14px;
+  background: #f4efe6; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(244, 241, 235, .08); animation: tt-in 1.3s var(--ease) both; }
+.tt-print img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.tt-print.p1 { left: 55vw; top: 26vh; transform: rotate(-6deg); animation-delay: .05s; }
+.tt-print.p2 { left: 66vw; top: 14vh; transform: rotate(3deg); animation-delay: .15s; }
+.tt-print.p3 { left: 77vw; top: 23vh; transform: rotate(-2deg); z-index: 1; animation-delay: .25s; }
+.tt-print.p4 { left: 88vw; top: 11vh; transform: rotate(5deg); animation-delay: .35s; }
+.tt-print.p5 { left: 70vw; top: 54vh; transform: rotate(-4deg); z-index: 2; animation-delay: .45s; }
+@keyframes tt-in { from { opacity: 0; translate: 0 3rem; } }
+.tt-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to right, rgba(13, 11, 9, .97) 0%, rgba(13, 11, 9, .88) 40%, rgba(13, 11, 9, .2) 56%, rgba(13, 11, 9, 0) 70%),
+              linear-gradient(to top, rgba(13, 11, 9, .8), rgba(13, 11, 9, 0) 38%); }
+.tt-hero-in { position: relative; z-index: 3; max-width: 44rem; }
+.tt-hero h1 { margin: 0; font: 700 clamp(3.4rem, 1.6rem + 5.4vw, 6.8rem)/.92 var(--display); text-transform: uppercase; letter-spacing: 0; }
+.tt-hero .lede { max-width: 34rem; margin: 1.3rem 0 0; font: 400 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.5 var(--futura); color: rgba(244, 241, 235, .88); }
+.tt-quick { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
+
+/* ---------- Bandes ---------- */
+.tt-how, .tt-recent, .tt-all { position: relative; z-index: 1; padding: clamp(4.5rem, 10vw, 7.5rem) var(--edge); }
+.tt-how, .tt-all { background: #fff; }
+.tt-recent { background: #f1ebe1; }
+.tt-how .k, .tt-recent .k, .tt-all .k, .tt-recent .tc-hook, .tt-all .tc-hook { color: #8f4f12; }
+.tt-head { max-width: 46rem; margin-bottom: clamp(2.2rem, 4vw, 3.2rem); }
+.tt-head h2 { margin: 0; }
+.tt-head p:not(.k) { margin: 1.1rem 0 0; font: 400 1.15rem/1.55 var(--futura); color: #4d463f; }
+
+/* Démarche : liste numérotée à traits, sans cartes */
+.tt-how-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.tt-how h2 { margin: 0; }
+.tt-how ol { margin: 0; padding: 0; list-style: none; counter-reset: tt; border-top: 1px solid rgba(28, 24, 20, .18); }
+.tt-how li { counter-increment: tt; display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: .35rem 1rem; padding: 1.4rem 0; border-bottom: 1px solid rgba(28, 24, 20, .18); }
+.tt-how li::before { content: counter(tt, decimal-leading-zero); grid-row: 1 / span 2; font: 700 1.5rem/1 var(--display); color: #a85f17; }
+.tt-how li b { font: 700 clamp(1.4rem, 1.15rem + .8vw, 1.8rem)/1 var(--display); text-transform: uppercase; }
+.tt-how li span { color: #4d463f; line-height: 1.6; }
+
+/* Cartes de test (reprend .tc de l’accueil) */
+.tt-recent-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(1.2rem, 2.5vw, 2rem); align-items: end; }
+.tt-recent .tc-big h3 { font-size: clamp(2rem, 1.5rem + 1.4vw, 2.7rem); }
+.tt-all .tc h4 { margin: 0; font: 700 1.6rem/.95 var(--display); text-transform: uppercase; }
+.tt-all .tc:hover h4 { color: var(--glow); }
+.tt-recent .tc, .tt-all .tc { flex: none; }
+
+/* Recherche et catégories */
+.tt-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.tt-search { position: relative; flex: 1 1 22rem; max-width: 30rem; }
+.tt-search svg { position: absolute; left: 1.1rem; top: 50%; width: 19px; height: 19px; translate: 0 -50%; fill: none; stroke: #6b6259; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.tt-search input { width: 100%; padding: 1rem 1.2rem 1rem 3rem; border: 1px solid rgba(28, 24, 20, .22); border-radius: 99px; background: #fff; color: #1c1814; font: 400 1rem/1.2 var(--sans); }
+.tt-search input::placeholder { color: #7d746b; }
+.tt-search input:focus { outline: 2px solid #a85f17; outline-offset: 2px; border-color: #a85f17; }
+.tt-cats { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tt-cats button { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1rem; border: 1px solid rgba(28, 24, 20, .22); border-radius: 99px; background: transparent; color: #3d3731;
+  font: 700 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+.tt-cats button i { font-style: normal; font-weight: 600; opacity: .6; }
+.tt-cats button:hover { border-color: #1c1814; }
+.tt-cats button.is-on { background: #1c1814; border-color: #1c1814; color: #fff; }
+.tt-count { margin: 1.4rem 0 0; font: 600 .82rem/1 var(--sans); color: #6b6259; }
+
+.tt-group { margin-top: clamp(2.2rem, 4vw, 3rem); padding-top: 1.4rem; border-top: 1px solid rgba(28, 24, 20, .18); }
+.tt-group[hidden] { display: none; }
+.tt-group-t { margin: 0 0 1.4rem; font-size: clamp(1.7rem, 1.3rem + 1vw, 2.2rem); }
+.tt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: clamp(1.4rem, 2.5vw, 2rem); }
+.tt-grid .tc[hidden] { display: none; }
+.tt-empty { margin: 2.5rem 0 0; max-width: 38rem; font: 400 1.1rem/1.55 var(--futura); color: #3d3731; }
+.tt-empty a, .tt-idea a { color: #8f4f12; font-weight: 700; }
+.tt-idea { margin: clamp(3rem, 6vw, 4.5rem) 0 0; padding-top: 1.6rem; border-top: 1px solid rgba(28, 24, 20, .12); color: #3d3731; }
+
+@media (max-width: 900px) {
+  .tt-how-grid { grid-template-columns: 1fr; }
+  .tt-recent-grid { grid-template-columns: 1fr 1fr; }
+  .tt-recent .tc-big { grid-column: 1 / -1; }
+  .tt-recent .tc-big .tc-media { aspect-ratio: 4 / 3; }
+  .tt-print { width: 27vw; }
+  .tt-print.p1 { left: 4vw; top: calc(var(--header-h, 76px) + 6vw); }
+  .tt-print.p2 { left: 26vw; top: calc(var(--header-h, 76px) + 1vw); }
+  .tt-print.p3 { left: 48vw; top: calc(var(--header-h, 76px) + 5vw); }
+  .tt-print.p4 { left: 70vw; top: calc(var(--header-h, 76px)); }
+  .tt-print.p5 { display: none; }
+  .tt-hero { min-height: 88svh; padding-top: calc(var(--header-h, 76px) + 46vw); }
+  .tt-hero::after { background: linear-gradient(to top, rgba(13, 11, 9, .98) 0%, rgba(13, 11, 9, .9) 50%, rgba(13, 11, 9, .15) 72%, rgba(13, 11, 9, .3) 100%); }
+}
+@media (max-width: 600px) {
+  .tt-print { width: 34vw; border-radius: 10px; }
+  .tt-print.p1 { left: -4vw; }
+  .tt-print.p2 { left: 23vw; }
+  .tt-print.p3 { left: 50vw; }
+  .tt-print.p4 { left: 77vw; }
+  .tt-hero { padding-top: calc(var(--header-h, 76px) + 62vw); }
+  .tt-quick .pill { flex: 1 1 100%; }
+  .tt-recent-grid { grid-template-columns: 1fr; }
+  .tt-recent .tc-big .tc-media { aspect-ratio: 4 / 5; }
+  .tt-grid { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; }
+  .tt-all .tc h4 { font-size: 1.25rem; }
+  .tt-all .tc-hook { font-size: .88rem; }
+  .tt-all .tc-meta { font-size: .6rem; letter-spacing: .1em; }
+  .tt-search { flex-basis: 100%; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-print { animation: none; }
+}
+
+/* Le matelas est une photo très allongée : on le montre en entier plutôt que d’en couper la moitié */
+.tc-media img.is-whole { object-fit: contain; object-position: 50% 50%; background: #e6dccb; }
+.tc:hover .tc-media img.is-whole { transform: none; }

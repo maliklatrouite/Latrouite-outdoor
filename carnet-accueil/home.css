@@ -68,7 +68,7 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 .hs-photo img { object-fit: cover; transform: scale(1.07); transition: transform 9s cubic-bezier(.2, .6, .3, 1); }
 .hs-slide.is-active .hs-photo img { transform: scale(1); }
 #hs-bienvenue .hs-photo img { object-position: 50% 55%; }
-#hs-tests .hs-photo img { object-position: 50% 40%; }
+#hs-tests .hs-photo img { object-position: 50% 70%; }
 #hs-outils .hs-photo img { object-position: 75% 50%; }
 .hs-slide::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -445,6 +445,7 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
   :root { --lap: 2.2rem; }
   .home-hero.is-dark { min-height: 600px; max-height: none; }
   .hs-photo img, #hs-bienvenue .hs-photo img, #hs-tests .hs-photo img, #hs-outils .hs-photo img { object-position: 50% 30%; }
+  #hs-tests .hs-photo img { object-position: 60% 50%; } /* Malik (sac orange devant) au centre de l'écran */
   .hs-slide::after {
     background:
       linear-gradient(to top, rgba(10, 8, 6, .94) 0%, rgba(10, 8, 6, .78) 30%, rgba(10, 8, 6, .2) 58%, rgba(10, 8, 6, 0) 70%),

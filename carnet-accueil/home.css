@@ -607,7 +607,7 @@ html.head-on-dark .home-header .main-nav .nav-dd-menu a:hover { background: rgba
 @media (max-width: 900px) {
   /* Bienvenue : le texte se pose dans le ciel, le randonneur reste visible en bas de l’écran */
   #hs-bienvenue .hs-copy { top: calc(var(--header-h, 76px) + env(safe-area-inset-top, 0px) + 1.4rem); bottom: auto; }
-  #hs-bienvenue .hs-photo img { object-position: 34% 50%; }
+  #hs-bienvenue .hs-photo img { object-position: 50% 50%; }
   #hs-bienvenue::after {
     background:
       linear-gradient(to bottom, rgba(10, 8, 6, .7) 0%, rgba(10, 8, 6, .58) 34%, rgba(10, 8, 6, .18) 56%, rgba(10, 8, 6, 0) 68%),
@@ -637,3 +637,18 @@ html.head-on-dark .home-header .main-nav .nav-dd-menu a:hover { background: rgba
 /* le bas du contact se fond dans le pied de page, sans coupure nette */
 .home-contact::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: clamp(4rem, 10vh, 6rem); pointer-events: none;
   background: linear-gradient(rgba(17, 13, 10, 0), #110d0a); }
+
+/* ---------- Bienvenue : bivouac au lac d’Anterne (20 déc. 2026, choix de Malik) ----------
+   La tente est en bas à gauche de la photo : sur ordinateur aussi, le texte se pose en haut,
+   sur la falaise des Fiz, pour laisser voir la tente et le lac. */
+@media (min-width: 901px) {
+  #hs-bienvenue .hs-photo img { object-position: 50% 42%; }
+  #hs-bienvenue .hs-copy { top: calc(var(--header-h, 76px) + clamp(2.5rem, 8vh, 5.5rem)); bottom: auto; }
+  #hs-bienvenue::after {
+    background:
+      linear-gradient(90deg, rgba(10, 8, 6, .5) 0%, rgba(10, 8, 6, .26) 38%, rgba(10, 8, 6, 0) 60%),
+      linear-gradient(to bottom, rgba(10, 8, 6, .5) 0%, rgba(10, 8, 6, .22) 34%, rgba(10, 8, 6, 0) 52%),
+      linear-gradient(to top, rgba(10, 8, 6, .45) 0%, rgba(10, 8, 6, 0) 20%);
+  }
+  #hs-bienvenue .hs-caption { left: auto; right: var(--edge); text-align: right; color: rgba(255, 255, 255, .85); text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+}

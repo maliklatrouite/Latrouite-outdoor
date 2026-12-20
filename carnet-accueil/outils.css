@@ -4,7 +4,7 @@
    Se pose après style.css et home.css. */
 
 /* ---------- Hero ---------- */
-.ot-hero { position: sticky; top: 0; z-index: 0; display: flex; align-items: flex-end; min-height: 82vh; min-height: 82svh; overflow: clip;
+.ot-hero { position: relative; display: flex; align-items: flex-end; min-height: 82vh; min-height: 82svh; overflow: clip;
   padding: calc(var(--header-h, 76px) + 3rem) var(--edge) clamp(3.5rem, 9vh, 6rem); background: #0d0b09; color: #f4f1eb; }
 .ot-bg { position: absolute; inset: 0; perspective: 1800px;
   background: radial-gradient(70% 80% at 85% 30%, rgba(227, 160, 74, .16), transparent 65%), radial-gradient(60% 60% at 10% 100%, rgba(60, 80, 100, .25), transparent 70%), #0d0b09; }
@@ -24,15 +24,14 @@
 .ot-quick { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
 
 /* ---------- Comparateurs disponibles ---------- */
-.ot-tools { position: relative; z-index: 1; padding: clamp(4.5rem, 10vw, 8rem) var(--edge); background: #fff;
-  box-shadow: 0 -40px 80px -20px rgba(10, 8, 6, .45); }  /* glisse par-dessus le hero, qui reste en place */
+.ot-tools { position: relative; z-index: 1; padding: clamp(4.5rem, 10vw, 8rem) var(--edge); background: #fff; }
+.ot-alt { background: #f1ebe1; }  /* chaque comparateur sur sa propre bande */
 .ot-head { max-width: 46rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .ot-head h2 { margin: 0; }
 .ot-head p:not(.k) { margin: 1.1rem 0 0; font: 400 1.15rem/1.55 var(--futura); color: #4d463f; }
 .ot-tools .k, .ot-soon .k { color: #8f4f12; }
 
 .ot-tool { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
-.ot-tool + .ot-tool { margin-top: clamp(4.5rem, 9vw, 7.5rem); }
 .ot-tool.is-flip .ot-shot { order: 2; }
 .ot-shot { display: block; perspective: 1600px; text-decoration: none; }
 .ot-win { overflow: hidden; border-radius: 14px; background: #1b2430; box-shadow: 0 40px 70px -30px rgba(20, 16, 12, .45), 0 0 0 1px rgba(20, 16, 12, .08);
@@ -51,7 +50,7 @@
 .ot-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4f9a55; box-shadow: 0 0 0 4px rgba(79, 154, 85, .18); }
 
 /* ---------- En préparation : liste à traits sur bande sable ---------- */
-.ot-soon { position: relative; z-index: 1; padding: clamp(4.5rem, 10vw, 8rem) var(--edge); background: #f1ebe1; }
+.ot-soon { position: relative; z-index: 1; padding: clamp(4.5rem, 10vw, 8rem) var(--edge); background: #fff; border-top: 1px solid rgba(28, 24, 20, .12); }
 .ot-soon-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .ot-soon h2 { margin: 0; }
 .ot-soon ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(28, 24, 20, .18); }

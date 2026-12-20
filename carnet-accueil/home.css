@@ -331,7 +331,7 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 .home-contact.is-dark { background: #0d0b09; }
 /* Vidéo de trail plein écran, qui reste en place pendant que le texte et le formulaire passent dessus (comme le hero) */
 .contact-bg { --cx: max(var(--gutter), env(safe-area-inset-right, 0px)); position: sticky; top: 0; z-index: 0; height: 100vh; height: 100svh; width: calc(100% + 2 * var(--cx)); max-width: none; margin: calc(-1 * var(--cpad)) 0 calc(-100svh + var(--cpad)) calc(-1 * var(--cx)); overflow: hidden; }
-.contact-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.contact-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
 .contact-bg::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
     linear-gradient(90deg, rgba(10, 8, 6, .2) 0%, rgba(10, 8, 6, .3) 38%, rgba(10, 8, 6, .78) 58%, rgba(10, 8, 6, .86) 100%),
@@ -555,3 +555,10 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 .home-contact::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 1; pointer-events: none; height: clamp(7rem, 22vh, 13rem);
   background: linear-gradient(#fff, rgba(255, 255, 255, .5) 40%, rgba(255, 255, 255, 0)); }
 .home-contact .contact-card { margin-top: clamp(3rem, 11vh, 6rem); }
+
+/* Contact : sur ordinateur, une photo nette qui zoome lentement ; la vidéo verticale est gardée pour le téléphone */
+.contact-bg .cbg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; animation: cbg-zoom 24s ease-in-out infinite alternate; }
+@keyframes cbg-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+@media (min-width: 901px) { .contact-bg video { display: none; } }
+@media (max-width: 900px) { .contact-bg .cbg-photo { display: none; } }
+@media (prefers-reduced-motion: reduce) { .contact-bg .cbg-photo { animation: none; } }

@@ -223,6 +223,7 @@
 
     mm.add('(pointer: fine) and (min-width: 901px)', () => {
       const hero = $('.hero');
+      if (!hero) return; // page sans ce hero (accueil, outils) : rien à suivre à la souris
       const xW = gsap.quickTo('#hero-word', 'x', { duration: 1.2, ease: 'power3' });
       const xB = heroLand ? gsap.quickTo(heroLand, 'x', { duration: 1.6, ease: 'power3' }) : () => {};
       const xP = photo.map((el) => gsap.quickTo(el, 'x', { duration: 1.3, ease: 'power3' }));

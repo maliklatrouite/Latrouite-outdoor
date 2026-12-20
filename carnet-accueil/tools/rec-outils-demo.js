@@ -1,4 +1,4 @@
-// Filme la séance de démo des comparateurs (fond de la diapositive Outils). Servir carnet-outils sur :8766 et la page du comparateur de vestes sur :8767, puis : node tools/rec-outils-demo.js, et monter les deux vidéos avec ffmpeg (xfade) en assets/outils-demo.mp4 et .webm.
+// Filme la séance de démo des comparateurs (fond de la diapositive Outils). Servir carnet-outils sur :8766 et la page du comparateur de vestes sur :8767, puis : node tools/rec-outils-demo.js, et monter les deux vidéos avec ffmpeg (xfade) en assets/outils-demo.mp4 et .webm. Encoder en yuv420p (H.264 High / VP9 profil 0) : le 4:4:4 ne se lit pas sur Safari, iPhone ni Firefox.
 const { chromium } = require('/opt/node-tools/node_modules/playwright');
 const CURSOR = `(() => {
   const c = document.createElement('div'); c.id='fakecur';

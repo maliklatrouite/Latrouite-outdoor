@@ -18,6 +18,8 @@
 .tt-quick { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
 .tt-credit { position: absolute; z-index: 3; right: var(--edge); bottom: calc(var(--fade) + .5rem); margin: 0; font-size: .72rem; color: rgba(244, 241, 235, .6); }
 .tt-credit a { color: inherit; }
+.tt-credit-how { bottom: clamp(7.5rem, 23vh, 13.5rem); }
+.tt-how .pin-bg img { object-position: 42% 60%; }
 
 /* ---------- Enchaînement des bandes : comme sur l’accueil, des fondus doux plutôt que des coupures nettes ---------- */
 .tt-recent, .tt-all { position: relative; z-index: 2; padding: clamp(4.5rem, 10vw, 7.5rem) var(--edge); }

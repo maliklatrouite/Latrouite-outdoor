@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tests matos · Carnet d’Endurance</title>
-<meta name="claude:search" content="Page d’accueil des tests de matériel d’un blog outdoor : elle explique la démarche de test, montre les trois derniers tests, puis tous les tests classés par catégorie (vêtements, sacs à dos, couchage) avec une recherche libre. Hero sombre avec les photos des produits testés, puis bandes blanche et sable. Aussi : tests matos, avis, retours terrain, trail, randonnée, bivouac.">
+<meta name="claude:search" content="Page d’accueil des tests de matériel d’un blog outdoor : elle explique la démarche de test, montre les trois derniers tests, puis tous les tests classés par catégorie (vêtements, sacs à dos, couchage) avec une recherche libre. Grand hero sombre avec une photo de matériel de montagne étalé, puis bandes blanche et sable. Aussi : tests matos, avis, retours terrain, trail, randonnée, bivouac.">
 <meta name="description" content="Tous les tests matos de Carnet d’Endurance, classés par catégorie, avec une recherche libre et les derniers tests publiés.">
 <meta name="theme-color" content="#0d0b09">
 <meta property="og:type" content="website">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Carnet d’Endurance">
 <meta property="og:title" content="Tests matos · Carnet d’Endurance">
 <meta property="og:description" content="Mes tests de matériel de course, de trail et de randonnée, racontés après des semaines sur le terrain.">
-<meta property="og:image" content="assets/f-sommet-600.webp">
+<meta property="og:image" content="assets/tests-hero-1200.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
 <link rel="stylesheet" href="home.css?v=29">
-<link rel="stylesheet" href="tests.css?v=1">
+<link rel="stylesheet" href="tests.css?v=3">
 </head>
 <body>
 <a class="skip" href="#tous">Aller au contenu</a>
@@ -90,13 +90,10 @@
 
 <!-- ============ HERO ============ -->
 <section class="tt-hero is-dark" id="haut" aria-labelledby="tt-title">
-  <div class="tt-bg" aria-hidden="true">
-    <figure class="tt-print p1"><img src="assets/rel-raidlight-sac.webp" alt="" width="506" height="900" fetchpriority="high"></figure>
-    <figure class="tt-print p2"><img src="assets/rel-or-produit.webp" alt="" width="506" height="900" fetchpriority="high"></figure>
-    <figure class="tt-print p3"><img src="assets/f-sommet-600.webp" alt="" width="600" height="1067" fetchpriority="high"></figure>
-    <figure class="tt-print p4"><img src="assets/rel-rab-mythic.webp" alt="" width="600" height="800" loading="lazy"></figure>
-    <figure class="tt-print p5"><img src="assets/rel-bd-produit.webp" alt="" width="506" height="900" loading="lazy"></figure>
-  </div>
+  <picture class="tt-photo">
+    <source media="(max-width: 700px)" srcset="assets/tests-hero-mobile.webp">
+    <img src="assets/tests-hero.webp" srcset="assets/tests-hero-1200.webp 1200w, assets/tests-hero.webp 2000w" sizes="100vw" alt="" width="2000" height="1336" fetchpriority="high">
+  </picture>
   <div class="tt-hero-in">
     <p class="k">Sur le terrain</p>
     <h1 id="tt-title">Mes tests matos</h1>
@@ -106,22 +103,7 @@
       <a class="pill" href="#recents">Les plus récents <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
   </div>
-</section>
-
-<!-- ============ COMMENT JE TESTE ============ -->
-<section class="tt-how" id="comment" aria-labelledby="tt-how-title">
-  <div class="tt-how-grid">
-    <div>
-      <p class="k">Ma démarche</p>
-      <h2 id="tt-how-title">Comment je teste</h2>
-    </div>
-    <ol>
-      <li><b>Sur la durée</b><span>Je garde chaque objet plusieurs semaines et je l’emmène sur mes entraînements, mes courses et mes itinérances avant d’en parler.</span></li>
-      <li><b>Le bon comme le moins bon</b><span>Je raconte comment je l’ai utilisé, ce que j’ai aimé, ce qui m’a moins plu et à qui je le conseille.</span></li>
-      <li><b>Un résumé pour aller vite</b><span>En haut de chaque page, l’encart « En résumé » donne mon verdict et les chiffres clés. Le récit et les photos suivent pour ceux qui veulent les détails.</span></li>
-      <li><b>En toute transparence</b><span>J’indique toujours comment l’objet est arrivé entre mes mains, que je l’aie acheté ou que la marque me l’ait envoyé.</span></li>
-    </ol>
-  </div>
+  <p class="tt-credit">Photo : <a href="https://unsplash.com/@muhammadbinmasood?utm_source=carnet_endurance&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Muhammad Masood</a> sur <a href="https://unsplash.com/?utm_source=carnet_endurance&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Unsplash</a></p>
 </section>
 
 <!-- ============ DERNIERS TESTS ============ -->
@@ -149,6 +131,23 @@
       <h3>Rab Ultrasphere 5</h3>
       <p class="tc-hook">Le meilleur ratio isolation, poids et compacité.</p>
     </a>
+  </div>
+</section>
+
+<!-- ============ COMMENT JE TESTE ============ -->
+<section class="tt-how is-dark" id="comment" aria-labelledby="tt-how-title">
+  <div class="pin-bg" aria-hidden="true"><img src="assets/bd-montee.webp" srcset="assets/bd-montee-1200.webp 1200w, assets/bd-montee.webp 1599w" sizes="100vw" alt="" width="1599" height="1200" loading="lazy" decoding="async"></div>
+  <div class="tt-how-grid">
+    <div>
+      <p class="k">Ma démarche</p>
+      <h2 id="tt-how-title">Comment je teste</h2>
+    </div>
+    <ol>
+      <li><b>Sur la durée</b><span>Je garde chaque objet plusieurs semaines et je l’emmène sur mes entraînements, mes courses et mes itinérances avant d’en parler.</span></li>
+      <li><b>Le bon comme le moins bon</b><span>Je raconte comment je l’ai utilisé, ce que j’ai aimé, ce qui m’a moins plu et à qui je le conseille.</span></li>
+      <li><b>Un résumé pour aller vite</b><span>En haut de chaque page, l’encart « En résumé » donne mon verdict et les chiffres clés. Le récit et les photos suivent pour ceux qui veulent les détails.</span></li>
+      <li><b>En toute transparence</b><span>J’indique toujours comment l’objet est arrivé entre mes mains, que je l’aie acheté ou que la marque me l’ait envoyé.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -278,6 +277,20 @@
 <script src="app.js?v=2"></script>
 <script src="nav.js"></script>
 <script>
+/* Hero : la photo défile un peu moins vite que la page, et les blocs montent doucement à leur arrivée */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const img = document.querySelector('.tt-photo img');
+  let raf = 0;
+  const move = () => { raf = 0; const y = Math.min(scrollY, innerHeight); if (img) img.style.transform = 'translate3d(0,' + (y * 0.28).toFixed(1) + 'px,0) scale(1.06)'; };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
+  move();
+  const els = document.querySelectorAll('.tt-recent .tc, .tt-how li, .tt-group');
+  els.forEach((el) => el.classList.add('rv'));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el) => io.observe(el));
+})();
+
 /* Tous mes tests : recherche libre (sans tenir compte des accents) et catégories */
 (() => {
   const q = document.getElementById('tt-q');

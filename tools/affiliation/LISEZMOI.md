@@ -14,7 +14,7 @@ Source : Google Doc « CONTENU des sections », partie Partenariats (Drive SITE 
 Pour un nouveau partenaire : ajouter une ligne ici et son logo dans `logos/<id>.svg` (ou .png, en adaptant l'extension dans le snippet).
 
 ### Ajouter l'encart sur une fiche
-1. `encart.html` : remplacer les {{…}} (titre, présentation en 1 ou 2 phrases qui cite l'article vendu, remise en gros « −10 % » + remise_detail, pourquoi, texte du lien, mention). Le lien pointe vers la page produit ou la catégorie la plus utile.
+1. `encart.html` : remplacer les {{…}} (titre, présentation en 1 ou 2 phrases qui cite l'article vendu, remise en gros « −10 % » + remise_detail, texte du lien, merci (une phrase courte sur le talon, pas de paragraphe sur la commission : Malik, 20 déc., « trop un gros pâté »), mention). Le lien pointe vers la page produit ou la catégorie la plus utile.
 2. Coller l'encart (c'est une section à part entière) en FIN DE PAGE, après « Le carnet photo » et avant « On en parle ? ». Malik, 16 déc. 2026 : au milieu de l'article, il coupe le lecteur dans sa progression. La présentation cite l'article vendu.
 3. Copier le logo dans `carnet-<…>/assets/partenaires/`, ajouter `affiliation.css` à la fin de `style.css`, monter le `?v=` du lien CSS, puis `bash build.sh`.
 4. Le script du bouton « Copier » est dans le snippet ; il ne s'active qu'une fois par page.

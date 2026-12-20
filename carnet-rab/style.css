@@ -1394,7 +1394,6 @@ html.head-on-dark .site-header.is-scrolled .main-nav a.is-active, html.head-on-d
 }
 .affil-title { font: 700 clamp(1.35rem, 2.6vw, 1.7rem)/1.1 var(--display, "Arial Narrow", sans-serif); letter-spacing: .01em; text-transform: uppercase; color: var(--affil-ink); margin-top: .2rem !important; }
 .affil-pitch { font-size: .98rem; line-height: 1.6; color: var(--affil-mist); }
-.affil-why { font-size: .98rem; line-height: 1.6; color: var(--affil-ink); padding-left: .9rem; border-left: 2px solid var(--affil-ocre); }
 .affil-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.2rem; margin-top: .2rem; }
 .affil-link {
   display: inline-flex; align-items: center; gap: .45rem;
@@ -1435,9 +1434,10 @@ html.head-on-dark .site-header.is-scrolled .main-nav a.is-active, html.head-on-d
 .affil-copy { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border-radius: 99px; background: var(--affil-gold); color: var(--affil-night); font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .affil-copy svg { width: .8rem; height: .8rem; fill: none; stroke: currentColor; stroke-width: 2.4; }
 .affil-code.is-copied .affil-copy { background: #9cc58f; }
+.affil-thanks { max-width: 15rem; font-size: .78rem; line-height: 1.4; font-style: italic; color: rgba(244, 241, 235, .72); }
 
 @media (max-width: 700px) {
-  .affil { --affil-stub-h: 215px; }
+  .affil { --affil-stub-h: 250px; }
   .affil-ticket {
     grid-template-columns: minmax(0, 1fr);
     -webkit-mask: radial-gradient(circle var(--affil-notch) at 0 calc(100% - var(--affil-stub-h)), #0000 98%, #000) left / 51% 100% no-repeat,

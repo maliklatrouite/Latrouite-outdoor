@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="home.css?v=24">
+<link rel="stylesheet" href="home.css?v=25">
 </head>
 <body>
 
@@ -35,7 +35,16 @@
     <nav class="main-nav" aria-label="Navigation principale">
       <a class="is-active" href="#haut" aria-current="page">Accueil</a>
       <a href="#tests">Tests</a>
-      <a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Outils</a>
+      <div class="nav-dd">
+        <a href="outils.html">Outils</a>
+        <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="dd-outils" aria-label="Afficher les comparateurs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-dd-menu" id="dd-outils"><div>
+          <a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer"><span>Comparateur montres GPS</span><small>37 modèles · Garmin, Coros, Suunto</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://claude.ai/artifact/MqPcBHcgPjms3uB3qbPxK5" target="_blank" rel="noopener noreferrer"><span>Comparateur vestes de pluie</span><small>14 modèles pour courir sous l’averse</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <p class="dd-soon">Bientôt : chaussures de trail et de running, frontales.</p>
+          <a class="dd-all" href="outils.html">Tous les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div></div>
+      </div>
       <a href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Qui je suis</a>
       <a href="#partenaires">Partenaires</a>
       <a href="#contact">Contact</a>
@@ -59,7 +68,8 @@
   <nav aria-label="Menu mobile">
     <a href="#haut" aria-current="page">Accueil</a>
     <a href="#tests">Tests</a>
-    <a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Outils</a>
+    <a href="outils.html">Outils</a>
+    <span class="mm-sub"><a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Montres GPS ↗</a><a href="https://claude.ai/artifact/MqPcBHcgPjms3uB3qbPxK5" target="_blank" rel="noopener noreferrer">Vestes de pluie ↗</a></span>
     <a href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Qui je suis</a>
     <a href="#partenaires">Partenaires</a>
     <a href="#contact">Contact</a>
@@ -118,7 +128,7 @@
       <h2 class="hs-title">Choisir sans se tromper</h2>
       <p class="hs-text">Des comparateurs clairs pour trouver l’équipement qui vous correspond, des montres de sport aux vestes de pluie.</p>
       <div class="hs-actions">
-        <a class="pill pill-light" href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer" tabindex="-1">Découvrir les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="pill pill-light" href="outils.html" tabindex="-1">Découvrir les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </article>
@@ -233,7 +243,7 @@
         <li><span class="tl-name">Chaussures running et trail</span><span class="tl-state">Bientôt</span></li>
         <li><span class="tl-name">Frontales</span><span class="tl-state">Bientôt</span></li>
               </ul>
-      <a class="pill pill-light" href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Voir tous les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a class="pill pill-light" href="outils.html">Voir tous les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
 
     <div class="tools-stage">
@@ -371,7 +381,7 @@
     <nav class="foot-col" aria-label="Explorer">
       <p class="k">Explorer</p>
       <a href="#tests">Mes derniers tests</a>
-      <a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Outils</a>
+      <a href="outils.html">Outils</a>
       <a href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Qui je suis</a>
       <a href="#partenaires">Partenaires</a>
     </nav>
@@ -413,6 +423,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="app.js"></script>
+<script src="nav.js"></script>
 
 <script>
 /* Sections sombres : l'en-tête passe en clair quand il survole une partie sombre. On regarde ce qui est vraiment visible à l'écran, car les sections glissent les unes sur les autres. */

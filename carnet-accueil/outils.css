@@ -1,0 +1,70 @@
+/* Carnet d’Endurance — accueil de la section Outils (20 déc. 2026)
+   Un hero sombre comme l’accueil, puis chaque comparateur présenté avec une capture
+   du vrai outil. Les liens mènent aux comparateurs eux-mêmes : la page reste à jour toute seule.
+   Se pose après style.css et home.css. */
+
+/* ---------- Hero ---------- */
+.ot-hero { position: sticky; top: 0; z-index: 0; display: flex; align-items: flex-end; min-height: 82vh; min-height: 82svh; overflow: clip;
+  padding: calc(var(--header-h, 76px) + 3rem) var(--edge) clamp(3.5rem, 9vh, 6rem); background: #0d0b09; color: #f4f1eb; }
+.ot-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; animation: ot-zoom 26s ease-out both; }
+.ot-hero::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10, 8, 6, .88), rgba(10, 8, 6, .35) 55%, rgba(10, 8, 6, .55)),
+              linear-gradient(to right, rgba(10, 8, 6, .55), rgba(10, 8, 6, 0) 70%); }
+@keyframes ot-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.ot-hero-in { position: relative; z-index: 1; max-width: 44rem; }
+.ot-hero h1 { margin: 0; font: 700 clamp(3.4rem, 1.6rem + 5.4vw, 6.8rem)/.92 var(--display); text-transform: uppercase; letter-spacing: 0; }
+.ot-hero .lede { max-width: 36rem; margin: 1.3rem 0 0; font: 400 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.5 var(--futura); color: rgba(244, 241, 235, .88); }
+.ot-quick { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 2rem; }
+
+/* ---------- Comparateurs disponibles ---------- */
+.ot-tools { position: relative; z-index: 1; padding: clamp(4.5rem, 10vw, 8rem) var(--edge); background: #fff;
+  box-shadow: 0 -40px 80px -20px rgba(10, 8, 6, .45); }  /* glisse par-dessus le hero, qui reste en place */
+.ot-head { max-width: 46rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.ot-head h2 { margin: 0; }
+.ot-head p:not(.k) { margin: 1.1rem 0 0; font: 400 1.15rem/1.55 var(--futura); color: #4d463f; }
+.ot-tools .k, .ot-soon .k { color: #8f4f12; }
+
+.ot-tool { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.ot-tool + .ot-tool { margin-top: clamp(4.5rem, 9vw, 7.5rem); }
+.ot-tool.is-flip .ot-shot { order: 2; }
+.ot-shot { display: block; perspective: 1600px; text-decoration: none; }
+.ot-win { overflow: hidden; border-radius: 14px; background: #1b2430; box-shadow: 0 40px 70px -30px rgba(20, 16, 12, .45), 0 0 0 1px rgba(20, 16, 12, .08);
+  transform: rotateY(-9deg) rotateX(3deg); transform-origin: 30% 50%; transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+.is-flip .ot-win { transform: rotateY(9deg) rotateX(3deg); transform-origin: 70% 50%; }
+.ot-win-bar { display: flex; align-items: center; gap: .4rem; padding: .6rem .8rem; background: #11161d; }
+.ot-win-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(244, 241, 235, .22); }
+.ot-win-bar span { margin-left: .6rem; font: 600 .7rem/1 var(--sans); letter-spacing: .04em; color: rgba(244, 241, 235, .55); }
+.ot-win img { display: block; width: 100%; height: auto; }
+.ot-shot:hover .ot-win, .ot-shot:focus-visible .ot-win { transform: rotateY(0) rotateX(0) translateY(-4px); box-shadow: 0 50px 80px -30px rgba(20, 16, 12, .5), 0 0 0 1px rgba(20, 16, 12, .08); }
+
+.ot-copy h3 { margin: 0; font-size: clamp(2.4rem, 1.6rem + 2.4vw, 3.6rem); }
+.ot-copy p:not(.ot-live) { margin: 1.1rem 0 0; color: #3d3731; line-height: 1.65; max-width: 34rem; }
+.ot-copy .pill { margin-top: 1.8rem; }
+.ot-live { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1rem; font: 700 .7rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #2f6b34; }
+.ot-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4f9a55; box-shadow: 0 0 0 4px rgba(79, 154, 85, .18); }
+
+/* ---------- En préparation : liste à traits sur bande sable ---------- */
+.ot-soon { position: relative; z-index: 1; padding: clamp(4.5rem, 10vw, 8rem) var(--edge); background: #f1ebe1; }
+.ot-soon-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.ot-soon h2 { margin: 0; }
+.ot-soon ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(28, 24, 20, .18); }
+.ot-soon li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid rgba(28, 24, 20, .18); }
+.ot-soon li b { font: 700 clamp(1.5rem, 1.2rem + .9vw, 2rem)/1 var(--display); text-transform: uppercase; }
+.ot-soon li span { grid-column: 1; color: #4d463f; }
+.ot-soon li em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 700 .66rem/1 var(--sans); font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: #6b6259; padding: .5rem .8rem; border: 1px dashed rgba(28, 24, 20, .3); border-radius: 99px; }
+.ot-idea { margin: 2rem 0 0; color: #3d3731; }
+.ot-idea a { color: #8f4f12; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .ot-tool, .ot-soon-grid { grid-template-columns: 1fr; }
+  .ot-tool.is-flip .ot-shot { order: 0; }
+  .ot-win, .is-flip .ot-win { transform: none; }
+}
+@media (max-width: 600px) {
+  .ot-hero { min-height: 88svh; }
+  .ot-quick .pill { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ot-hero > img { animation: none; }
+  .ot-win, .is-flip .ot-win { transition: none; }
+}

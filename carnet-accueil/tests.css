@@ -113,3 +113,24 @@
 /* Le matelas est une photo très allongée : on le montre en entier plutôt que d’en couper la moitié */
 .tc-media img.is-whole { object-fit: contain; object-position: 50% 50%; background: #e6dccb; }
 .tc:hover .tc-media img.is-whole { transform: none; }
+
+/* ---------- Téléphone : retouches de la version mobile (20 déc. 2026) ---------- */
+@media (max-width: 900px) {
+  .tt-hero { --fade: 4.5rem; }
+  .tt-hero::after { background: linear-gradient(to top, rgba(13, 11, 9, .96) 0%, rgba(13, 11, 9, .82) 42%, rgba(13, 11, 9, .3) 70%, rgba(13, 11, 9, .5) 100%); }
+  .tt-recent::before { height: 4.5rem; }
+  .tt-how::before, .tt-how::after { height: 5rem; }
+  .tt-how-grid { padding-block: 6.5rem; }
+  .tt-credit-how { bottom: 5.5rem; }
+}
+@media (max-width: 600px) {
+  /* les trois derniers tests se font défiler au doigt, au lieu de trois grandes cartes empilées */
+  .tt-recent-grid { display: flex; gap: 1rem; align-items: stretch; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--edge)); padding: 0 var(--edge) .5rem; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  .tt-recent-grid::-webkit-scrollbar { display: none; }
+  .tt-recent-grid .tc { flex: 0 0 76vw; scroll-snap-align: start; }
+  .tt-recent .tc-big .tc-media, .tt-recent .tc-media { aspect-ratio: 4 / 5; }
+  .tt-recent .tc-big h3 { font-size: 1.75rem; }
+  /* petites cartes : une seule étiquette, pour éviter le « · » en début de ligne */
+  .tt-grid .tc-meta span + span { display: none; }
+}

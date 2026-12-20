@@ -601,3 +601,39 @@ html.head-on-dark .home-header .main-nav .nav-dd-menu a:hover { background: rgba
 .mobile-menu .mm-sub a { font: 600 1rem/1.4 var(--sans); text-transform: none; color: var(--mist, #6b6259); }
 .mobile-menu .mm-sub a:hover { color: var(--glow); }
 .home-header .main-nav .nav-dd-menu a > svg { grid-row: 1; }
+
+/* ---------- Téléphone : retouches de la version mobile (20 déc. 2026, demande de Malik) ----------
+   Photos mieux cadrées, moins de grands vides entre les bandes, contenu plus aéré. */
+@media (max-width: 900px) {
+  /* Bienvenue : le texte se pose dans le ciel, le randonneur reste visible en bas de l’écran */
+  #hs-bienvenue .hs-copy { top: calc(var(--header-h, 76px) + env(safe-area-inset-top, 0px) + 1.4rem); bottom: auto; }
+  #hs-bienvenue .hs-photo img { object-position: 34% 50%; }
+  #hs-bienvenue::after {
+    background:
+      linear-gradient(to bottom, rgba(10, 8, 6, .7) 0%, rgba(10, 8, 6, .58) 34%, rgba(10, 8, 6, .18) 56%, rgba(10, 8, 6, 0) 68%),
+      linear-gradient(to top, rgba(10, 8, 6, .5) 0%, rgba(10, 8, 6, 0) 22%);
+  }
+  /* Portrait : la tête entière, casque compris */
+  .me-photo { aspect-ratio: 5 / 4; }
+  .me-photo img { object-position: 50% 46%; }
+  /* moins de ciel vide entre la carte et les tests */
+  .home-me { padding-bottom: 4.5rem; }
+  .home-tests::before { height: 6rem; }
+  /* bande Outils : fondus et marges resserrés */
+  .home-tools::before, .home-tools::after, .home-contact::before { height: 5rem; }
+  .home-tools .tools-in { margin-block: 2.5rem; }
+  .home-partner { padding-top: 3rem; }
+  /* Contact : voile plus dense pour que le formulaire se lise bien sur la vidéo */
+  .contact-bg::after { background: linear-gradient(to bottom, rgba(10, 8, 6, .5) 0%, rgba(10, 8, 6, .74) 34%, rgba(10, 8, 6, .86) 100%); }
+}
+@media (max-width: 560px) {
+  .tools-in { padding: 2.5rem 0; }
+  /* fiche de la démo plus compacte : plus de trou blanc sous la liste des montres */
+  .cf-media { aspect-ratio: auto; height: 6.5rem; }
+  .cf-media img { width: auto; height: 86%; }
+  .partner-logo { width: 96px; }
+  .tc-meta { gap: .4rem; letter-spacing: .1em; }
+}
+/* le bas du contact se fond dans le pied de page, sans coupure nette */
+.home-contact::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: clamp(4rem, 10vh, 6rem); pointer-events: none;
+  background: linear-gradient(rgba(17, 13, 10, 0), #110d0a); }

@@ -597,3 +597,4 @@ html.head-on-dark .home-header .main-nav .nav-dd-menu a:hover { background: rgba
 .mobile-menu .mm-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; margin: -.1rem 0 .5rem; }
 .mobile-menu .mm-sub a { font: 600 1rem/1.4 var(--sans); text-transform: none; color: var(--mist, #6b6259); }
 .mobile-menu .mm-sub a:hover { color: var(--glow); }
+.home-header .main-nav .nav-dd-menu a > svg { grid-row: 1; }

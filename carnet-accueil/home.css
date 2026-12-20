@@ -67,7 +67,7 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 .hs-photo, .hs-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hs-photo img { object-fit: cover; transform: scale(1.07); transition: transform 9s cubic-bezier(.2, .6, .3, 1); }
 .hs-slide.is-active .hs-photo img { transform: scale(1); }
-#hs-bienvenue .hs-photo img { object-position: 50% 55%; }
+#hs-bienvenue .hs-photo img { object-position: 50% 80%; }
 #hs-tests .hs-photo img { object-position: 50% 70%; }
 #hs-outils .hs-photo img { object-position: 75% 50%; }
 .hs-slide::after {

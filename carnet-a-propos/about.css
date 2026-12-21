@@ -182,3 +182,10 @@ html.head-on-dark .site-header.is-scrolled .nav-dd-btn { color: rgba(244, 241, 2
 .dedicace-link a:hover { color: var(--snow); }
 .dedicace-link svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
 .dedicace-link svg .fill { fill: currentColor; stroke: none; }
+
+/* Nuance : deux sacs, deux usages (étiquettes sous chaque sac) */
+.nuance-split button { position: relative; }
+.split-tag { position: absolute; top: 77%; width: 40%; transform: translateX(-50%); display: grid; gap: .15rem; text-align: center; font: 500 .82rem/1.35 var(--sans); color: var(--mist); pointer-events: none; }
+.split-tag b { font: 700 clamp(1.1rem, .9rem + .8vw, 1.5rem)/1 var(--display); text-transform: uppercase; letter-spacing: .02em; color: var(--snow); }
+.split-l { left: 31%; }
+.split-r { left: 70%; }

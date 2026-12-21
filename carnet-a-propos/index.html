@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="about.css?v=17">
+<link rel="stylesheet" href="about.css?v=18">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
 <!-- ============ HEADER ============ -->
 <header class="site-header" id="site-header">
   <div class="header-inner">
-    <a class="brand" href="#haut" aria-label="Carnet d’Endurance, haut de la page">
+    <a class="brand" href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc" target="_blank" rel="noopener noreferrer" aria-label="Carnet d’Endurance, accueil">
       <img src="assets/logo-light.png" alt="Carnet d’Endurance" width="900" height="227">
     </a>
     <nav class="main-nav" aria-label="Navigation principale">
@@ -81,10 +81,15 @@
 <main>
 
 <!-- ============ HERO ============ -->
-<section class="about-hero" id="haut" aria-labelledby="hero-title">
-  <div class="wrap about-hero-grid">
-    <div class="about-hero-copy">
-      <p class="eyebrow">Qui je suis</p>
+<section class="about-hero is-dark" id="haut" aria-labelledby="hero-title">
+  <div class="about-hero-media" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 700px)" srcset="assets/hero-arete-mobile.webp">
+      <img src="assets/hero-arete.webp" srcset="assets/hero-arete-960.webp 960w, assets/hero-arete.webp 1599w" sizes="100vw" alt="" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="wrap about-hero-copy">
+    <p class="eyebrow">Qui je suis</p>
       <h1 id="hero-title">Moi, c’est <span>Malik.</span></h1>
       <p class="about-hero-intro about-hero-lead">Passionné de course à pied et d’aventure, je partage ici ce que j’essaie et ce que j’apprends, de la route aux sentiers.</p>
       <ul class="about-tags" aria-label="En quelques mots">
@@ -93,13 +98,6 @@
         <li>Route, trail et montagne</li>
         <li>Grande Traversée des Alpes, 644 km, 2026</li>
       </ul>
-    </div>
-    <figure class="about-hero-photo">
-      <button class="zoomable" type="button" data-zoom="assets/malik-portrait-alpi.webp" data-caption="Sur la Roche Faurio (3 730 m), dans les Écrins, en 2025. Un Malik heureux." aria-label="Agrandir : Malik, souriant sous son casque et sa frontale.">
-        <img src="assets/malik-portrait-alpi.webp" srcset="assets/malik-portrait-alpi-600.webp 553w, assets/malik-portrait-alpi.webp 921w" sizes="(max-width: 900px) 92vw, 34vw" alt="Malik, souriant sous son casque et sa frontale, en veste orange sur une arête rocheuse." width="921" height="2000" fetchpriority="high">
-      </button>
-      <figcaption><span class="pin-dot" aria-hidden="true"></span>Sur la Roche Faurio (3 730 m), dans les Écrins. Un Malik heureux.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -158,7 +156,7 @@
       <div class="mosaic mosaic-strip">
         <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/trail-automne.webp" data-caption="En trail, sur le Trail des Hospitaliers, en 2025." aria-label="Agrandir : Malik qui court sur un sentier couvert de feuilles d’automne, dans une forêt jaune et orange, à côté d’un autre coureur."><img src="assets/trail-automne.webp" alt="Malik qui court sur un sentier couvert de feuilles d’automne, dans une forêt jaune et orange, à côté d’un autre coureur." width="933" height="1400" loading="lazy" decoding="async"></button><figcaption>En trail, sur le Trail des Hospitaliers, en 2025.</figcaption></figure>
         <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/glacier.webp" data-caption="En alpinisme, pendant mon initiation dans le massif des Écrins, en 2025." aria-label="Agrandir : Malik en veste rouge et casque orange, piolet planté dans la glace, qui sourit à l’objectif, suivi de sa cordée."><img src="assets/glacier.webp" alt="Malik en veste rouge et casque orange, piolet planté dans la glace, qui sourit à l’objectif, suivi de sa cordée." width="647" height="1400" loading="lazy" decoding="async"></button><figcaption>En alpinisme, pendant mon initiation dans le massif des Écrins, en 2025.</figcaption></figure>
-        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/gta-paysage.webp" data-caption="En itinérance, sur la GTA." aria-label="Agrandir : Malik qui avance sur un sentier fleuri, au pied d’une grande paroi, sous un ciel bleu."><img src="assets/gta-paysage.webp" alt="Malik qui avance sur un sentier fleuri, au pied d’une grande paroi, sous un ciel bleu." width="900" height="1600" loading="lazy" decoding="async"></button><figcaption>En itinérance, sur la GTA.</figcaption></figure>
+        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/brouette.webp" data-caption="En itinérance sur la GTA, avec Saad, une belle rencontre." aria-label="Agrandir : Malik assis dans une brouette, sac sur le dos, poussé par un randonneur aux cheveux blancs, tous deux hilares."><img src="assets/brouette.webp" alt="Malik assis dans une brouette, sac sur le dos, poussé par un randonneur aux cheveux blancs, tous deux hilares." width="648" height="1400" loading="lazy" decoding="async"></button><figcaption>En itinérance sur la GTA, avec Saad, une belle rencontre.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -176,7 +174,6 @@
         <p>C’est exactement ce qui m’a poussé à partir sur la Grande Traversée des Alpes en solo et en autonomie : <strong>apprendre à lutter contre mon envie de tout contrôler, apprendre à lâcher prise.</strong> (Mike Horn, si tu m’entends, j’espère que tu es fier de moi.)</p>
       </div>
       <div class="mosaic mosaic-solo">
-        <figure class="m-item m-wide" data-reveal><button class="zoomable" type="button" data-zoom="assets/lac.webp" aria-label="Agrandir : Malik de dos, capuche relevée, face à un lac de montagne entouré de pentes boisées."><img src="assets/lac.webp" alt="Malik de dos, capuche relevée, face à un lac de montagne entouré de pentes boisées." width="1400" height="1050" loading="lazy" decoding="async"></button></figure>
         <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/selfie-pluie.webp" data-caption="Sous la pluie, pendant mon tour des Écrins en solitaire, en 2024." aria-label="Agrandir : Selfie de Malik sous sa capuche trempée, avec un refuge et des cascades derrière lui."><img src="assets/selfie-pluie.webp" alt="Selfie de Malik sous sa capuche trempée, avec un refuge et des cascades derrière lui." width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>Sous la pluie, pendant mon tour des Écrins en solitaire, en 2024.</figcaption></figure>
         <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/selfie-tente.webp" data-caption="Les nuits en bivouac ne sont pas toujours réparatrices." aria-label="Agrandir : Selfie de Malik sous sa tente, en bonnet et doudoune remontée jusqu’au menton."><img src="assets/selfie-tente.webp" alt="Selfie de Malik sous sa tente, en bonnet et doudoune remontée jusqu’au menton." width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>Les nuits en bivouac ne sont pas toujours réparatrices.</figcaption></figure>
       </div>
@@ -187,7 +184,6 @@
       <div class="mosaic mosaic-group">
         <figure class="m-item m-big" data-reveal><button class="zoomable" type="button" data-zoom="assets/thabor.webp" data-caption="Sur le Mont Thabor, notre premier 3 000 m entre copains." aria-label="Agrandir : Malik et trois amis, bras dessus bras dessous, au sommet du Mont Thabor, devant les sommets des Écrins."><img src="assets/thabor.webp" alt="Malik et trois amis, bras dessus bras dessous, au sommet du Mont Thabor, devant les sommets des Écrins." width="1400" height="1050" loading="lazy" decoding="async"></button><figcaption>Sur le Mont Thabor, notre premier 3 000 m entre copains.</figcaption></figure>
         <figure class="m-item m-land" data-reveal><button class="zoomable" type="button" data-zoom="assets/tana-quest.webp" data-caption="Le Trail Tana Quest en Aveyron, couru en relais avec les potes." aria-label="Agrandir : Malik en tenue de course, dossard à la taille, avec trois amis devant la bâche finisher du Trail Tana Quest."><img src="assets/tana-quest.webp" alt="Malik en tenue de course, dossard à la taille, avec trois amis devant la bâche finisher du Trail Tana Quest." width="1400" height="933" loading="lazy" decoding="async"></button><figcaption>Le Trail Tana Quest en Aveyron, couru en relais avec les potes.</figcaption></figure>
-        <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/brouette.webp" data-caption="Sur la GTA, avec Saad, une belle rencontre." aria-label="Agrandir : Malik assis dans une brouette, sac sur le dos, poussé par un randonneur aux cheveux blancs, tous deux hilares."><img src="assets/brouette.webp" alt="Malik assis dans une brouette, sac sur le dos, poussé par un randonneur aux cheveux blancs, tous deux hilares." width="648" height="1400" loading="lazy" decoding="async"></button><figcaption>Sur la GTA, avec Saad, une belle rencontre.</figcaption></figure>
         <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/sommet-aube.webp" data-caption="Quelques jours de trek dans le Queyras avec la bande. Ce matin-là, on s’était levés aux aurores pour monter au Grand Glaiza." aria-label="Agrandir : Six amis serrés les uns contre les autres au sommet, à l’aube, en doudounes et cagoules."><img src="assets/sommet-aube.webp" alt="Six amis serrés les uns contre les autres au sommet, à l’aube, en doudounes et cagoules." width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>Quelques jours de trek dans le Queyras avec la bande. Ce matin-là, on s’était levés aux aurores pour monter au Grand Glaiza.</figcaption></figure>
         <figure class="m-item" data-reveal><button class="zoomable" type="button" data-zoom="assets/trio-10km.webp" data-caption="Le jour de mon record sur 10 km. Tous les trois, on avait atteint nos objectifs." aria-label="Agrandir : Malik et deux amis, dossards sur le torse, qui éclatent de rire après un 10 km."><img src="assets/trio-10km.webp" alt="Malik et deux amis, dossards sur le torse, qui éclatent de rire après un 10 km." width="1050" height="1400" loading="lazy" decoding="async"></button><figcaption>Le jour de mon record sur 10 km. Tous les trois, on avait atteint nos objectifs.</figcaption></figure>
       </div>
@@ -220,8 +216,8 @@
         <figure class="photo-card context-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/course-rodelle.webp" data-caption="Photo : George Pouget" aria-label="Agrandir : Malik en pleine course sur un sentier en sous-bois, dossard à la taille et bâtons à la main."><img src="assets/course-rodelle.webp" alt="Malik en pleine course sur un sentier en sous-bois, dossard à la taille et bâtons à la main." width="1206" height="1500" loading="lazy" decoding="async"></button><figcaption><span class="credit">Photo : George Pouget</span></figcaption></figure>
       </div>
     </div>
-    <aside class="wrap about-dedicace" aria-labelledby="dedicace-title" data-reveal>
-      <div class="dedicace-card">
+    <aside class="about-dedicace" aria-labelledby="dedicace-title" data-reveal>
+      <div class="wrap dedicace-card">
       <div class="dedicace-text">
         <p class="eyebrow">Une petite dédicace</p>
         <h3 id="dedicace-title">Jamais vraiment seul</h3>
@@ -326,16 +322,31 @@
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="site-footer">
-  <p class="footer-word" aria-hidden="true">Carnet d’Endurance</p>
-  <div class="wrap footer-inner">
-    <a class="footer-brand" href="#haut"><img src="assets/logo-light.png" alt="Carnet d’Endurance" width="900" height="227" loading="lazy"></a>
-    <p>Carnet d’Endurance · Mes petites aventures et mes tests matos</p>
-    <div class="footer-links">
-      <a href="https://www.instagram.com/maliklatrouite/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://www.facebook.com/share/1Ji9u5Axjq/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a href="#haut">Haut de page ↑</a>
+<footer class="home-footer is-dark">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc" target="_blank" rel="noopener noreferrer" aria-label="Carnet d’Endurance, accueil"><img src="assets/logo-light.png" alt="Carnet d’Endurance" width="900" height="227" loading="lazy"></a>
+      <p>Mes tests matos, mes entraînements et mes petites aventures, de la route jusqu’aux sommets.</p>
+      <a class="foot-cta" href="#contact">Me contacter <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
+    <nav class="foot-col" aria-label="Explorer">
+      <p class="k">Explorer</p>
+      <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc" target="_blank" rel="noopener noreferrer">Accueil</a>
+      <a href="#mes-tests">Tests matos</a>
+      <a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Outils</a>
+      <a href="#haut">Qui je suis</a>
+    </nav>
+    <nav class="foot-col foot-follow" aria-label="Suivre">
+      <p class="k">Suivre le terrain</p>
+      <a href="https://www.instagram.com/maliklatrouite/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="https://www.facebook.com/share/1Ji9u5Axjq/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="#contact">Contact <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>© 2026 Carnet d’Endurance · Contenu indépendant</p>
+    <p>Route · Trail · Randonnée · Fastpacking</p>
+    <a href="#haut">Haut de page ↑</a>
   </div>
 </footer>
 
@@ -380,5 +391,17 @@
   dark.forEach((s) => top.observe(s));
 })();
 </script>
+<script>
+/* Hero : la photo descend un peu plus lentement que la page (léger relief) */
+(() => {
+  const hero = document.querySelector('.about-hero');
+  if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let raf = 0;
+  const upd = () => { raf = 0; const p = Math.min(1, Math.max(0, scrollY / innerHeight)); hero.style.setProperty('--hp', p.toFixed(3)); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  upd();
+})();
+</script>
+
 </body>
 </html>

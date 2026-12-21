@@ -175,3 +175,10 @@ html.head-on-dark .site-header.is-scrolled .nav-dd-btn { color: rgba(244, 241, 2
 .mobile-menu .mm-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem; max-width: 22rem; margin: -.1rem auto .5rem; }
 .mobile-menu .mm-sub a { font: 600 .95rem/1.4 var(--sans); text-transform: none; color: var(--mist, #6b6259); }
 .mobile-menu .mm-sub a:hover { color: var(--glow); }
+
+/* Lien Instagram du coach dans la dédicace */
+.about-dedicace .dedicace-text p.dedicace-link { margin-top: 1rem; font-size: .92rem; color: var(--mist); }
+.dedicace-link a { display: inline-flex; align-items: center; gap: .4rem; margin-left: .15rem; font-weight: 700; color: var(--glow); text-decoration: none; border-bottom: 1px solid currentColor; }
+.dedicace-link a:hover { color: var(--snow); }
+.dedicace-link svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; }
+.dedicace-link svg .fill { fill: currentColor; stroke: none; }

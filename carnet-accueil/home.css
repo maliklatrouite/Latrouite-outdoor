@@ -605,14 +605,6 @@ html.head-on-dark .home-header .main-nav .nav-dd-menu a:hover { background: rgba
 /* ---------- Téléphone : retouches de la version mobile (20 déc. 2026, demande de Malik) ----------
    Photos mieux cadrées, moins de grands vides entre les bandes, contenu plus aéré. */
 @media (max-width: 900px) {
-  /* Bienvenue : le texte se pose dans le ciel, le randonneur reste visible en bas de l’écran */
-  #hs-bienvenue .hs-copy { top: calc(var(--header-h, 76px) + env(safe-area-inset-top, 0px) + 1.4rem); bottom: auto; }
-  #hs-bienvenue .hs-photo img { object-position: 50% 50%; }
-  #hs-bienvenue::after {
-    background:
-      linear-gradient(to bottom, rgba(10, 8, 6, .7) 0%, rgba(10, 8, 6, .58) 34%, rgba(10, 8, 6, .18) 56%, rgba(10, 8, 6, 0) 68%),
-      linear-gradient(to top, rgba(10, 8, 6, .5) 0%, rgba(10, 8, 6, 0) 22%);
-  }
   /* Portrait : la tête entière, casque compris */
   .me-photo { aspect-ratio: 5 / 4; }
   .me-photo img { object-position: 50% 46%; }
@@ -638,17 +630,20 @@ html.head-on-dark .home-header .main-nav .nav-dd-menu a:hover { background: rgba
 .home-contact::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; height: clamp(4rem, 10vh, 6rem); pointer-events: none;
   background: linear-gradient(rgba(17, 13, 10, 0), #110d0a); }
 
-/* ---------- Bienvenue : bivouac au lac d’Anterne (20 déc. 2026, choix de Malik) ----------
-   La tente est en bas à gauche de la photo : sur ordinateur aussi, le texte se pose en haut,
-   sur la falaise des Fiz, pour laisser voir la tente et le lac. */
-@media (min-width: 901px) {
-  #hs-bienvenue .hs-photo img { object-position: 50% 42%; }
-  #hs-bienvenue .hs-copy { top: calc(var(--header-h, 76px) + clamp(2.5rem, 8vh, 5.5rem)); bottom: auto; }
+/* ---------- Bienvenue : coureur en flou de mouvement (22 déc. 2026, choix de Malik) ----------
+   Le flou est voulu. Les jambes occupent toute la photo : le texte se pose en bas, sur un voile sombre. */
+#hs-bienvenue .hs-photo img { object-position: 50% 60%; }
+#hs-bienvenue::after {
+  background:
+    linear-gradient(90deg, rgba(10, 8, 6, .72) 0%, rgba(10, 8, 6, .5) 38%, rgba(10, 8, 6, .1) 72%, rgba(10, 8, 6, .05) 100%),
+    linear-gradient(to top, rgba(10, 8, 6, .55) 0%, rgba(10, 8, 6, 0) 42%),
+    linear-gradient(to bottom, rgba(10, 8, 6, .45) 0%, rgba(10, 8, 6, 0) 24%);
+}
+@media (max-width: 900px) {
+  #hs-bienvenue .hs-photo img { object-position: 34% 50%; }
   #hs-bienvenue::after {
     background:
-      linear-gradient(90deg, rgba(10, 8, 6, .5) 0%, rgba(10, 8, 6, .26) 38%, rgba(10, 8, 6, 0) 60%),
-      linear-gradient(to bottom, rgba(10, 8, 6, .5) 0%, rgba(10, 8, 6, .22) 34%, rgba(10, 8, 6, 0) 52%),
-      linear-gradient(to top, rgba(10, 8, 6, .45) 0%, rgba(10, 8, 6, 0) 20%);
+      linear-gradient(to top, rgba(10, 8, 6, .9) 0%, rgba(10, 8, 6, .7) 34%, rgba(10, 8, 6, .15) 66%, rgba(10, 8, 6, 0) 78%),
+      linear-gradient(to bottom, rgba(10, 8, 6, .55) 0%, rgba(10, 8, 6, 0) 22%);
   }
-  #hs-bienvenue .hs-caption { left: auto; right: var(--edge); text-align: right; color: rgba(255, 255, 255, .85); text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
 }

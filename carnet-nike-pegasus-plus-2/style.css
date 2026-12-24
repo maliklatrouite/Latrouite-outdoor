@@ -1356,3 +1356,7 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 
 .nb { white-space: nowrap; }
 .stat sup.star { vertical-align: top; line-height: 1; }
+/* Transparence : une seule phrase, donc un bandeau fin sous la carte de présentation (Malik, 2026-12-24) */
+.author-solo { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.author-solo .transparency { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .5rem 1.4rem; min-height: 0; padding: 1rem clamp(1.25rem, 2.5vw, 2rem); }
+.author-solo .transparency p { margin: 0; }

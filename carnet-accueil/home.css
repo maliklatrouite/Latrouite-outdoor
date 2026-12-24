@@ -560,7 +560,7 @@ html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255,
 .home-contact .contact-card { margin-top: clamp(3rem, 11vh, 6rem); }
 
 /* Contact : sur ordinateur, une photo nette qui zoome lentement ; la vidéo verticale est gardée pour le téléphone */
-.contact-bg .cbg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; animation: cbg-zoom 24s ease-in-out infinite alternate; }
+.contact-bg .cbg-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; animation: cbg-zoom 24s ease-in-out infinite alternate; }
 @keyframes cbg-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
 @media (min-width: 901px) { .contact-bg video { display: none; } }
 @media (max-width: 900px) { .contact-bg .cbg-photo { display: none; } }

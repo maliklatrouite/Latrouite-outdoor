@@ -1301,7 +1301,7 @@ html.head-on-dark .site-header.is-scrolled .main-nav a.is-active, html.head-on-d
 .hero-shoe .hero-stage { top: 0; left: auto; right: max(2.5rem, calc((100cqw - 1520px) / 2)); width: min(62cqw, 940px, 118cqh); height: 100cqh; }
 .hero-shoe .hero-fg { inset: auto 0 auto 0; top: 23cqh; width: 100%; height: auto; object-fit: contain; }
 .hero-shoe .hero-scrim { display: none; }
-.hero-shoe .hero-content { bottom: 158px; }
+.hero-shoe .hero-content { bottom: 128px; }
 .stats-note { grid-column: 1 / -1; margin: .9rem 0 0; font-size: .7rem; line-height: 1.4; color: var(--mist); }
 .stats-note span, .star-note span { color: var(--glow); }
 sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: super; margin-left: .1em; }

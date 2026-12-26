@@ -1385,3 +1385,10 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .pp-card { margin-top: clamp(1.2rem, 2.5vw, 2rem); padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 12px; background: rgba(255, 255, 255, .82); }
 .pp-card .compare-after { margin: 0; }
 .pp-card .pp-next { margin-top: 1.4rem; }
+/* Contexte : les conditions du test d'un côté, le profil du coureur de l'autre */
+.pp-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.pp-facts > section { padding: 1.3rem 1.3rem .5rem; border: 1px solid var(--line); border-radius: 12px; background: #f7f4ee; }
+.pp-facts h3 { margin: 0 0 .9rem; font-size: 1.25rem; line-height: 1.2; }
+.pp-facts .context-facts { margin: 0; grid-template-columns: minmax(0, 1fr); }
+.pp-facts dt { line-height: 1.3; letter-spacing: .12em; }
+@media (max-width: 560px) { .pp-facts { grid-template-columns: minmax(0, 1fr); } }

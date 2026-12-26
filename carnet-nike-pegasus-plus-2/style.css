@@ -1392,3 +1392,39 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .pp-facts .context-facts { margin: 0; grid-template-columns: minmax(0, 1fr); }
 .pp-facts dt { line-height: 1.3; letter-spacing: .12em; }
 @media (max-width: 560px) { .pp-facts { grid-template-columns: minmax(0, 1fr); } }
+
+/* Ce qui change entre deux versions : avant | nouveautés, évolutions, pertes | maintenant (même principe que le comparateur de montres) */
+.vs { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.vs .pp-text { max-width: 46rem; }
+.vs-stage { display: grid; grid-template-columns: minmax(170px, 250px) minmax(0, 1fr) minmax(170px, 250px); gap: clamp(1rem, 2.4vw, 1.8rem); align-items: center; margin-top: 1.8rem; }
+.vs-card { position: relative; display: grid; justify-items: center; gap: .35rem; padding: 2.6rem 1rem 1.3rem; border: 1px solid var(--line); border-radius: 14px; background: #f1ece2; text-align: center; }
+.vs-card img { width: 100%; height: auto; margin-bottom: .6rem; mix-blend-mode: multiply; }
+.vs-card b { font: 700 1.4rem/1.05 var(--display); text-transform: uppercase; color: var(--snow); }
+.vs-card.is-old img { filter: grayscale(.55); opacity: .8; }
+.vs-card.is-new { border-color: rgba(168, 95, 23, .55); background: #faefe0; box-shadow: 0 30px 70px -34px rgba(168, 95, 23, .55); }
+.vs-tag { position: absolute; top: 1rem; left: 1rem; font: 700 .66rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mist); }
+.is-new .vs-tag { color: var(--glow); }
+.vs-price { font-size: .88rem; color: var(--mist); }
+.vs-mid { display: grid; gap: .9rem; }
+.vs-grp { padding: 1rem 1.1rem; border: 1px solid var(--line); border-left: 3px solid var(--vs); border-radius: 12px; background: #fffdf9; }
+.vs-grp.is-plus { --vs: #2f6b3b; } .vs-grp.is-evo { --vs: #a85f17; } .vs-grp.is-minus { --vs: #b84a18; }
+.vs-label { display: inline-block; margin-bottom: .75rem; padding: .35rem .7rem; border-radius: 999px; background: var(--vs); color: #fff; font: 800 .68rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.vs-chips { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; }
+.vs-chips li { padding: .4rem .8rem; border: 1px solid #cfe0cb; border-radius: 999px; background: #eef4ec; color: #22402a; font-size: .92rem; line-height: 1.3; }
+.is-minus .vs-chips li { border-color: #ecd0bb; background: #f9ece3; color: #7a2f12; }
+.vs-rows { margin: 0; }
+.vs-rows > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.2fr); gap: .8rem; align-items: baseline; padding: .5rem 0; border-top: 1px solid var(--line); }
+.vs-rows > div:first-child { border-top: 0; }
+.vs-rows dt { font: 700 .66rem/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--mist); }
+.vs-rows dd { margin: 0; font-size: .95rem; line-height: 1.35; color: var(--mist); }
+.vs-rows .vs-to { position: relative; padding-left: 1.4rem; font-weight: 700; color: var(--snow); }
+.vs-rows .vs-to::before { content: "→"; position: absolute; left: 0; font-weight: 400; color: var(--glow); }
+.vs-same { margin: 1.2rem 0 0; color: var(--mist); }
+@media (max-width: 900px) {
+  .vs-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vs-card { padding: 2.3rem .7rem 1rem; }
+  .vs-card b { font-size: 1.2rem; }
+  .vs-tag { left: .8rem; }
+  .vs-mid { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 420px) { .vs-rows > div { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.3fr); gap: .5rem; } }

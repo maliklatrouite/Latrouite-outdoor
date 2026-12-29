@@ -1437,3 +1437,9 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
   .vs-mid { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (max-width: 420px) { .vs-rows > div { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.3fr); gap: .5rem; } }
+
+/* Photos des deux paires dans le face-à-face */
+.duel-photo { display: grid; place-items: center; aspect-ratio: 2 / 1; padding: 1rem 1.2rem; border-radius: 10px; background: #f4efe6; }
+.duel-photo img { width: 88%; height: auto; mix-blend-mode: multiply; }
+.is-chosen .duel-photo { background: #faefe0; }
+@media (min-width: 561px) and (max-width: 900px) { .duel-photo { aspect-ratio: 3 / 1; } .duel-photo img { width: 54%; } }

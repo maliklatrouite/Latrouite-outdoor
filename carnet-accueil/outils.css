@@ -86,3 +86,21 @@
     background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, .6) 55%, #fff); }
   #comparateurs { padding-top: 2.5rem; }
 }
+
+/* ---------- Hero resté en place, comme sur l’accueil (29 déc. 2026) ----------
+   La bande blanche arrive toujours en fondu : sans lui, l’effet ressemble à un rideau. */
+.hero-pin > .ot-hero.is-dark { position: sticky; top: 0; --p: 0; }
+.ot-bg { scale: calc(1 + var(--p, 0) * .05); transform-origin: 70% 40%; }
+.ot-hero::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #0d0b09; opacity: calc(var(--p) * .4); }
+.ot-hero-in { z-index: 2; opacity: calc(1 - var(--p) * 1.8); translate: 0 calc(var(--p) * -70px); }
+.ot-hero.is-covered .ot-hero-in { visibility: hidden; }
+@media (min-width: 901px) {
+  .ot-hero { --fade: clamp(7rem, 20vh, 12rem); min-height: 94vh; min-height: 94svh; padding-bottom: calc(var(--fade) + 2.6rem); }
+  #comparateurs { padding-top: 2rem; }
+  #comparateurs::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: clamp(7rem, 20vh, 12rem); pointer-events: none;
+    background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, .6) 55%, #fff); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ot-bg { scale: none; }
+  .ot-hero-in { translate: none; }
+}

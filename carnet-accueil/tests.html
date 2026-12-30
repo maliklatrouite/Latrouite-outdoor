@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
 <link rel="stylesheet" href="home.css?v=33">
-<link rel="stylesheet" href="tests.css?v=6">
+<link rel="stylesheet" href="tests.css?v=7">
 </head>
 <body>
 <a class="skip" href="#tous">Aller au contenu</a>
@@ -85,7 +85,8 @@
 
 <main>
 
-<!-- ============ HERO ============ -->
+<!-- ============ HERO (reste en place pendant que les derniers tests passent dessus) ============ -->
+<div class="hero-pin">
 <section class="tt-hero is-dark" id="haut" aria-labelledby="tt-title">
   <picture class="tt-photo">
     <source media="(max-width: 700px)" srcset="assets/tests-hero-mobile.webp">
@@ -130,6 +131,7 @@
     </a>
   </div>
 </section>
+</div><!-- /hero-pin -->
 
 <!-- ============ COMMENT JE TESTE ============ -->
 <section class="tt-how is-dark" id="comment" aria-labelledby="tt-how-title">
@@ -274,15 +276,31 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="app.js?v=2"></script>
 <script src="nav.js"></script>
+<script>window.CARNET_SEARCH={here:'tests'};</script>
+<script src="search.js?v=1"></script>
 <script>
-/* Hero : la photo défile un peu moins vite que la page, et les blocs montent doucement à leur arrivée */
+/* Hero resté en place : la photo ne bouge pas, le texte s'efface et la suite passe dessus en fondu */
+(() => {
+  const hero = document.getElementById('haut');
+  if (!hero) return;
+  let raf = 0, extra = 0;
+  /* si le hero dépasse l'écran (petit téléphone), il défile d'abord jusqu'en bas, puis il se fixe */
+  const size = () => { extra = Math.max(0, hero.offsetHeight - document.documentElement.clientHeight); hero.style.top = -extra + 'px'; upd(); };
+  const upd = () => {
+    raf = 0;
+    const p = Math.min(1, Math.max(0, (window.scrollY - extra) / (hero.offsetHeight * .75)));
+    hero.style.setProperty('--p', p.toFixed(3));
+    hero.classList.toggle('is-covered', p > .92);
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  window.addEventListener('resize', size);
+  window.addEventListener('load', size);
+  size();
+})();
+
+/* Les blocs montent doucement à leur arrivée */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const img = document.querySelector('.tt-photo img');
-  let raf = 0;
-  const move = () => { raf = 0; const y = Math.min(scrollY, innerHeight); if (img) img.style.transform = 'translate3d(0,' + (y * 0.28).toFixed(1) + 'px,0) scale(1.06)'; };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
-  move();
   const els = document.querySelectorAll('.tt-recent .tc, .tt-how li, .tt-group');
   els.forEach((el) => el.classList.add('rv'));
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });

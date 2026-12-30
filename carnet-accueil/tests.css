@@ -134,3 +134,14 @@
   /* petites cartes : une seule étiquette, pour éviter le « · » en début de ligne */
   .tt-grid .tc-meta span + span { display: none; }
 }
+
+/* ---------- Hero resté en place, comme sur l’accueil (29 déc. 2026) ---------- */
+.hero-pin > .tt-hero.is-dark { position: sticky; top: 0; --p: 0; }
+.tt-photo img { transform: scale(calc(1.02 + var(--p, 0) * .06)); }
+.tt-hero::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #0d0b09; opacity: calc(var(--p) * .4); }
+.tt-hero-in, .tt-hero > .tt-credit { opacity: calc(1 - var(--p) * 1.8); translate: 0 calc(var(--p) * -70px); }
+.tt-hero.is-covered .tt-hero-in, .tt-hero.is-covered > .tt-credit { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .tt-photo img { transform: none; }
+  .tt-hero-in, .tt-hero > .tt-credit { translate: none; }
+}

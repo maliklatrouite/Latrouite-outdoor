@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
 <link rel="stylesheet" href="home.css?v=33">
-<link rel="stylesheet" href="outils.css?v=4">
+<link rel="stylesheet" href="outils.css?v=5">
 </head>
 <body>
 <a class="skip" href="#comparateurs">Aller au contenu</a>
@@ -85,7 +85,8 @@
 
 <main>
 
-<!-- ============ HERO ============ -->
+<!-- ============ HERO (reste en place pendant que le premier comparateur passe dessus) ============ -->
+<div class="hero-pin">
 <section class="ot-hero is-dark" id="haut" aria-labelledby="ot-title">
   <div class="ot-bg" aria-hidden="true">
     <div class="ot-w ot-w2"><div class="ot-win-bar"><i></i><i></i><i></i><span>Comparateur · Vestes de pluie</span></div><img src="assets/outils-cmp-vestes.webp" alt="" width="1440" height="930" fetchpriority="high"></div>
@@ -125,6 +126,7 @@
     </div>
   </article>
 </section>
+</div><!-- /hero-pin -->
 
 <section class="ot-tools ot-alt" aria-labelledby="ot-vestes">
   <article class="ot-tool is-flip">
@@ -203,7 +205,28 @@
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="app.js?v=2"></script>
 <script src="nav.js"></script>
+<script>window.CARNET_SEARCH={here:'outils'};</script>
+<script src="search.js?v=1"></script>
 <script>
+/* Hero resté en place : la photo ne bouge pas, le texte s'efface et la suite passe dessus en fondu */
+(() => {
+  const hero = document.getElementById('haut');
+  if (!hero) return;
+  let raf = 0, extra = 0;
+  /* si le hero dépasse l'écran (petit téléphone), il défile d'abord jusqu'en bas, puis il se fixe */
+  const size = () => { extra = Math.max(0, hero.offsetHeight - document.documentElement.clientHeight); hero.style.top = -extra + 'px'; upd(); };
+  const upd = () => {
+    raf = 0;
+    const p = Math.min(1, Math.max(0, (window.scrollY - extra) / (hero.offsetHeight * .75)));
+    hero.style.setProperty('--p', p.toFixed(3));
+    hero.classList.toggle('is-covered', p > .92);
+  };
+  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+  window.addEventListener('resize', size);
+  window.addEventListener('load', size);
+  size();
+})();
+
 /* Hero : la séance filmée sur le comparateur tourne en boucle, sauf si le visiteur préfère moins d'animations */
 (() => {
   const v = document.querySelector('.ot-w1 video');

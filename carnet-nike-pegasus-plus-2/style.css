@@ -1341,12 +1341,6 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .pp-card { margin-top: clamp(1.2rem, 2.5vw, 2rem); padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 12px; background: rgba(255, 255, 255, .82); }
 .pp-card .compare-after { margin: 0; }
 /* Contexte : les conditions du test d'un côté, le profil du coureur de l'autre */
-.pp-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
-.pp-facts > section { padding: 1.3rem 1.3rem .5rem; border: 1px solid var(--line); border-radius: 12px; background: #f7f4ee; }
-.pp-facts h3 { margin: 0 0 .9rem; font-size: 1.25rem; line-height: 1.2; }
-.pp-facts .context-facts { margin: 0; grid-template-columns: minmax(0, 1fr); }
-.pp-facts dt { line-height: 1.3; letter-spacing: .12em; }
-@media (max-width: 560px) { .pp-facts { grid-template-columns: minmax(0, 1fr); } }
 
 /* Ce qui change entre deux versions : avant | nouveautés, évolutions, pertes | maintenant (même principe que le comparateur de montres) */
 .vs { margin-top: clamp(3rem, 6vw, 4.5rem); }
@@ -1402,9 +1396,6 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .sec-photo.is-net::after { background: none; }
 #resume { padding-block: clamp(7rem, 13vw, 11rem); }
 /* Contexte */
-#contexte .pp-facts { margin-top: clamp(1.5rem, 4vw, 3rem); gap: clamp(1.5rem, 4vw, 3.5rem); }
-#contexte .pp-facts > section { padding: 0; border: 0; border-radius: 0; background: none; }
-#contexte .pp-facts .context-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.6rem; }
 /* Bandes sombres : elles arrivent et repartent en fondu */
 .is-dark.has-fade { --fade: clamp(7rem, 22vh, 13rem); padding-top: calc(var(--fade) + 3rem); padding-bottom: calc(var(--fade) + 3rem); }
 .has-fade > .wrap { position: relative; z-index: 2; }
@@ -1443,7 +1434,7 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 }
 @media (max-width: 560px) {
 }
-.pp-facts h3, .pp-notes h3 { text-transform: uppercase; }
+.pp-notes h3 { text-transform: uppercase; }
 .weak-wet-photo img { filter: sepia(.28) saturate(.85); }
 @media (max-width: 900px) {
   .hero-shoe .hero-word { font-size: min(18.4cqw, 8.6rem); }
@@ -1566,7 +1557,6 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .cx-pin.is-down i::before { left: 1rem; top: auto; bottom: 1.35rem; width: 1px; height: 3.4rem; }
 .cx-lien { display: block; width: 100%; height: clamp(5rem, 13vh, 8.5rem); overflow: visible; }
 .cx-lien path { fill: none; stroke: #a85f17; stroke-width: 1.2; stroke-dasharray: 16 5 3 5; vector-effect: non-scaling-stroke; }
-#contexte .pp-facts { margin-top: clamp(4rem, 9vw, 7rem); }
 /* le croquis se dessine de gauche à droite, une seule fois */
 .cx-draw.is-wait img { -webkit-mask: linear-gradient(100deg, #000 42%, transparent 58%) 100% 0 / 260% 100% no-repeat; mask: linear-gradient(100deg, #000 42%, transparent 58%) 100% 0 / 260% 100% no-repeat; transition: -webkit-mask-position 1.7s cubic-bezier(.45, .1, .3, 1), mask-position 1.7s cubic-bezier(.45, .1, .3, 1); }
 .cx-draw.is-wait .cx-pin, .cx-draw.is-wait figcaption { opacity: 0; transition: opacity .6s 1.1s; }
@@ -1796,3 +1786,27 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .at:hover h3 { color: var(--glow); }
 @media (max-width: 620px) { .autres-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } .at p { font-size: .88rem; } }
 @media (prefers-reduced-motion: reduce) { .vers-cmp-vue, .at-photo img { transition: none; } }
+
+/* == fiche de synthèse du contexte, scotchée sur la page (31 déc.) == */
+.fiche { position: relative; display: grid; grid-template-columns: 1.15fr 1fr; margin-top: clamp(5rem, 9vw, 7.5rem); padding: clamp(2.4rem, 4vw, 3.2rem) 0 clamp(1.8rem, 3vw, 2.6rem); isolation: isolate; }
+.fiche-feuille { position: absolute; z-index: -1; inset: 0; border-radius: 0 6px 6px 6px; background: linear-gradient(160deg, #fbf2e2, #f3e4cb); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 2px 5px rgba(70, 52, 34, .16), 0 34px 60px -28px rgba(70, 52, 34, .5); }
+.fiche::before { content: ""; position: absolute; z-index: -2; inset: 10px 8px -9px 12px; border-radius: 6px; background: #fff; box-shadow: 0 2px 8px rgba(70, 52, 34, .2); transform: rotate(.9deg); }
+.fiche::after { content: ""; position: absolute; top: -15px; right: 9%; width: 104px; height: 30px; background: rgba(214, 178, 128, .62); box-shadow: 0 1px 3px rgba(70, 52, 34, .2); transform: rotate(3deg); }
+.fiche-onglet { position: absolute; left: 0; bottom: 100%; margin: 0; padding: .72rem 1.3rem .62rem; border-radius: 8px 8px 0 0; background: #1c1814; color: #f4f1eb; font: 700 .72rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+.fiche section { padding: 0 clamp(1.4rem, 3.2vw, 2.8rem); }
+.fiche section + section { border-left: 1px dashed rgba(143, 79, 18, .45); }
+.fiche h3 { font-size: clamp(1.35rem, 1.1rem + .8vw, 1.75rem); line-height: 1; text-transform: uppercase; }
+.fiche-cle { display: flex; align-items: center; gap: 1rem; margin: 1.1rem 0 1.2rem; color: var(--snow); }
+.fiche-cle b { flex: none; font: 400 clamp(3rem, 2.3rem + 2.2vw, 4.2rem)/.9 var(--futura); letter-spacing: -.02em; color: #8f4f12; white-space: nowrap; }
+.fiche-cle span { font: 400 1.02rem/1.35 var(--futura); }
+.fiche ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: .5rem 2.2rem; margin: 0; padding: 1.1rem 0 0; border-top: 1px solid rgba(143, 79, 18, .28); list-style: none; }
+.fiche ul.is-seul { grid-template-columns: auto; }
+.fiche li { position: relative; padding-left: 1.45rem; font: 500 1.05rem/1.4 var(--futura); color: var(--snow); }
+.fiche li::before { content: ""; position: absolute; left: .1rem; top: .34em; width: .72rem; height: .36rem; border: solid #a85f17; border-width: 0 0 2px 2px; transform: rotate(-48deg); }
+@media (max-width: 700px) {
+  .fiche { grid-template-columns: minmax(0, 1fr); gap: 1.7rem; }
+  .fiche section + section { margin: 0 1.4rem; padding: 1.7rem 0 0; border-left: 0; border-top: 1px dashed rgba(143, 79, 18, .45); }
+  .fiche::after { right: 7%; width: 84px; height: 26px; }
+  .fiche ul { gap: .45rem 1.3rem; }
+  .fiche li { font-size: 1rem; }
+}

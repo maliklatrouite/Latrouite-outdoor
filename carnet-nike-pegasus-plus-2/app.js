@@ -298,47 +298,6 @@
     });
   }
 
-  /* ---------- Context scrollytelling ---------- */
-  const steps = $$('.story-step');
-  const frames = $$('.story-frame .frame-item');
-  const dots = $$('.story-dots span');
-  if (steps.length) {
-    /* Each paragraph stays fully lit while it is being read: it brightens as it
-       climbs into the screen and only dims once its LAST line has gone past the
-       upper third. The photo only changes once the next paragraph has climbed past mid-screen,
-       i.e. when the previous one has been read. */
-    const story = $('.story');
-    const ramp = (v, a, b) => Math.min(1, Math.max(0, (v - a) / (b - a)));
-    let current = '0', ticking = false;
-    const update = () => {
-      ticking = false;
-      const H = innerHeight;
-      let active = steps[0].dataset.step;
-      steps.forEach((s) => {
-        const r = s.getBoundingClientRect();
-        const lit = Math.min(ramp(H * .96 - r.top, 0, H * .26), ramp(r.bottom, H * .06, H * .3));
-        s.style.setProperty('--lit', (.32 + .68 * lit).toFixed(3));
-        if (r.top < H * .5) active = s.dataset.step;
-      });
-      if (active !== current) {
-        current = active;
-        steps.forEach((s) => s.classList.toggle('is-on', s.dataset.step === active));
-        frames.forEach((f) => f.classList.toggle('is-on', f.dataset.step === active));
-        dots.forEach((d, n) => d.classList.toggle('is-on', String(n) === active));
-      }
-    };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    if (story && 'IntersectionObserver' in window) {
-      let live = false;
-      new IntersectionObserver(([en]) => {
-        if (en.isIntersecting && !live) { live = true; addEventListener('scroll', onScroll, { passive: true }); update(); }
-        else if (!en.isIntersecting && live) { live = false; removeEventListener('scroll', onScroll); }
-      }).observe(story);
-    } else { addEventListener('scroll', onScroll, { passive: true }); }
-    addEventListener('resize', onScroll);
-    update();
-  }
-
   /* ---------- Side contents + mobile pill ---------- */
   const rail = $('#toc-rail');
   const railLinks = $$('#toc-rail a');
@@ -616,7 +575,7 @@
         e.preventDefault(); e.stopPropagation();
         search.close();
         const det = h.el.closest('details'); if (det) det.open = true;
-        const target = h.el.closest('.story-step, .feature, .ledger-row, .v-col, .fit-card, .sheet, .seam-story, .spotlight, .vcard, .board') || h.el;
+        const target = h.el.closest('.cx-note, .feature, .ledger-row, .v-col, .fit-card, .sheet, .seam-story, .spotlight, .vcard, .board') || h.el;
         setTimeout(() => { scrollToTarget(target); target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash'); }, 60);
       });
       results.appendChild(a);

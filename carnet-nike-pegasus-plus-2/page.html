@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 
 <a class="skip" href="#article">Aller au test</a>
 
@@ -620,43 +620,41 @@
       <header class="autres-tete">
         <p class="eyebrow">Dans le carnet</p>
         <h2 class="h2-plain" id="autres-titre">Mes autres tests matos</h2>
+        <div class="autres-nav" hidden>
+          <button type="button" aria-label="Tests précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" aria-label="Tests suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
       </header>
       <div class="autres-liste">
         <a class="at" href="https://claude.ai/artifact/RKHMaBmMpdR3AGfg74w1ie" target="_blank" rel="noopener noreferrer">
           <span class="at-photo"><img src="assets/rel-raidlight-sac.webp" alt="Malik porte le sac Raidlight chargé, de trois quarts dos." width="506" height="900" loading="lazy" decoding="async"></span>
           <span class="at-cat">Sac à dos</span>
           <h3>Raidlight Ultralight 24–30 L</h3>
-          <p>Le sac de trail gros volume, pensé pour l’itinérance.</p>
         </a>
         <a class="at" href="https://claude.ai/artifact/JY33cMji3qRsGERJNCcxNk" target="_blank" rel="noopener noreferrer">
           <span class="at-photo"><img src="assets/rel-or-produit.webp" alt="Malik en Outdoor Research Helium UL." width="506" height="900" loading="lazy" decoding="async"></span>
           <span class="at-cat">Veste de pluie</span>
           <h3>Outdoor Research Helium UL</h3>
-          <p>La veste de pluie qui tient dans une ceinture de trail.</p>
         </a>
         <a class="at" href="https://claude.ai/artifact/XYHmLGiYFauKDc3YeDR8pC" target="_blank" rel="noopener noreferrer">
           <span class="at-photo"><img src="assets/rel-rab-force.webp" alt="Malik au sommet d’une crête des Cévennes, en Rab Force Hoody." width="600" height="1067" loading="lazy" decoding="async"></span>
           <span class="at-cat">Hoody</span>
           <h3>Rab Force Hoody</h3>
-          <p>Le hoody solaire qui protège jusqu’au cou.</p>
         </a>
         <a class="at" href="https://claude.ai/artifact/Skb4KKVmRAotrmjSg9RVgH" target="_blank" rel="noopener noreferrer">
           <span class="at-photo"><img src="assets/rel-rab-mythic.webp" alt="Malik de face en doudoune Rab Mythic Alpine Light." width="600" height="800" loading="lazy" decoding="async"></span>
           <span class="at-cat">Doudoune</span>
           <h3>Rab Mythic Alpine Light</h3>
-          <p>La Rolls des doudounes ultralight.</p>
         </a>
         <a class="at" href="https://claude.ai/artifact/1W7126w7efWii3mc8355vZ" target="_blank" rel="noopener noreferrer">
           <span class="at-photo"><img src="assets/rel-bd-produit.webp" alt="Le Speed Zip 33 de Black Diamond, crampons et piolet sanglés dessus." width="506" height="900" loading="lazy" decoding="async"></span>
           <span class="at-cat">Sac d’alpinisme</span>
           <h3>Black Diamond Speed Zip 33</h3>
-          <p>Le sac d’alpi qui s’ouvre en grand, comme une valise.</p>
         </a>
         <a class="at" href="https://claude.ai/artifact/Kzd6hNbSfXC8TkjN4qk89d" target="_blank" rel="noopener noreferrer">
           <span class="at-photo"><img src="assets/rel-rab-ultrasphere.webp" alt="Le matelas Rab Ultrasphere 5 gonflé, vu d’ensemble." width="600" height="1136" loading="lazy" decoding="async"></span>
           <span class="at-cat">Matelas</span>
           <h3>Rab Ultrasphere 5</h3>
-          <p>Le meilleur ratio isolation, poids et compacité.</p>
         </a>
       </div>
     </div>
@@ -785,6 +783,41 @@
     if (!v.src) v.src = matchMedia('(max-width: 760px)').matches ? v.dataset.tel : v.dataset.large;
     v.play().catch(() => {});
   }, { threshold: .3 }).observe(v.parentNode);
+})();
+</script>
+<script>
+/* Autres tests : la ligne avance seule et tourne en boucle ; on peut aussi la faire glisser ou utiliser les flèches */
+(() => {
+  const row = document.querySelector('.autres-liste'), nav = document.querySelector('.autres-nav');
+  if (!row) return;
+  const own = [...row.children];
+  for (let n = 0; n < 2; n++) own.forEach((c) => { const k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1; k.querySelectorAll('img').forEach((i) => { i.alt = ''; }); row.append(k); });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let x = 0, last = 0, wait = 0, seen = false, held = false, to = null;
+  const tour = () => row.children[own.length].offsetLeft - own[0].offsetLeft, step = () => own[1].offsetLeft - own[0].offsetLeft;
+  const tick = (t) => {
+    if (!seen) return;
+    const dt = Math.min(50, t - last), w = tour(); last = t;
+    if (to !== null) { x += (to - x) * Math.min(1, dt / 130); if (Math.abs(to - x) < .6) { x = to; to = null; wait = t + 1800; } }
+    else if (held || t < wait) x = row.scrollLeft;
+    else if (!calm) x += dt * .032;
+    if (!held && to === null && x >= w) x -= w;
+    if (!held && !(to === null && t < wait)) row.scrollLeft = x;
+    requestAnimationFrame(tick);
+  };
+  const rest = () => { to = null; wait = performance.now() + 2200; };
+  row.addEventListener('touchstart', () => { held = true; to = null; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach((e) => row.addEventListener(e, () => { held = false; rest(); }, { passive: true }));
+  row.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) rest(); }, { passive: true });
+  row.addEventListener('focusin', () => { held = true; }); row.addEventListener('focusout', () => { held = false; });
+  nav.hidden = false;
+  [...nav.children].forEach((b, i) => b.addEventListener('click', () => {
+    const w = tour(), s = step(); x = row.scrollLeft;
+    if (!i && x < s) x = row.scrollLeft = x + w; if (i && x > w) x = row.scrollLeft = x - w;
+    to = i ? (Math.floor(x / s + .15) + 1) * s : (Math.ceil(x / s - .15) - 1) * s;
+  }));
+  if (!('IntersectionObserver' in window)) { seen = true; requestAnimationFrame(tick); return; }
+  new IntersectionObserver((e) => { const on = e[0].isIntersecting; if (on && !seen) { seen = true; last = performance.now(); x = row.scrollLeft; requestAnimationFrame(tick); } seen = on; }).observe(row);
 })();
 </script>
 <script>

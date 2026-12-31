@@ -1707,7 +1707,6 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
   .is-scene .ec-group > .ec-more { margin-top: .5rem; font-size: .88rem; line-height: 1.42; } .is-scene .ec-figs { margin-top: .5rem; padding-top: .5rem; } .is-scene .ec-figs dd { margin-top: .15rem; font-size: 1.25rem; }
 }
 
-@media (min-width: 961px) { .pp-notes.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2rem, 3.5vw, 3.5rem); } }
 /* Place dans la gamme : une seule vue, une ligne qui monte du confort à la performance */
 .gm { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin: -5.5rem 0 0; padding: 0; list-style: none; }
 .gm::before { content: ""; position: absolute; inset: -3rem -4vw -2rem; background: linear-gradient(rgba(120, 98, 70, .15) 1px, transparent 1px) 0 0 / 100% 120px, linear-gradient(90deg, rgba(120, 98, 70, .15) 1px, transparent 1px) 0 0 / 120px 100%, linear-gradient(rgba(120, 98, 70, .075) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, rgba(120, 98, 70, .075) 1px, transparent 1px) 0 0 / 24px 100%; -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent); mask-image: radial-gradient(closest-side, #000 40%, transparent); pointer-events: none; }

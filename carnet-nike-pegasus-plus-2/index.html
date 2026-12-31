@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 
@@ -74,7 +74,16 @@
 <!-- ============ HERO ============ -->
 <section class="hero hero-shoe" id="haut" aria-labelledby="hero-title" data-scene="none">
   <div class="hero-stage" id="hero-stage">
-    <img class="hero-fg" src="assets/p-hero.webp" srcset="assets/p-hero-700.webp 700w, assets/p-hero.webp 1100w" sizes="(max-width: 900px) 96vw, 62vw" alt="La Nike Pegasus Plus 2 rouge vue de profil, avec son unité Air Zoom apparente sous l’avant-pied" width="1100" height="520" fetchpriority="high">
+    <figure class="hero-fg hero-plan">
+      <svg viewBox="0 0 1100 520" aria-hidden="true"><path d="M-10 482H1150M285 210V600M905 300V600"/></svg>
+      <img src="assets/h-croquis.webp" srcset="assets/h-croquis-900.webp 900w, assets/h-croquis.webp 1800w" sizes="(max-width: 900px) 96vw, 62vw" alt="La Nike Pegasus Plus 2 vue de profil, l’avant dessiné au crayon et l’arrière en photo, rouge" width="1800" height="851" fetchpriority="high">
+      <img class="hero-couleur" src="assets/h-couleur.webp" srcset="assets/h-couleur-800.webp 800w, assets/h-couleur.webp 1400w" sizes="(max-width: 900px) 96vw, 62vw" alt="" width="1400" height="662" fetchpriority="high">
+      <span class="cx-pin is-up" style="left:23%;top:49%" aria-hidden="true"><i>Mesh technique</i></span>
+      <span class="cx-pin" style="left:25.9%;top:79%" aria-hidden="true"></span>
+      <span class="cx-pin" style="left:82.3%;top:83%" aria-hidden="true"></span>
+      <span class="hero-nom" style="left:25.9%" aria-hidden="true">Unité Air Zoom</span>
+      <span class="hero-nom is-end" style="left:82.3%" aria-hidden="true">Mousse ZoomX</span>
+    </figure>
   </div>
   <h1 class="hero-word" id="hero-word"><span class="sr" id="hero-title">Nike Pegasus Plus 2</span><span class="w-rows" aria-hidden="true"><span class="w-row">Nike Pegasus</span><span class="w-row"><span class="w-size">Plus 2</span></span></span></h1>
   <div class="hero-scrim" aria-hidden="true"></div>
@@ -334,7 +343,7 @@
         <div class="vs-stage" data-reveal>
           <div class="vs-card is-old">
             <span class="vs-tag">Avant</span>
-            <img src="assets/p-v1.webp" alt="La première Nike Pegasus Plus, de profil" width="640" height="286" loading="lazy" decoding="async">
+            <img src="assets/m-v1.webp" srcset="assets/m-v1-600.webp 600w, assets/m-v1.webp 1100w" sizes="260px" alt="Croquis au crayon de la première Nike Pegasus Plus, de profil" width="1100" height="492" loading="lazy" decoding="async">
             <b>Pegasus Plus</b>
             <span class="vs-price">2024 · 180 €</span>
           </div>
@@ -383,6 +392,7 @@
         <h2>Sa place chez Nike</h2>
       </header>
       <p class="pp-text">Avec toutes les paires que propose la marque, on peut vite s’y perdre. Voici comment je les range, de la plus confortable à la plus rapide. La Pegasus Plus 2 se glisse <strong>entre la Pegasus de tous les jours et les chaussures de compétition</strong>.</p>
+      <p class="range-axe" aria-hidden="true"><span>Confort</span><svg viewBox="0 0 1000 20" preserveAspectRatio="none"><path d="M0 10H1000"/></svg><span>Performance</span></p>
       <ol class="range-steps" data-reveal>
         <li>
           <div class="range-media is-2">
@@ -425,7 +435,7 @@
       <div class="features">
         <article class="feature">
           <figure class="feature-media" data-reveal>
-            <button class="zoomable" type="button" data-zoom="assets/p-airzoom.webp" data-caption="L’unité Air Zoom, visible sous l’avant-pied." aria-label="Agrandir : L’unité Air Zoom, visible sous l’avant-pied."><img src="assets/p-airzoom.webp" alt="L’unité Air Zoom, visible sous l’avant-pied." width="660" height="660" loading="lazy" srcset="assets/p-airzoom-600.webp 600w, assets/p-airzoom.webp 660w" sizes="(max-width: 900px) 92vw, 45vw" decoding="async"></button>
+            <button class="zoomable" type="button" data-zoom="assets/p-airzoom.webp" data-caption="L’unité Air Zoom, visible sous l’avant-pied." aria-label="Agrandir : L’unité Air Zoom, visible sous l’avant-pied."><img src="assets/m-airzoom.webp" srcset="assets/m-airzoom-600.webp 600w, assets/m-airzoom.webp 1200w" sizes="(max-width: 900px) 92vw, 45vw" alt="L’avant de la Pegasus Plus 2, la pointe au crayon et l’unité Air Zoom en couleur." width="1200" height="1200" loading="lazy" decoding="async"></button>
             <figcaption>L’unité Air Zoom, visible sous l’avant-pied.</figcaption>
           </figure>
           <div class="feature-copy">
@@ -442,7 +452,7 @@
         </article>
         <article class="feature is-flip">
           <figure class="feature-media" data-reveal>
-            <button class="zoomable" type="button" data-zoom="assets/p-talon.webp" data-caption="L’épaisseur de mousse au talon." aria-label="Agrandir : L’épaisseur de mousse au talon."><img src="assets/p-talon.webp" alt="L’épaisseur de mousse au talon." width="660" height="660" loading="lazy" srcset="assets/p-talon-600.webp 600w, assets/p-talon.webp 660w" sizes="(max-width: 900px) 92vw, 45vw" decoding="async"></button>
+            <button class="zoomable" type="button" data-zoom="assets/p-talon.webp" data-caption="L’épaisseur de mousse au talon." aria-label="Agrandir : L’épaisseur de mousse au talon."><img src="assets/m-talon.webp" srcset="assets/m-talon-600.webp 600w, assets/m-talon.webp 1200w" sizes="(max-width: 900px) 92vw, 45vw" alt="Le talon de la Pegasus Plus 2 en couleur, le reste de la chaussure au crayon." width="1200" height="1200" loading="lazy" decoding="async"></button>
             <figcaption>L’épaisseur de mousse au talon.</figcaption>
           </figure>
           <div class="feature-copy">
@@ -459,7 +469,7 @@
         </article>
         <article class="feature">
           <figure class="feature-media" data-reveal>
-            <button class="zoomable" type="button" data-zoom="assets/p-languette.webp" data-caption="La languette et les lacets crantés." aria-label="Agrandir : La languette et les lacets crantés."><img src="assets/p-languette.webp" alt="La languette et les lacets crantés." width="720" height="720" loading="lazy" srcset="assets/p-languette-600.webp 600w, assets/p-languette.webp 720w" sizes="(max-width: 900px) 92vw, 45vw" decoding="async"></button>
+            <button class="zoomable" type="button" data-zoom="assets/p-languette.webp" data-caption="La languette et les lacets crantés." aria-label="Agrandir : La languette et les lacets crantés."><img src="assets/m-languette.webp" srcset="assets/m-languette-600.webp 600w, assets/m-languette.webp 1200w" sizes="(max-width: 900px) 92vw, 45vw" alt="Les deux chaussures vues du dessus, l’une au crayon, l’autre en couleur." width="1200" height="1200" loading="lazy" decoding="async"></button>
             <figcaption>La languette et les lacets crantés.</figcaption>
           </figure>
           <div class="feature-copy">
@@ -611,7 +621,7 @@
         <p class="verdict-lead">Du footing tranquille jusqu’au tempo, <strong>je prends beaucoup de plaisir à courir avec elle</strong>.</p>
         <p>Elle amortit bien, elle renvoie bien, et <strong>mon pied y trouve sa place</strong>, ce que je n’attends pas forcément d’une Nike. En revanche, pour mes séances les plus rapides, <strong>je garderais plutôt mon Evo SL</strong> aujourd’hui.</p>
       </div>
-      <figure class="pp-shoe pp-pair" data-reveal><img src="assets/p-paire.webp" srcset="assets/p-paire-600.webp 600w, assets/p-paire.webp 852w" sizes="(max-width: 900px) 70vw, 34vw" alt="La paire de Nike Pegasus Plus 2 rouges, vue du dessus." width="852" height="1087" loading="lazy" decoding="async"></figure>
+      <figure class="pp-shoe pp-pair" data-reveal><img src="assets/m-paire.webp" srcset="assets/m-paire-600.webp 600w, assets/m-paire.webp 1200w" sizes="(max-width: 900px) 70vw, 34vw" alt="La paire de Nike Pegasus Plus 2 vue du dessus, une chaussure dessinée à la craie et l’autre en couleur." width="1200" height="1531" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
@@ -745,7 +755,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script>
 /* Fiche technique : la vue éclatée (eclate.js) n'est chargée qu'à l'approche de la section */
 (() => {

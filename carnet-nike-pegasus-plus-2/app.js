@@ -284,6 +284,11 @@
     gsap.fromTo('.contact-inner > *', { y: 40, opacity: 0.25 }, { y: 0, opacity: 1, stagger: 0.08, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.contact', start: 'top 75%', once: true } });
 
     window.addEventListener('load', () => ScrollTrigger.refresh());
+    // la hauteur de la page peut changer après coup (vue éclatée, bloc déplié) : on recale les apparitions
+    if ('ResizeObserver' in window) {
+      let h = 0, t;
+      new ResizeObserver(() => { const n = document.body.offsetHeight; if (Math.abs(n - h) < 40) return; h = n; clearTimeout(t); t = setTimeout(() => ScrollTrigger.refresh(), 180); }).observe(document.body);
+    }
   }
 
   /* ---------- Vignette cards: gentle 3D tilt ---------- */

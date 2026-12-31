@@ -15,6 +15,7 @@
   if (!reduce && window.Lenis) {
     try {
       lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 3.2), smoothWheel: true });
+      window.__lenis = lenis;
       if (hasGsap) {
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add((t) => lenis.raf(t * 1000));

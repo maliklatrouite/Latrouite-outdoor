@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 
@@ -383,36 +383,38 @@
         <h2>Sa place chez Nike</h2>
       </header>
       <p class="pp-text">Voici comment je range les paires de la marque, de la plus confortable à la plus rapide. La Pegasus Plus 2 se glisse <strong>entre la Pegasus de tous les jours et les chaussures de compétition</strong>.</p>
-      <p class="range-axe" aria-hidden="true"><span>Confort</span><svg viewBox="0 0 1000 20" preserveAspectRatio="none"><path d="M0 10H1000"/></svg><span>Performance</span></p>
-      <ol class="range-steps" data-reveal>
-        <li>
-          <div class="range-media is-2">
-            <img src="assets/g-vomero.webp" alt="Nike Vomero 18 de profil" width="640" height="293" loading="lazy" decoding="async">
-            <img src="assets/g-vomero-plus.webp" alt="Nike Vomero Plus de profil" width="640" height="307" loading="lazy" decoding="async">
+      <div class="gm-plan">
+        <svg class="gm-line" viewBox="0 0 1000 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 218C60 214 90 212 125 210C230 202 280 172 375 150C470 128 540 106 625 78C720 46 790 16 875 0C920-9 960-17 1000-26"/></svg>
+      <ol class="gm" data-reveal>
+        <li class="gm-s is-2">
+          <div class="gm-shoes">
+            <figure><img src="assets/r-vomero.webp" alt="Nike Vomero 18 de profil" width="640" height="293" loading="lazy" decoding="async"><figcaption>Vomero 18</figcaption></figure>
+            <figure><img src="assets/r-vomero-plus.webp" alt="Nike Vomero Plus de profil" width="640" height="307" loading="lazy" decoding="async"><figcaption>Vomero Plus</figcaption></figure>
           </div>
-          <div class="range-text"><strong>Vomero et Vomero Plus</strong><span>Le confort avant tout</span></div>
+          <p class="gm-txt">Le confort avant tout</p>
         </li>
-        <li>
-          <div class="range-media is-1">
-            <img src="assets/g-pegasus.webp" alt="Nike Pegasus 42 de profil" width="640" height="279" loading="lazy" decoding="async">
+        <li class="gm-s is-1">
+          <div class="gm-shoes">
+            <figure><img src="assets/r-pegasus.webp" alt="Nike Pegasus 42 de profil" width="640" height="279" loading="lazy" decoding="async"><figcaption>Pegasus 42</figcaption></figure>
           </div>
-          <div class="range-text"><strong>Pegasus</strong><span>La polyvalente classique</span></div>
+          <p class="gm-txt">La polyvalente classique</p>
         </li>
-        <li class="is-chosen">
-          <div class="range-media is-1">
-            <img src="assets/p-v2.webp" alt="Nike Pegasus Plus 2 de profil" width="640" height="296" loading="lazy" decoding="async">
+        <li class="gm-s is-1 is-here">
+          <div class="gm-shoes">
+            <figure><img src="assets/r-pegasus-plus-2.webp" alt="Nike Pegasus Plus 2 de profil" width="640" height="296" loading="lazy" decoding="async"><figcaption>Pegasus Plus 2</figcaption></figure>
           </div>
-          <div class="range-text"><strong>Pegasus Plus 2</strong><span>La polyvalente dynamique</span></div>
+          <p class="gm-txt">La polyvalente dynamique</p>
         </li>
-        <li>
-          <div class="range-media is-3">
-            <img src="assets/g-zoom-fly.webp" alt="Nike Zoom Fly 6 de profil" width="640" height="314" loading="lazy" decoding="async">
-            <img src="assets/g-vaporfly.webp" alt="Nike Vaporfly 4 de profil" width="640" height="275" loading="lazy" decoding="async">
-            <img src="assets/g-alphafly.webp" alt="Nike Alphafly 4 de profil" width="640" height="310" loading="lazy" decoding="async">
+        <li class="gm-s is-3">
+          <div class="gm-shoes">
+            <figure><img src="assets/r-zoom-fly.webp" alt="Nike Zoom Fly 6 de profil" width="640" height="314" loading="lazy" decoding="async"><figcaption>Zoom Fly 6</figcaption></figure>
+            <figure><img src="assets/r-vaporfly.webp" alt="Nike Vaporfly 4 de profil" width="640" height="275" loading="lazy" decoding="async"><figcaption>Vaporfly 4</figcaption></figure>
+            <figure><img src="assets/r-alphafly.webp" alt="Nike Alphafly 4 de profil" width="640" height="310" loading="lazy" decoding="async"><figcaption>Alphafly 4</figcaption></figure>
           </div>
-          <div class="range-text"><strong>Zoom Fly, Vaporfly et Alphafly</strong><span>La performance</span></div>
+          <p class="gm-txt">La performance</p>
         </li>
       </ol>
+      </div>
     </div>
   </section>
 
@@ -432,11 +434,11 @@
           <div class="feature-copy">
             <div class="feature-tag"><span class="keyfig" aria-hidden="true">Air Zoom</span><p class="eyebrow">Dynamique</p></div>
             <h3>Un <span class="nb">avant-pied</span> réactif</h3>
-            <p class="feature-lead">C’était la première fois que je découvrais l’association de la ZoomX et de l’Air Zoom, et j’ai adoré. <strong>J’ai senti un petit rebond sous l’avant du pied</strong> à chaque appui.</p>
+            <p class="feature-lead">C’était la première fois que je découvrais l’association de la ZoomX et de l’Air Zoom, et j’ai adoré ce contraste. <strong>La mousse, plutôt molle, garde tout son confort</strong>, pendant que la bulle d’air raffermit l’avant du pied et lui donne du répondant.</p>
             <details class="more">
               <summary>Mon retour en détail <span class="plus" aria-hidden="true"></span></summary>
               <div class="more-body">
-                <p><strong>C’est à allure tempo que je l’ai trouvé le plus agréable.</strong> Dès que j’accélérais, je le ressentais moins.</p>
+                <p>J’ai senti <strong>un petit rebond à chaque appui</strong>. C’est à allure tempo que je l’ai trouvé le plus agréable. Dès que j’accélérais, je le ressentais moins.</p>
               </div>
             </details>
           </div>
@@ -464,32 +466,28 @@
             <figcaption>La languette et les lacets crantés.</figcaption>
           </figure>
           <div class="feature-copy">
-            <div class="feature-tag"><span class="keyfig" aria-hidden="true">Finitions</span><p class="eyebrow">La classe</p></div>
-            <h3>Une languette qui reste en place</h3>
-            <p class="feature-lead">Elle n’est pas si épaisse que ça, mais <strong>elle est très bien structurée</strong>, on la dirait presque semi-rigide.</p>
+            <div class="feature-tag"><span class="keyfig" aria-hidden="true">Soignée</span><p class="eyebrow">La classe</p></div>
+            <h3>Confort et finitions</h3>
+            <p class="feature-lead">Elle est molletonnée comme il faut, les lacets sont crantés et la languette tient bien en place. <strong>On sent un produit bien fini</strong>, et j’ai particulièrement apprécié ce soin.</p>
             <details class="more">
               <summary>Mon retour en détail <span class="plus" aria-hidden="true"></span></summary>
               <div class="more-body">
-                <div><h4>Face à mon Evo SL</h4><p>Sans gousset, la languette de mon Adidas part dans tous les sens et fait des plis (la marque a corrigé ça depuis). Avec la Pegasus, je n’ai pas eu ce problème.</p></div>
-                <div><h4>Les lacets crantés</h4><p>Ils sont <strong>bien mieux finis que ceux de l’Adidas</strong>, avec de petits détails réfléchissants intégrés.</p></div>
+                <div><h4>Au pied</h4><p>On n’est pas dans l’ultra confort d’une Asics Nimbus ou d’une Vomero Plus. Malgré sa vocation dynamique, <strong>elle n’est pourtant pas aussi minimaliste que les super trainers</strong>, ces chaussures d’entraînement proches de la compétition.</p></div>
+                <div><h4>Les petits détails</h4><p>La languette est fine mais <strong>très bien structurée</strong>, on la dirait presque semi-rigide. Les lacets intègrent aussi des touches réfléchissantes.</p></div>
               </div>
             </details>
           </div>
         </article>
       </div>
 
-      <div class="pp-notes" data-reveal>
+      <div class="pp-notes is-3" data-reveal>
         <article>
           <h3>Une Nike où je suis à l’aise</h3>
-          <p>J’ai le pied fort, et la marque est réputée pour chausser étroit. Pourtant, <strong>je m’y suis senti bien</strong>, dans un chaussant que je dirais standard, voire un peu large. Comme RunRepeat la mesure plutôt un peu étroite, je vous conseille de l’essayer avant d’acheter.</p>
+          <p>J’ai le pied fort, et la marque est réputée pour chausser étroit. Pourtant, je m’y suis senti bien, car <strong>elle est clairement plus large à l’avant-pied qu’une Pegasus standard</strong>. Comme RunRepeat la mesure plutôt un peu étroite, je vous conseille de l’essayer avant d’acheter.</p>
         </article>
         <article>
           <h3>Un talon bien structuré</h3>
           <p>Je fais souvent des ampoules à l’arrière du pied, là où la chaussure rejoint le tendon d’Achille. <strong>Avec cette paire, je n’en ai pas eu.</strong> Le col un peu évasé aide aussi à l’enfiler, et le maintien est bon.</p>
-        </article>
-        <article>
-          <h3>Du confort là où il faut</h3>
-          <p>On n’est pas dans l’ultra confort d’une Asics Nimbus ou d’une Vomero Plus, mais <strong>elle est molletonnée comme il faut</strong>. Malgré sa vocation dynamique, elle n’est pas aussi minimaliste que les super trainers, ces chaussures d’entraînement proches de la compétition.</p>
         </article>
         <article>
           <h3>Un design très réussi</h3>
@@ -760,13 +758,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 <script>
 /* Fiche technique : la vue éclatée (eclate.js) n'est chargée qu'à l'approche de la section */
 (() => {
   const ec = document.querySelector('.ec');
   if (!ec) return;
-  const load = () => { const s = document.createElement('script'); s.src = 'eclate.js?v=3'; s.onerror = () => ec.classList.add('is-still'); document.body.append(s); };
+  const load = () => { const s = document.createElement('script'); s.src = 'eclate.js?v=4'; s.onerror = () => ec.classList.add('is-still'); document.body.append(s); };
   if (!('IntersectionObserver' in window)) return load();
   const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '1800px 0px' });
   io.observe(ec);

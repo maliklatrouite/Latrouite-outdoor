@@ -1584,3 +1584,20 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .rivals .rival-say { padding-top: 0; font-size: .95rem; line-height: 1.55; color: #544c44; }
 .rivals a, .compare-after a { color: #8f4f12; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 @media (max-width: 560px) { .rivals .rival-say { grid-column: 1 / -1; padding: .9rem 1.1rem 1.1rem; } }
+
+/* Vue éclatée façon croquis d'ingénieur : feuille quadrillée du carnet, traits au crayon */
+.ec-stage::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(120, 98, 70, .15) 1px, transparent 1px) 0 0 / 100% 120px, linear-gradient(90deg, rgba(120, 98, 70, .15) 1px, transparent 1px) 0 0 / 120px 100%, linear-gradient(rgba(120, 98, 70, .075) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, rgba(120, 98, 70, .075) 1px, transparent 1px) 0 0 / 24px 100%; -webkit-mask-image: linear-gradient(90deg, transparent 26%, #000 58%), linear-gradient(transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 26%, #000 58%), linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
+.ec-draft { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ec-axes { fill: none; stroke: #a85f17; stroke-width: 1.1; stroke-dasharray: 16 5 3 5; opacity: 0; }
+.ec-pin { color: #2a231c; }
+.ec-pin::before { left: -3px; top: -3px; width: 6px; height: 6px; background: #a85f17; box-shadow: none; }
+.ec-pin span { font: 500 1.02rem/1 var(--futura); }
+.ec-pin span::before { background: #2a231c; opacity: .7; }
+@media (max-width: 900px) {
+  .ec-stage::before { background-size: 100% 90px, 90px 100%, 100% 18px, 18px 100%; -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 78%, transparent); }
+  .ec-pin span { font-size: .85rem; }
+}
+.ec-pin.down span { top: 9.2rem; padding: 0; transform: translateX(-50%); }
+.ec-pin.down span::before { left: 50%; top: auto; bottom: 1.4rem; width: 1px; height: 7.8rem; }
+@media (max-width: 900px) { .ec-pin.down span { top: 4.4rem; } .ec-pin.down span::before { bottom: 1.2rem; height: 3.2rem; } }
+.is-still .ec-stage::before { display: none; }

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 
 <a class="skip" href="#article">Aller au test</a>
 
@@ -270,10 +270,14 @@
         <h2>La chaussure en détail</h2>
       </header>
       <div class="ec-stage" role="img" aria-label="La Pegasus Plus 2 se sépare pièce par pièce : tige, semelle intérieure, mousse ZoomX, unité Air Zoom et semelle extérieure.">
-        <img class="ec-poster" src="assets/eclate.webp" alt="" width="700" height="1000" loading="lazy" decoding="async">
+        <img class="ec-poster" src="assets/eclate.webp" alt="" width="1160" height="1136" loading="lazy" decoding="async">
         <canvas aria-hidden="true"></canvas>
+        <svg class="ec-draft" aria-hidden="true"><path class="ec-axes"/></svg>
         <div aria-hidden="true">
           <div class="ec-pin up" data-at="1" data-k="empeigne"><span>L’empeigne</span></div>
+          <div class="ec-pin up" data-at="1" data-k="lacets"><span>Lacets crantés</span></div>
+          <div class="ec-pin" data-at="4" data-k="fibres"><span>Fibres tendues</span></div>
+          <div class="ec-pin down" data-at="5" data-k="rainures"><span>Rainures de flexion</span></div>
           <div class="ec-pin" data-at="6" data-k="tige"><span>Tige</span></div>
           <div class="ec-pin" data-at="6" data-k="interieure"><span>Semelle intérieure</span></div>
           <div class="ec-pin" data-at="6" data-k="mousse"><span>Mousse ZoomX</span></div>
@@ -318,7 +322,7 @@
         <div class="ec-group">
           <h3>Et la plaque ?</h3>
           <p>Il n’y en a aucune entre ces cinq éléments.</p>
-          <p class="ec-note">Vue reconstituée à partir des photos de Nike. La semelle intérieure, le dessus de la mousse et l’intérieur de l’unité Air Zoom sont dessinés à titre indicatif.</p>
+          <p class="ec-note">Croquis reconstitué à partir des photos de Nike. La semelle intérieure, le dessus de la mousse et l’intérieur de l’unité Air Zoom sont dessinés à titre indicatif.</p>
         </div>
       </div>
     </div>
@@ -776,7 +780,7 @@
 (() => {
   const ec = document.querySelector('.ec');
   if (!ec) return;
-  const load = () => { const s = document.createElement('script'); s.src = 'eclate.js?v=1'; s.onerror = () => ec.classList.add('is-still'); document.body.append(s); };
+  const load = () => { const s = document.createElement('script'); s.src = 'eclate.js?v=2'; s.onerror = () => ec.classList.add('is-still'); document.body.append(s); };
   if (!('IntersectionObserver' in window)) return load();
   const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '1800px 0px' });
   io.observe(ec);

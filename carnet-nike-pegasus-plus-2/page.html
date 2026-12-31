@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 
 <a class="skip" href="#article">Aller au test</a>
 
@@ -264,41 +264,65 @@
 
   <!-- CARACTERISTIQUES -->
   <section class="chapter specs" id="caracteristiques" data-title="La chaussure en détail" data-scene="stone">
-    <div class="wrap">
+    <div class="ec">
       <header class="sec-head">
         <p class="eyebrow">Fiche technique</p>
         <h2>La chaussure en détail</h2>
       </header>
-      <div class="sheet">
-        <div class="spec-photo" data-reveal>
-          <figure class="photo-card"><button class="zoomable" type="button" data-zoom="assets/p-profil.webp" data-caption="L’autre profil de la chaussure, avec le trait noir qui prolonge l’Air Zoom." aria-label="Agrandir : L’autre profil de la chaussure, avec le trait noir qui prolonge l’Air Zoom."><img src="assets/p-profil.webp" alt="L’autre profil de la chaussure, avec le trait noir qui prolonge l’Air Zoom." width="1200" height="1300" loading="lazy" srcset="assets/p-profil-600.webp 600w, assets/p-profil.webp 1200w" sizes="(max-width: 900px) 92vw, 40vw" decoding="async"></button></figure>
-          <div class="figure-plate is-label">
-            <p class="plate-brand">Nike</p>
-            <p class="plate-name">Pegasus Plus 2</p>
-            <div class="plate-figs">
-              <p><span class="keyfig">252 g</span><span>en 42</span></p>
-              <p><span class="keyfig">10 mm</span><span>de drop</span></p>
-            </div>
-            <p class="plate-note">Daily trainer</p>
-          </div>
+      <div class="ec-stage" role="img" aria-label="La Pegasus Plus 2 se sépare pièce par pièce : tige, semelle intérieure, mousse ZoomX, unité Air Zoom et semelle extérieure.">
+        <img class="ec-poster" src="assets/eclate.webp" alt="" width="700" height="1000" loading="lazy" decoding="async">
+        <canvas aria-hidden="true"></canvas>
+        <div aria-hidden="true">
+          <div class="ec-pin up" data-at="1" data-k="empeigne"><span>L’empeigne</span></div>
+          <div class="ec-pin" data-at="6" data-k="tige"><span>Tige</span></div>
+          <div class="ec-pin" data-at="6" data-k="interieure"><span>Semelle intérieure</span></div>
+          <div class="ec-pin" data-at="6" data-k="mousse"><span>Mousse ZoomX</span></div>
+          <div class="ec-pin" data-at="6" data-k="air"><span>Unité Air Zoom</span></div>
+          <div class="ec-pin" data-at="6" data-k="exterieure"><span>Semelle extérieure</span></div>
         </div>
-        <div class="sheet-body">
+      </div>
+      <div class="ec-list">
+        <div class="ec-group on">
           <dl class="sheet-details">
             <div><dt>Poids</dt><dd>252 g en 42 sur ma balance, 265 g en 44 selon Nike</dd></div>
             <div><dt>Drop</dt><dd>10 mm</dd></div>
-            <div><dt>Mousse</dt><dd><strong>ZoomX</strong> sur toute la longueur. Elle est souvent présentée comme du PEBA (polyéther bloc amide), mais Nike ne le confirme pas sur son site</dd></div>
-            <div><dt>Unité d’air</dt><dd><strong>Air Zoom</strong>, une bulle d’air placée sous l’avant-pied et visible depuis l’extérieur</dd></div>
-            <div><dt>Plaque</dt><dd>Aucune</dd></div>
             <div><dt>Largeur</dt><dd>Standard, voire un peu large d’après mon ressenti</dd></div>
-            <div><dt>Mesh</dt><dd>Mesh technique, avec une bande de maintien au milieu du pied</dd></div>
-            <div><dt>Languette</dt><dd>Fine, reliée à la chaussure par un gousset</dd></div>
-            <div><dt>Lacets</dt><dd>Crantés, avec des détails réfléchissants</dd></div>
-            <div><dt>Gomme</dt><dd>Caoutchouc à motif Waffle, avec des rainures de flexion</dd></div>
             <div><dt>Sortie</dt><dd>Fin août 2026</dd></div>
             <div><dt>Prix</dt><dd>170 €</dd></div>
           </dl>
         </div>
+        <div class="ec-group">
+          <h3>La tige</h3>
+          <dl class="sheet-details">
+            <div><dt>Mesh</dt><dd>Mesh technique, avec une bande de maintien au milieu du pied</dd></div>
+            <div><dt>Languette</dt><dd>Fine, reliée à la chaussure par un gousset</dd></div>
+            <div><dt>Lacets</dt><dd>Crantés, avec des détails réfléchissants</dd></div>
+          </dl>
+        </div>
+        <div class="ec-group">
+          <h3>La semelle intérieure</h3>
+          <p>Amovible, elle peut laisser la place à la vôtre.</p>
+        </div>
+        <div class="ec-group">
+          <h3>La mousse</h3>
+          <p><strong>ZoomX</strong> sur toute la longueur. Elle est souvent présentée comme du PEBA (polyéther bloc amide), mais Nike ne le confirme pas sur son site.</p>
+        </div>
+        <div class="ec-group">
+          <h3>L’unité d’air</h3>
+          <p><strong>Air Zoom</strong>, une bulle d’air placée sous l’avant-pied et visible depuis l’extérieur. Les fibres tendues à l’intérieur s’écrasent à l’appui, puis reprennent leur forme comme de petits ressorts.</p>
+        </div>
+        <div class="ec-group">
+          <h3>La semelle extérieure</h3>
+          <p>Caoutchouc à motif Waffle, avec des rainures de flexion.</p>
+        </div>
+        <div class="ec-group">
+          <h3>Et la plaque ?</h3>
+          <p>Il n’y en a aucune entre ces cinq éléments.</p>
+          <p class="ec-note">Vue reconstituée à partir des photos de Nike. La semelle intérieure, le dessus de la mousse et l’intérieur de l’unité Air Zoom sont dessinés à titre indicatif.</p>
+        </div>
       </div>
+    </div>
+    <div class="wrap">
       <div class="vs" id="version-precedente">
         <h3 class="sub-head">Ce qui change par rapport à la première Pegasus Plus</h3>
         <p class="pp-text">La première Pegasus Plus est sortie en 2024. Voici ce que Nike a fait évoluer depuis.</p>
@@ -746,6 +770,17 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="app.js"></script>
+<script>
+/* Fiche technique : la vue éclatée (eclate.js) n'est chargée qu'à l'approche de la section */
+(() => {
+  const ec = document.querySelector('.ec');
+  if (!ec) return;
+  const load = () => { const s = document.createElement('script'); s.src = 'eclate.js?v=1'; s.onerror = () => ec.classList.add('is-still'); document.body.append(s); };
+  if (!('IntersectionObserver' in window)) return load();
+  const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '1800px 0px' });
+  io.observe(ec);
+})();
+</script>
 <script>
 /* Bandes sombres : l'en-tête et le sommaire passent en clair quand on traverse une bande sombre */
 (() => {

@@ -1312,8 +1312,6 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .pp-verdict { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .pp-shoe { margin: 0; }
 .pp-shoe img { display: block; border-radius: 12px; width: 100%; height: auto; }
-.pp-todo { margin-top: .6rem; }
-.pp-todo li { font-size: 1.05rem; }
 .pp-sources { background: #fff; padding: clamp(2.5rem, 5vw, 4rem) 0 0; }
 .pp-sources p { max-width: 62rem; font-size: .8rem; line-height: 1.6; color: var(--mist); }
 .pp-sources a { color: var(--glow); }

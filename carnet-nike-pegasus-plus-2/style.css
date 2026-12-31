@@ -1652,10 +1652,7 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .vs-same a { color: #8f4f12; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 /* Renvoi vers le comparateur : feuille quadrillée, rivales au crayon, paire testée en couleur */
-.vers-cmp { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(1.4rem, 4vw, 3.5rem); margin-top: clamp(1.2rem, 2.5vw, 2rem); padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 12px; background: linear-gradient(rgba(120, 98, 70, .12) 1px, transparent 1px) 0 -1px / 100% 120px, linear-gradient(90deg, rgba(120, 98, 70, .12) 1px, transparent 1px) -1px 0 / 120px 100%, linear-gradient(rgba(120, 98, 70, .06) 1px, transparent 1px) 0 -1px / 100% 24px, linear-gradient(90deg, rgba(120, 98, 70, .06) 1px, transparent 1px) -1px 0 / 24px 100%, #fdfcf8; }
-.vers-cmp-dessin { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6%; }
-.vers-cmp-dessin img { width: 100%; height: auto; }
-.vers-cmp-dessin .is-near { grid-column: 1 / -1; width: 74%; margin: 4% auto 0; mix-blend-mode: multiply; }
+.vers-cmp { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: clamp(1.4rem, 4vw, 3.5rem); margin-top: clamp(1.2rem, 2.5vw, 2rem); padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 12px; background: linear-gradient(rgba(120, 98, 70, .12) 1px, transparent 1px) 0 -1px / 100% 120px, linear-gradient(90deg, rgba(120, 98, 70, .12) 1px, transparent 1px) -1px 0 / 120px 100%, linear-gradient(rgba(120, 98, 70, .06) 1px, transparent 1px) 0 -1px / 100% 24px, linear-gradient(90deg, rgba(120, 98, 70, .06) 1px, transparent 1px) -1px 0 / 24px 100%, #fdfcf8; }
 .vers-cmp h3 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem); }
 .vers-cmp p { max-width: 30rem; margin: .9rem 0 1.5rem; }
 @media (max-width: 760px) { .vers-cmp { grid-template-columns: minmax(0, 1fr); } }
@@ -1772,3 +1769,30 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
   .cote h3 small { display: none; }
   .cote-texte > p:last-child, .is-here .cote-texte > p:last-child { font-size: .95rem; line-height: 1.42; }
 }
+
+/* == aperçu du comparateur et autres tests (31 déc.) == */
+.vers-cmp-vue { position: relative; display: block; overflow: hidden; border: 1px solid rgba(28, 24, 20, .16); border-radius: 10px; background: #fff; box-shadow: 0 30px 60px -34px rgba(70, 52, 34, .55); aspect-ratio: 1288 / 840; transition: border-color .4s, transform .6s var(--ease); }
+.vers-cmp-vue img, .vers-cmp-vue video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.vers-cmp-vue video { opacity: 0; transition: opacity .5s; }
+.vers-cmp-vue video.is-on { opacity: 1; }
+.vers-cmp-vue:hover { border-color: var(--glow); transform: translateY(-3px); }
+@media (max-width: 760px) {
+  .vers-cmp { justify-items: start; gap: 0; }
+  .vers-cmp-texte { display: contents; }
+  .vers-cmp-vue { order: 2; width: 100%; margin-bottom: 1.4rem; aspect-ratio: 780 / 960; }
+  .vers-cmp .btn { order: 3; }
+}
+.autres { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.5rem); }
+.autres-tete { display: grid; gap: 1rem; margin-bottom: clamp(1.6rem, 3vw, 2.4rem); }
+.autres-liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.8rem, 3vw, 2.6rem) clamp(1rem, 2.2vw, 1.8rem); }
+.at { display: block; color: var(--snow); text-decoration: none; }
+.at-photo { display: block; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 8px; background: #f4efe6; }
+.at-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; transition: transform .9s var(--ease); }
+.at-photo img[src*="ultrasphere"], .at-photo img[src*="bd-produit"] { object-position: 50% 50%; }
+.at-cat { display: block; margin-top: .9rem; font: 700 .66rem/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--glow); }
+.at h3 { margin-top: .4rem; font-size: clamp(1.25rem, 1rem + .9vw, 1.7rem); line-height: 1; transition: color .3s; }
+.at p { margin: .45rem 0 0; font-size: .95rem; line-height: 1.45; color: var(--mist); }
+.at:hover .at-photo img { transform: scale(1.045); }
+.at:hover h3 { color: var(--glow); }
+@media (max-width: 620px) { .autres-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } .at p { font-size: .88rem; } }
+@media (prefers-reduced-motion: reduce) { .vers-cmp-vue, .at-photo img { transition: none; } }

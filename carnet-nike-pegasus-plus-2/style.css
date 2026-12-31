@@ -1685,3 +1685,9 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 /* sur les bandes sombres, le quadrillage passe à la craie */
 .limits.is-dark { background: linear-gradient(rgba(244, 226, 200, 0.045) 1px, transparent 1px) 0 0 / 100% 120px, linear-gradient(90deg, rgba(244, 226, 200, 0.045) 1px, transparent 1px) 50% 0 / 120px 100%, linear-gradient(rgba(244, 226, 200, 0.022) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, rgba(244, 226, 200, 0.022) 1px, transparent 1px) 50% 0 / 24px 100%, radial-gradient(60% 50% at 82% 72%, rgba(236, 122, 53, .14), transparent 70%), linear-gradient(180deg, #1b140e 0%, #140f0b 100%); }
 .verdict.is-dark { background: linear-gradient(rgba(244, 226, 200, 0.05) 1px, transparent 1px) 0 0 / 100% 120px, linear-gradient(90deg, rgba(244, 226, 200, 0.05) 1px, transparent 1px) 50% 0 / 120px 100%, linear-gradient(rgba(244, 226, 200, 0.025) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, rgba(244, 226, 200, 0.025) 1px, transparent 1px) 50% 0 / 24px 100%, radial-gradient(70% 55% at 80% 20%, rgba(227, 160, 74, .12), transparent 70%), linear-gradient(180deg, #17120d 0%, #120e0a 100%); }
+
+/* Mousse réelle des concurrentes */
+.rivals .rival-foam { padding-top: 0; font-size: .85rem; line-height: 1.45; color: var(--mist); }
+.rival-foam b { display: block; font: 600 1rem/1.4 var(--futura); color: #8f4f12; }
+.vs-same a { color: #8f4f12; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media (max-width: 560px) { .rivals .rival-foam { grid-column: 1 / -1; padding: .9rem 1.1rem 0; } }

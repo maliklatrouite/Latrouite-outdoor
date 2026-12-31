@@ -15,6 +15,7 @@
   if (!reduce && window.Lenis) {
     try {
       lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 3.2), smoothWheel: true });
+      window.__lenis = lenis;
       if (hasGsap) {
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -556,7 +557,7 @@
         e.preventDefault(); e.stopPropagation();
         search.close();
         const det = h.el.closest('details'); if (det) det.open = true;
-        const target = h.el.closest('.story-step, .feature, .ledger-row, .v-col, .fit-card, .sheet, .seam-story, .spotlight, .vcard, .board') || h.el;
+        const target = h.el.closest('.cx-note, .story-step, .feature, .ledger-row, .v-col, .fit-card, .sheet, .seam-story, .spotlight, .vcard, .board') || h.el;
         setTimeout(() => { scrollToTarget(target); target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash'); }, 60);
       });
       results.appendChild(a);

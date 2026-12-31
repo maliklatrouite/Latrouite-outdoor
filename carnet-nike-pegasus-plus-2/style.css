@@ -1691,3 +1691,12 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
 .rival-foam b { display: block; font: 600 1rem/1.4 var(--futura); color: #8f4f12; }
 .vs-same a { color: #8f4f12; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 @media (max-width: 560px) { .rivals .rival-foam { grid-column: 1 / -1; padding: .9rem 1.1rem 0; } }
+
+/* Renvoi vers le comparateur : feuille quadrillée, rivales au crayon, paire testée en couleur */
+.vers-cmp { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(1.4rem, 4vw, 3.5rem); margin-top: clamp(1.2rem, 2.5vw, 2rem); padding: clamp(1.4rem, 3vw, 2.4rem); border-radius: 12px; background: linear-gradient(rgba(120, 98, 70, .12) 1px, transparent 1px) 0 -1px / 100% 120px, linear-gradient(90deg, rgba(120, 98, 70, .12) 1px, transparent 1px) -1px 0 / 120px 100%, linear-gradient(rgba(120, 98, 70, .06) 1px, transparent 1px) 0 -1px / 100% 24px, linear-gradient(90deg, rgba(120, 98, 70, .06) 1px, transparent 1px) -1px 0 / 24px 100%, #fdfcf8; }
+.vers-cmp-dessin { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6%; }
+.vers-cmp-dessin img { width: 100%; height: auto; }
+.vers-cmp-dessin .is-near { grid-column: 1 / -1; width: 74%; margin: 4% auto 0; mix-blend-mode: multiply; }
+.vers-cmp h3 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem); }
+.vers-cmp p { max-width: 30rem; margin: .9rem 0 1.5rem; }
+@media (max-width: 760px) { .vers-cmp { grid-template-columns: minmax(0, 1fr); } }

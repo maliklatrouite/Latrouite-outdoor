@@ -60,6 +60,8 @@ def raidlight():
   </section>
 ''')
     numeros(p)
+    for a,b in (('assets/salomon-adventure-cut.webp" alt="Salomon S/Lab Adventure 20" width="538" height="600"','assets/salomon-adventure-net.webp" alt="Salomon S/Lab Adventure 20, vu de profil" width="891" height="1000"'),
+      ('<span class="credit">Photo : Salomon</span>','<span class="credit">Photo : Salomon, via Tonton Outdoor</span>')):p.rep(a,b)
     for a,b in (('IMG_6033','x-dos'),('IMG_6232','x-portage'),('IMG_6177','x-acces'),('IMG_6081','x-ripstop')):bord(p,a,b)
     for a,b in (('330 g, soit près de 700 g gagnés par rapport à l’Osprey. Sur un mois, ça change tout.','Près de 700 g gagnés par rapport à l’Osprey. <strong>Sur un mois, ça change tout.</strong>'),
       ('roll-top, je pouvais ajuster le volume selon','roll-top, <strong>je pouvais ajuster le volume</strong> selon'),
@@ -80,7 +82,7 @@ def raidlight():
       cote(p,'raidlight-ultralight24-cut','Le Raidlight Ultralight 24–30 L','Pour courir en autonomie','Raidlight','Ultralight 24–30 L','<strong>Mon compromis entre la course et l’autonomie</strong> : la place d’un petit sac de rando, avec le portage d’un gilet de trail.',True),
       cote(p,'osprey-cut','Osprey Talon Velocity 30 L','Pour la randonnée','Osprey','Talon Velocity 30 L','Il est bien pensé, mais <strong>son dos rigide me blessait en courant</strong>.'),
       cote(p,'montane-cut','Montane Trailblazer 32 L','Pour le volume','Montane','Trailblazer 32 L','Le plus généreux sur le papier, mais <strong>trop étroit et d’apparence trop fragile</strong> à mon goût.'),
-      cote(p,'kiprun-cut','Kiprun 900 20+5 L','Pour les petits chargements','Kiprun','900 20+5 L','<strong>Trop petit pour mon autonomie</strong>, avec un portage peu convaincant.'),
+      cote(p,'kiprun-cut','Kiprun 900 20+5 L','Pour les petits chargements','Kiprun','900 20+5 L','<strong>Trop petit pour mon autonomie</strong>, avec un portage qui ne m’a pas convaincu.'),
      ],'is-haut is-4',ph,'      <p class="cotes-source">Visuels : Raidlight, '+lien('https://www.osprey.com/featured/shop-by-collections/talontm-velocity-30','Osprey')+', '+lien('https://us.montane.com/products/montane-trailblazer-r-32l-backpack','Montane')+' et '+lien('https://www.decathlon.fr/p/sac-trail-running-mixte-poche-a-eau-2l-incluse-kiprun-900-20-5l-kaki/343432/c311m8857657','Kiprun')+'.</p>\n')+'\n'+p.sec('pour-qui'))
     # la vue éclatée se charge à l'approche de la section (signature.js)
     return p

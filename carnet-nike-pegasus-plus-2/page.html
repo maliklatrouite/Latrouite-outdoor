@@ -8,20 +8,42 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="commun-site.css?v=1">
 
 <a class="skip" href="#article">Aller au test</a>
 
 <!-- ============ HEADER ============ -->
-<header class="site-header" id="site-header">
+<header class="site-header home-header" id="site-header">
   <div class="header-inner">
-    <a class="brand" href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc" target="_blank" rel="noopener noreferrer" aria-label="Carnet d’Endurance, accueil">
+    <a class="brand" href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc" target="_blank" rel="noopener noreferrer" aria-label="Carnet d’Endurance, page d’accueil">
       <img src="assets/logo-light.png" alt="Carnet d’Endurance" width="900" height="227">
     </a>
     <nav class="main-nav" aria-label="Navigation principale">
       <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc" target="_blank" rel="noopener noreferrer">Accueil</a>
-      <a class="is-active" href="#article" aria-current="page">Tests matos</a>
-      <a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Outils</a>
+      <div class="nav-dd">
+        <a class="is-active" href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#tous-les-tests" target="_blank" rel="noopener noreferrer">Tests</a>
+        <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="dd-tests" aria-label="Afficher les catégories de tests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-dd-menu" id="dd-tests"><div>
+          <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#chaussures" target="_blank" rel="noopener noreferrer"><span>Chaussures</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#vetements" target="_blank" rel="noopener noreferrer"><span>Vêtements</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#sacs" target="_blank" rel="noopener noreferrer"><span>Sacs à dos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#couchage" target="_blank" rel="noopener noreferrer"><span>Couchage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="dd-all" href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#tous-les-tests" target="_blank" rel="noopener noreferrer">Tous les tests <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div></div>
+      </div>
+      <div class="nav-dd">
+        <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#tous-les-outils" target="_blank" rel="noopener noreferrer">Outils</a>
+        <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="dd-outils" aria-label="Afficher les comparateurs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-dd-menu" id="dd-outils"><div>
+          <a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer"><span>Comparateur montres GPS</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://claude.ai/artifact/MqPcBHcgPjms3uB3qbPxK5" target="_blank" rel="noopener noreferrer"><span>Comparateur vestes de pluie</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://claude.ai/artifact/24QXUHgXfq3mcF7SWZhoq6" target="_blank" rel="noopener noreferrer"><span>Comparateur chaussures de route</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <p class="dd-soon">D’autres comparateurs bientôt disponibles</p>
+          <a class="dd-all" href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#tous-les-outils" target="_blank" rel="noopener noreferrer">Tous les outils <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div></div>
+      </div>
       <a href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Qui je suis</a>
+      <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#partenaires" target="_blank" rel="noopener noreferrer">Partenaires</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="header-tools">
@@ -31,12 +53,8 @@
       <a class="icon-btn social-btn" href="https://www.facebook.com/share/1Ji9u5Axjq/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Malik">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M22 12a10 10 0 1 0-11.6 9.9v-7H8V12h2.4V9.8c0-2.4 1.4-3.8 3.6-3.8 1.1 0 2.2.2 2.2.2v2.5H15c-1.2 0-1.6.7-1.6 1.5V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>
       </a>
-      <span class="tools-sep" aria-hidden="true"></span>
-      <button class="icon-btn" id="search-open" type="button" aria-label="Rechercher dans ce test">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-      </button>
       <button class="icon-btn menu-btn" id="menu-open" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span></span><span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
     </div>
   </div>
@@ -44,11 +62,13 @@
 </header>
 
 <div class="mobile-menu" id="mobile-menu" hidden>
-  <nav aria-label="Navigation mobile">
+  <nav class="mm-nav" aria-label="Menu mobile">
     <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc" target="_blank" rel="noopener noreferrer">Accueil</a>
-    <a href="#article">Tests matos</a>
-    <a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Outils</a>
+    <a class="is-active" href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#tous-les-tests" target="_blank" rel="noopener noreferrer">Tests</a>
+    <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#tous-les-outils" target="_blank" rel="noopener noreferrer">Outils</a>
+    <span class="mm-sub"><a href="https://claude.ai/artifact/YRUfSRryGqASpHaijqpgnq" target="_blank" rel="noopener noreferrer">Montres GPS ↗</a><a href="https://claude.ai/artifact/MqPcBHcgPjms3uB3qbPxK5" target="_blank" rel="noopener noreferrer">Vestes de pluie ↗</a><a href="https://claude.ai/artifact/24QXUHgXfq3mcF7SWZhoq6" target="_blank" rel="noopener noreferrer">Chaussures de route ↗</a></span>
     <a href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Qui je suis</a>
+    <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#partenaires" target="_blank" rel="noopener noreferrer">Partenaires</a>
     <a href="#contact">Contact</a>
   </nav>
 </div>
@@ -111,7 +131,7 @@
   <div class="wrap author-band author-solo">
     <div class="author-card">
       <button class="author-portrait zoomable" type="button" data-zoom="assets/malik-portrait-alpi.webp" data-caption="Sur la Roche Faurio (3 730 m), dans les Écrins, en 2025." aria-label="Agrandir : portrait de Malik.">
-        <img src="assets/malik-portrait-alpi-600.webp" srcset="assets/malik-portrait-alpi-600.webp 553w, assets/malik-portrait-alpi.webp 921w" sizes="(max-width: 900px) 92vw, 30vw" alt="Malik, souriant sous son casque et sa frontale." loading="lazy" width="553" height="1200" class="portrait-alpi">
+        <img src="assets/croquis-malik-600.webp" srcset="assets/croquis-malik-600.webp 600w, assets/croquis-malik.webp 900w" sizes="(max-width: 900px) 92vw, 30vw" alt="Malik, souriant sous son casque et sa frontale." loading="lazy" width="600" height="1303" class="portrait-alpi">
       </button>
       <div class="author-copy">
         <p class="eyebrow">Derrière ce carnet</p>
@@ -716,16 +736,31 @@
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="site-footer">
-  <p class="footer-word" aria-hidden="true">Carnet d’Endurance</p>
-  <div class="wrap footer-inner">
-    <a class="footer-brand" href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc" target="_blank" rel="noopener noreferrer"><img src="assets/logo-light.png" alt="Carnet d’Endurance" width="900" height="227" loading="lazy"></a>
-    <p>Carnet d’Endurance · Mes petites aventures et mes tests matos</p>
-    <div class="footer-links">
-      <a href="https://www.instagram.com/maliklatrouite/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      <a href="https://www.facebook.com/share/1Ji9u5Axjq/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a href="#haut">Haut de page ↑</a>
+<footer class="home-footer is-dark from-white">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc" target="_blank" rel="noopener noreferrer"><img src="assets/logo-light.png" alt="Carnet d’Endurance" width="900" height="227" loading="lazy"></a>
+      <p>Mes tests matos, mes entraînements et mes petites aventures, de la route jusqu’aux sommets.</p>
+      <a class="foot-cta" href="#contact">Me contacter <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </div>
+    <nav class="foot-col" aria-label="Explorer">
+      <p class="k">Explorer</p>
+      <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#tous-les-tests" target="_blank" rel="noopener noreferrer">Tests matos</a>
+      <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#tous-les-outils" target="_blank" rel="noopener noreferrer">Outils</a>
+      <a href="https://claude.ai/artifact/TLTTxnZbgi4rH3LPDKmu8C" target="_blank" rel="noopener noreferrer">Qui je suis</a>
+      <a href="https://claude.ai/artifact/7FgkmunCVq8oAHd5rV71Sc#partenaires" target="_blank" rel="noopener noreferrer">Partenaires</a>
+    </nav>
+    <nav class="foot-col foot-follow" aria-label="Suivre">
+      <p class="k">Suivre le terrain</p>
+      <a href="https://www.instagram.com/maliklatrouite/" target="_blank" rel="noopener noreferrer">Instagram <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="https://www.facebook.com/share/1Ji9u5Axjq/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      <a href="#contact">Contact <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>© 2027 Carnet d’Endurance · Contenu indépendant</p>
+    <p>Route · Trail · Randonnée · Fastpacking</p>
+    <a href="#haut">Haut de page ↑</a>
   </div>
 </footer>
 
@@ -744,23 +779,16 @@
   <button class="lb-nav lb-next icon-btn" type="button" id="lb-next" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 </dialog>
 
-<dialog class="search" id="search" aria-labelledby="search-title">
-  <div class="search-box">
-    <div class="search-top">
-      <h2 id="search-title">Rechercher dans ce test</h2>
-      <button class="icon-btn" type="button" data-close aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-    <label class="search-field" for="query"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr">Un sujet, une caractéristique…</span><input id="query" type="search" placeholder="Un sujet, une caractéristique… (poids, languette, Evo SL)" autocomplete="off"></label>
-    <div class="results" id="results" aria-live="polite"></div>
-  </div>
-</dialog>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="app.js?v=4"></script>
+<script src="nav.js"></script>
+<script src="barre.js?v=2"></script>
+<script src="loupe-test.js?v=1" data-self="https://claude.ai/artifact/NKQy8EwM3RvypZcoDbx3hD"></script>
+<script src="search.js?v=3"></script>
 <script>
 /* Fiche technique : la vue éclatée (eclate.js) n'est chargée qu'à l'approche de la section */
 (() => {
@@ -831,7 +859,7 @@
   const update = () => {
     wait = false;
     const d = dark.map((s) => s.getBoundingClientRect());
-    root.classList.toggle('head-on-dark', inside(d, 34, .5));
+    root.classList.toggle('head-on-dark', !document.querySelector('.site-header').classList.contains('is-lit') && inside(d, 34, .5));
     root.classList.toggle('on-dark', inside(d, innerHeight - 60, .5));
     if (!rail || !rail.offsetWidth) return;
     const box = rail.getBoundingClientRect(), touch = (r, part) => box.bottom > r.top + fondu * part && box.top < r.bottom - fondu * part;
@@ -842,7 +870,7 @@
   };
   const ask = () => { if (!wait) { wait = true; requestAnimationFrame(update); } };
   const size = () => { fondu = dark[0] ? parseFloat(getComputedStyle(dark[0], '::before').height) || 0 : 0; ask(); };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', size); addEventListener('load', size); size();
+  addEventListener('carnet:barre', update); addEventListener('scroll', ask, { passive: true }); addEventListener('resize', size); addEventListener('load', size); size();
 })();
 /* Contexte : chaque croquis se dessine une fois, de gauche à droite */
 (() => {

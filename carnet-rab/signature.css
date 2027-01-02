@@ -465,3 +465,9 @@ html.on-dark .toc-rail:not(.on-night) ol { border-color: rgba(150, 132, 110, .4)
 @media (max-width: 385px) { .planche .cx-pin i { font-size: .8rem; padding-left: 2.6rem; } .planche .cx-pin i::before { width: 1.9rem; } .planche .cx-pin.is-gauche i { padding: 0 2.6rem 0 0; } .planche .cx-pin.is-gauche.is-long i { padding: 0 3.8rem 0 0; } .planche .cx-pin.is-gauche.is-long i::before { width: 3.1rem; } }
 @media (min-width: 701px) and (max-width: 900px) { .hero-or .hero-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: .8rem; } .hero-or .hero-stats .stat:nth-of-type(5) { grid-column: auto; } .hero-or .hero-content { bottom: 190px; } .hero-or .hero-stats strong { font-size: 1.5rem; } }
 @media (max-width: 385px) { .feature-tag { flex-wrap: wrap; row-gap: .3rem; } .feature-tag .keyfig { font-size: 1.7rem; } }
+
+/* Vignettes des autres tests : coin d'album dessiné au crayon, photo intacte (même touche que l'accueil, validée le 2 janv. 2027) */
+.autres-liste { padding: 8px 0 0 8px; margin: -8px 0 0 -8px; }
+.at { position: relative; --coin: 62px; }
+.at .at-photo { border-top-left-radius: 3px; }
+.at::before { content: ""; position: absolute; z-index: 2; left: calc(var(--coin) * -.086); top: calc(var(--coin) * -.086); width: var(--coin); aspect-ratio: 1; pointer-events: none; background: url("assets/carnet-coin.webp") 0 0 / 100% 100% no-repeat; }

@@ -3,6 +3,20 @@ from refonte import *
 from pages import photo_de
 SAC='/mnt/project-files/eclate-raidlight/croquis/page/'
 def lien(u,t):return f'<a href="{u}" target="_blank" rel="noopener noreferrer">{t}</a>'
+def numeros(p):
+    """Pistes d'amélioration : les numéros se lisent de gauche à droite sur les photos (Malik, 02/01/2027)."""
+    import re
+    s=p.sec('ameliorations');ordre={'1':'1','4':'2','5':'3','3':'4','2':'5','6':'6'}
+    n=re.sub(r'(<button class="pin" type="button" data-s=")(\d)("[^>]*>)\d(</button>)',lambda m:m[1]+ordre[m[2]]+m[3]+ordre[m[2]]+m[4],s)
+    n=n.replace('--x:48%;--y:40%','--x:40%;--y:40%').replace('--x:48%;--y:80%','--x:56%;--y:80%')
+    def trier(motif,t):
+        l=re.findall(motif,t);assert len(l)>1
+        i=iter(sorted(l,key=lambda b:re.search(r'data-s="(\d)"',b)[1]))
+        return re.sub(motif,lambda m:next(i),t)
+    n=re.sub(r'<div class="annotated">.*?</div>\s*</div>',lambda m:trier(r'<button class="pin".*?</button>',m[0]) if m[0].count('class="pin"')>1 else m[0],n,flags=re.S)
+    n=re.sub(r'(<li data-s=")(\d)',lambda m:m[1]+ordre[m[2]],n)
+    n=trier(r'<li data-s=.*?</li>',n)
+    p.swap('ameliorations',n)
 def raidlight():
     p=P('raidlight')
     p.sub(r'\n\s*<p class="author-note">.*?</p>','')
@@ -45,6 +59,7 @@ def raidlight():
     </div>
   </section>
 ''')
+    numeros(p)
     for a,b in (('IMG_6033','x-dos'),('IMG_6232','x-portage'),('IMG_6177','x-acces'),('IMG_6081','x-ripstop')):bord(p,a,b)
     for a,b in (('330 g, soit près de 700 g gagnés par rapport à l’Osprey. Sur un mois, ça change tout.','Près de 700 g gagnés par rapport à l’Osprey. <strong>Sur un mois, ça change tout.</strong>'),
       ('roll-top, je pouvais ajuster le volume selon','roll-top, <strong>je pouvais ajuster le volume</strong> selon'),
@@ -62,7 +77,7 @@ def raidlight():
       ('je regarderais plutôt un sac de randonnée : le','<strong>je regarderais plutôt un sac de randonnée</strong> : le')):p.rep(a,b)
     ph=photo_de(p,'comparaison');p.rep(p.sec('comparaison'),'')
     p.rep(p.sec('pour-qui'),concurrence('Les essais','Avant de choisir le Raidlight, <strong>j’ai essayé trois autres sacs</strong>. Voici, en une phrase, ce qui les distingue.',[
-      cote(p,'raidlight-ultralight24-cut','Le Raidlight Ultralight 24–30 L','Pour courir en autonomie','Raidlight','Ultralight 24–30 L','<strong>Mon compromis entre la course et l’autonomie</strong> : la place d’un petit sac de rando, avec le portage d’un gilet.',True),
+      cote(p,'raidlight-ultralight24-cut','Le Raidlight Ultralight 24–30 L','Pour courir en autonomie','Raidlight','Ultralight 24–30 L','<strong>Mon compromis entre la course et l’autonomie</strong> : la place d’un petit sac de rando, avec le portage d’un gilet de trail.',True),
       cote(p,'osprey-cut','Osprey Talon Velocity 30 L','Pour la randonnée','Osprey','Talon Velocity 30 L','Il est bien pensé, mais <strong>son dos rigide me blessait en courant</strong>.'),
       cote(p,'montane-cut','Montane Trailblazer 32 L','Pour le volume','Montane','Trailblazer 32 L','Le plus généreux sur le papier, mais <strong>trop étroit et d’apparence trop fragile</strong> à mon goût.'),
       cote(p,'kiprun-cut','Kiprun 900 20+5 L','Pour les petits chargements','Kiprun','900 20+5 L','<strong>Trop petit pour mon autonomie</strong>, avec un portage peu convaincant.'),

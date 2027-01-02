@@ -1,0 +1,47 @@
+/* Qui je suis : touches de carnet (2 janv. 2027). Chargé en dernier.
+   Les photos de Malik restent de vraies photos : le carnet se met autour (quadrillage, coins d'album) ou dans les vides (croquis). */
+:root {
+  --quad: linear-gradient(rgba(120, 98, 70, .13) 1px, transparent 1px) 0 0 / 100% 120px, linear-gradient(90deg, rgba(120, 98, 70, .13) 1px, transparent 1px) 50% 0 / 120px 100%, linear-gradient(rgba(120, 98, 70, .065) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, rgba(120, 98, 70, .065) 1px, transparent 1px) 50% 0 / 24px 100%;
+  --quad-craie: linear-gradient(rgba(244, 226, 200, .06) 1px, transparent 1px) 0 0 / 100% 120px, linear-gradient(90deg, rgba(244, 226, 200, .06) 1px, transparent 1px) 50% 0 / 120px 100%, linear-gradient(rgba(244, 226, 200, .03) 1px, transparent 1px) 0 0 / 100% 24px, linear-gradient(90deg, rgba(244, 226, 200, .03) 1px, transparent 1px) 50% 0 / 24px 100%;
+}
+
+/* Papier quadrillé, toujours fondu en haut et en bas */
+#parcours::before, #nuance::before, .about-dedicace::before, #mes-tests::before, #independance::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: var(--quad); -webkit-mask-image: linear-gradient(transparent, #000 26%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 26%, #000 70%, transparent); }
+#independance::before { background: var(--quad-craie); -webkit-mask-image: linear-gradient(transparent 20%, #000 40%, #000 62%, transparent 82%); mask-image: linear-gradient(transparent 20%, #000 40%, #000 62%, transparent 82%); }
+#nuance::before { -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 60%, transparent 92%); mask-image: linear-gradient(transparent, #000 30%, #000 60%, transparent 92%); }
+.about-dedicace { position: relative; }
+#parcours > .wrap, #nuance > .wrap, .about-dedicace > .wrap, #mes-tests > .wrap, #independance > .wrap { position: relative; z-index: 1; }
+
+/* Coins d'album sur les photos souvenirs */
+#racines .context-photo, #parcours .m-item, .dedicace-photo { --coin: 108px; position: relative; }
+#racines .context-photo button, #parcours .m-item button, .dedicace-photo button { border-top-left-radius: 3px; }
+#racines .context-photo::before, #parcours .m-item::before, .dedicace-photo::before { content: ""; position: absolute; z-index: 2; left: calc(var(--coin) * -.086); top: calc(var(--coin) * -.086); width: var(--coin); aspect-ratio: 1; pointer-events: none; background: url("assets/carnet-coin.webp") 0 0 / 100% 100% no-repeat; }
+
+/* Croquis du bivouac, à côté du récit */
+.cq-haut { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: center; }
+.cq-dessin { margin: 0; }
+.cq-dessin img { display: block; width: 100%; height: auto; }
+.cq-bivouac { margin-right: clamp(-3.5rem, -3vw, 0rem); }
+
+/* Crête au crayon sous la citation */
+.cq-crete { margin: clamp(3rem, 6vw, 5rem) 0 clamp(-4rem, -4vw, -1.5rem); }
+
+/* Trait ocre tiré à la main */
+#independance .verdict-lead strong { padding-bottom: .22em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7.5C60 3.6 118 8.8 190 5.4S330 3.2 397 6.2M40 10.2C130 7.6 250 9.8 352 8.4' fill='none' stroke='%23e3a04a' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E") 0 100% / 100% .34em no-repeat; }
+
+/* Les dessins se tracent une fois, à l'arrivée */
+.cq-dessin.is-wait img { -webkit-mask: linear-gradient(100deg, #000 42%, transparent 58%) 100% 0 / 260% 100% no-repeat; mask: linear-gradient(100deg, #000 42%, transparent 58%) 100% 0 / 260% 100% no-repeat; transition: -webkit-mask-position 1.9s cubic-bezier(.45, .1, .3, 1), mask-position 1.9s cubic-bezier(.45, .1, .3, 1); }
+.cq-dessin.is-wait.is-in img { -webkit-mask-position: 0 0; mask-position: 0 0; }
+
+@media (max-width: 900px) {
+  .cq-haut { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .cq-bivouac { width: min(100%, 34rem); margin: 0 auto -1rem; }
+}
+@media (max-width: 560px) {
+  #racines .context-photo, #parcours .m-item, .dedicace-photo { --coin: 78px; }
+  .cq-crete { overflow: hidden; margin-inline: calc(var(--gutter, 20px) * -1); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+  #parcours .mosaic-strip .m-item:last-child button { aspect-ratio: 1; }
+  #parcours .mosaic-strip .m-item:last-child img { object-position: 50% 42%; }
+  .cq-crete img { width: 190%; max-width: none; margin-left: -45%; }
+}
+@media (prefers-reduced-motion: reduce) { .cq-dessin.is-wait img { -webkit-mask: none; mask: none; transition: none; } }

@@ -1816,3 +1816,9 @@ sup.star { font: 700 .55em/1 var(--sans); color: var(--glow); vertical-align: su
   .fiche ul { gap: .45rem 1.3rem; }
   .fiche li { font-size: 1rem; }
 }
+
+/* Vignettes des autres tests : coin d'album dessiné au crayon, photo intacte (même touche que l'accueil, validée le 2 janv. 2027) */
+.autres-liste { padding: 8px 0 0 8px; margin: -8px 0 0 -8px; }
+.at { position: relative; --coin: 62px; }
+.at .at-photo { border-top-left-radius: 3px; }
+.at::before { content: ""; position: absolute; z-index: 2; left: calc(var(--coin) * -.086); top: calc(var(--coin) * -.086); width: var(--coin); aspect-ratio: 1; pointer-events: none; background: url("assets/carnet-coin.webp") 0 0 / 100% 100% no-repeat; }

@@ -1,0 +1,108 @@
+/* En-tête et pied de page communs à toutes les pages (2 janv. 2027, demande de Malik).
+   Tirés de home.css, barre.css et fondus.css de l'accueil : une retouche se fait là-bas, puis ici. */
+.home-header .main-nav { padding: .3rem; gap: .1rem; border-radius: 99px; background: rgba(28, 24, 20, .04); border: 1px solid var(--line); }
+.home-header .main-nav a { padding: .5rem .95rem; border-radius: 99px; transition: background .3s var(--ease), color .3s var(--ease); }
+.home-header .main-nav a::after { display: none; }
+.home-header .main-nav a:hover { background: rgba(28, 24, 20, .06); }
+.home-header .main-nav a.is-active { background: #1c1814; color: #fff; }
+html.head-on-dark .home-header { color: #f4f1eb; --snow: #f4f1eb; --line: rgba(244, 241, 235, .16); --line-strong: rgba(244, 241, 235, .3); }
+html.head-on-dark .home-header::before { background: linear-gradient(to bottom, rgba(10, 8, 6, .5), rgba(10, 8, 6, 0)); }
+html.head-on-dark .home-header .brand img { filter: none; opacity: 1; }
+html.head-on-dark .home-header .main-nav { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+html.head-on-dark .home-header .main-nav a { color: rgba(244, 241, 235, .86); }
+html.head-on-dark .home-header .main-nav a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+html.head-on-dark .home-header .main-nav a.is-active { background: #f4f1eb; color: #1c1814; }
+html.head-on-dark .site-header.home-header .main-nav a.is-active, html.head-on-dark .site-header.home-header.is-scrolled .main-nav a.is-active { background: #f4f1eb; color: #1c1814; }
+html.head-on-dark .home-header .icon-btn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+html.head-on-dark .home-header .icon-btn:hover { background: rgba(255, 255, 255, .16); }
+.nav-dd { position: relative; display: flex; align-items: center; }
+.home-header .main-nav .nav-dd > a { padding-right: .35rem; }
+.nav-dd-btn { display: grid; place-items: center; width: 26px; height: 30px; margin-right: .2rem; padding: 0; border: 0; border-radius: 99px; background: none; color: inherit; cursor: pointer; opacity: .75; }
+.nav-dd-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.nav-dd-btn:hover, .nav-dd-btn:focus-visible { opacity: 1; background: rgba(28, 24, 20, .06); }
+html.head-on-dark .nav-dd-btn:hover, html.head-on-dark .nav-dd-btn:focus-visible { background: rgba(255, 255, 255, .1); }
+.nav-dd-menu { position: absolute; top: 100%; left: 50%; z-index: 5; width: 19rem; padding-top: .7rem;
+  visibility: hidden; opacity: 0; transform: translate(-50%, -6px); transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s; }
+.nav-dd-menu > div { display: grid; gap: .15rem; padding: .5rem; border-radius: 18px; background: rgba(20, 16, 12, .96); border: 1px solid rgba(244, 241, 235, .14); box-shadow: 0 18px 40px -12px rgba(10, 8, 6, .45); }
+.nav-dd.is-open .nav-dd-menu { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: 0s; }
+@media (hover: hover) {
+  .nav-dd:hover .nav-dd-menu { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-delay: 0s; }
+  .nav-dd:hover .nav-dd-btn svg { transform: rotate(180deg); }
+}
+.nav-dd.is-open .nav-dd-btn svg { transform: rotate(180deg); }
+.home-header .main-nav .nav-dd-menu a, html.head-on-dark .home-header .main-nav .nav-dd-menu a {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .1rem .8rem; padding: .7rem .85rem; border-radius: 12px;
+  color: #f4f1eb; background: none; font-weight: 700; white-space: nowrap; }
+.home-header .main-nav .nav-dd-menu a svg { grid-column: 2; grid-row: 1 / span 2; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; opacity: .55; }
+.home-header .main-nav .nav-dd-menu a:hover, .home-header .main-nav .nav-dd-menu a:focus-visible,
+html.head-on-dark .home-header .main-nav .nav-dd-menu a:hover { background: rgba(244, 241, 235, .1); color: #fff; }
+.home-header .main-nav .nav-dd-menu a:hover svg { opacity: 1; color: #e3a04a; }
+.nav-dd-menu .dd-soon { margin: .2rem .85rem .35rem; padding-top: .7rem; border-top: 1px solid rgba(244, 241, 235, .12); font: 400 .78rem/1.4 var(--sans); color: rgba(244, 241, 235, .6); white-space: normal; }
+.home-header .main-nav .nav-dd-menu a.dd-all { display: flex; justify-content: space-between; color: #e3a04a; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) { .nav-dd-menu, .nav-dd-btn svg { transition: none; } }
+.mobile-menu .mm-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; margin: -.1rem 0 .5rem; }
+.mobile-menu .mm-sub a { font: 600 1rem/1.4 var(--sans); text-transform: none; color: var(--mist, #6b6259); }
+.mobile-menu .mm-sub a:hover { color: var(--glow); }
+.home-header .main-nav .nav-dd-menu a > svg { grid-row: 1; }
+/* En-tête qui se colore (31 déc. 2026, validé par Malik ; idée : g4y4r.com) */
+
+/* Barre transparente sur les photos. Au survol, au toucher ou menu ouvert : un fond blanc descend, le texte passe en noir. */
+.bar-fill { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #fff; box-shadow: inset 0 -1px rgba(28, 24, 20, .11);
+  transform: scaleY(0); transform-origin: top; transition: transform .6s cubic-bezier(.22, .8, .2, 1); }
+.site-header.is-lit .bar-fill { transform: none; }
+.site-header.is-lit.is-scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.home-header .brand img, .home-header .main-nav, .home-header .main-nav a, .home-header .icon-btn { transition-duration: .45s; }
+html.head-on-dark .site-header.home-header.is-scrolled.on-photo { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.head-on-dark .site-header.home-header.is-scrolled.on-photo::before { opacity: 1; }
+@media (hover: hover) {
+  .home-header.is-lit .main-nav > a:hover, .home-header.is-lit .nav-dd > a:hover { background: none; color: #a85f17; }
+  .home-header.is-lit .main-nav > a.is-active:hover, .home-header.is-lit .nav-dd > a.is-active:hover { background: #a85f17; color: #fff; }
+  .home-header.is-lit .icon-btn:hover { background: #a85f17; border-color: #a85f17; color: #fff; }
+}
+/* La liste déroulante prolonge le fond blanc */
+.home-header .nav-dd-menu > div { background: #fff; border-color: rgba(28, 24, 20, .11); }
+.home-header .main-nav .nav-dd-menu a, html.head-on-dark .home-header .main-nav .nav-dd-menu a { color: #1c1814; }
+.home-header .main-nav .nav-dd-menu a:hover, .home-header .main-nav .nav-dd-menu a:focus-visible, html.head-on-dark .home-header .main-nav .nav-dd-menu a:hover { background: #f7f4ee; color: #a85f17; }
+.home-header .main-nav .nav-dd-menu a:hover svg { color: #a85f17; }
+.home-header .main-nav .nav-dd-menu a.dd-all { color: #a85f17; }
+.home-header .nav-dd-menu .dd-soon { color: #6b6259; border-color: rgba(28, 24, 20, .11); }
+@media (prefers-reduced-motion: reduce) { .bar-fill { transition: none; } }
+
+/* Ce que les feuilles des autres pages règlent autrement */
+.home-header .menu-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.home-header .icon-btn svg:not([fill]) { fill: none; stroke: currentColor; } .home-header .icon-btn svg .fill { fill: currentColor; stroke: none; }
+.home-header .main-nav .nav-dd > a.is-active { padding-right: .95rem; }
+html.head-on-dark .site-header.home-header .main-nav .nav-dd-menu a { color: #1c1814; }
+html.head-on-dark .site-header.home-header .main-nav .nav-dd-menu a:hover, .home-header .main-nav .nav-dd-menu a.dd-all, html.head-on-dark .site-header.home-header .main-nav .nav-dd-menu a.dd-all { color: #a85f17; }
+.home-header .main-nav .nav-dd-menu a[aria-current="page"] { background: #f7f4ee; color: #a85f17; }
+:root { --part-du-haut: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.987) 8%, rgba(0, 0, 0, 0.951) 15.5%, rgba(0, 0, 0, 0.896) 22.5%, rgba(0, 0, 0, 0.825) 29%, rgba(0, 0, 0, 0.741) 35.3%, rgba(0, 0, 0, 0.648) 41.2%, rgba(0, 0, 0, 0.55) 47.1%, rgba(0, 0, 0, 0.45) 52.9%, rgba(0, 0, 0, 0.352) 58.8%, rgba(0, 0, 0, 0.259) 64.7%, rgba(0, 0, 0, 0.175) 71%, rgba(0, 0, 0, 0.104) 77.5%, rgba(0, 0, 0, 0.049) 84.5%, rgba(0, 0, 0, 0.013) 91.9%, rgba(0, 0, 0, 0) 100%); }
+/* Pied de page */
+.home-footer .k { display: flex; align-items: center; gap: .85rem; margin: 0 0 .4rem; font: 700 .72rem/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mist); }
+.home-footer .k::before { content: ""; width: 2rem; height: 1px; background: currentColor; opacity: .8; flex: none; }
+.home-footer.is-dark { --snow: #f4f1eb; --mist: #b3aa9f; --line: rgba(244, 241, 235, .14); color: #f4f1eb; background: radial-gradient(50% 45% at 100% 62%, rgba(227, 160, 74, .07), transparent 100%), #110d0a; }
+.home-footer a { color: inherit; }
+.foot-top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 3rem; }
+.foot-brand img { width: 190px; height: auto; }
+.foot-brand p { max-width: 30ch; margin-top: 1.3rem; font: 400 1.05rem/1.5 var(--futura); color: var(--mist); }
+.foot-cta { display: inline-flex; align-items: center; gap: .45rem; margin-top: 1.5rem; color: #e3a04a !important; font-weight: 700; text-decoration: none; }
+.foot-cta svg { width: 15px; height: 15px; }
+.foot-cta:hover { text-decoration: underline; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; }
+.foot-col .k { margin-bottom: .4rem; color: var(--mist); }
+.foot-col a { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; color: rgba(244, 241, 235, .84); transition: color .3s; }
+.foot-col a svg { width: 14px; height: 14px; opacity: .6; }
+.foot-col a:hover { color: #fff; }
+.foot-brand img { filter: none; opacity: 1; }
+.foot-cta svg, .foot-col a svg { fill: none; stroke: currentColor; stroke-width: 2; }
+.foot-bottom { margin-top: clamp(3rem, 5vw, 4rem); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem 2rem; padding-block: 1.8rem calc(1.8rem + env(safe-area-inset-bottom, 0px)); font: 700 .66rem/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mist); }
+.foot-bottom a { text-decoration: none; }
+.foot-bottom a:hover { color: #fff; }
+.foot-bottom p { margin: 0; }
+.foot-credits { margin-top: 2.5rem; font-size: .72rem; line-height: 1.6; color: rgba(244, 241, 235, .5); }
+.foot-credits + .foot-bottom { margin-top: 1.5rem; }
+.home-footer.from-white { --pied: clamp(12rem, 38vh, 22rem); position: relative; padding-top: calc(var(--pied) + 1rem); }
+.home-footer.from-white::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--pied); pointer-events: none; background: linear-gradient(#fff 5%, #f1ebe1 75%);
+  -webkit-mask-image: var(--part-du-haut); mask-image: var(--part-du-haut); }
+.home-footer.from-white > * { position: relative; }
+@media (max-width: 900px) { .foot-top { grid-template-columns: 1fr 1fr; } .foot-brand { grid-column: 1 / -1; } .home-footer.from-white { --pied: 11rem; } }
+@media (max-width: 560px) { .foot-bottom { flex-direction: column; } }

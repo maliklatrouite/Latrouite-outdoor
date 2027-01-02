@@ -62,7 +62,7 @@
   const update = () => {
     wait = false;
     const d = dark.map((s) => s.getBoundingClientRect());
-    root.classList.toggle('head-on-dark', inside(d, 34, .5));
+    root.classList.toggle('head-on-dark', !document.querySelector('.site-header').classList.contains('is-lit') && inside(d, 34, .5));
     root.classList.toggle('on-dark', inside(d, innerHeight - 60, .5));
     if (!rail || !rail.offsetWidth) return;
     const box = rail.getBoundingClientRect(), touch = (r, part) => box.bottom > r.top + fondu * part && box.top < r.bottom - fondu * part;
@@ -73,7 +73,7 @@
   };
   const ask = () => { if (!wait) { wait = true; requestAnimationFrame(update); } };
   const size = () => { fondu = dark[0] ? parseFloat(getComputedStyle(dark[0], '::before').height) || 0 : 0; ask(); };
-  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', size); addEventListener('load', size); size();
+  addEventListener('carnet:barre', update); addEventListener('scroll', ask, { passive: true }); addEventListener('resize', size); addEventListener('load', size); size();
 })();
 /* Contexte : chaque croquis se dessine une fois, de gauche à droite */
 (() => {

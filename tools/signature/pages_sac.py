@@ -35,7 +35,7 @@ def raidlight():
         <p class="eyebrow">Positionnement</p>
         <h2>Sa place chez Raidlight</h2>
       </header>
-      <p class="pp-text">Voici les sacs de la marque, du plus petit au plus grand. Ce qui m’intéressait dans le 24–30 L, c’était d’<strong>emporter mon matériel de bivouac tout en gardant un portage proche du gilet de trail</strong>.</p>
+      <p class="pp-text">Voici trois sacs de la marque, du plus petit au plus grand. Ce qui m’intéressait dans le 24–30 L, c’était d’<strong>emporter mon matériel de bivouac tout en gardant un portage proche du gilet de trail</strong>.</p>
       <div class="gm-plan">
         <svg class="gm-line" viewBox="0 0 1000 210" preserveAspectRatio="none" aria-hidden="true"><path d="M0 214C70 212 120 210 170 206C280 196 370 160 470 134C590 102 690 62 800 20C880 -8 940 -20 1000 -28"/></svg>
       <ol class="gm is-3m" data-reveal>

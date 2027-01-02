@@ -3,7 +3,7 @@
 (() => {
   const ec = document.querySelector('.ec');
   if (!ec) return;
-  const load = () => { const s = document.createElement('script'); s.src = 'eclate.js?v=4'; s.onerror = () => ec.classList.add('is-still'); document.body.append(s); };
+  const load = () => { const s = document.createElement('script'); s.src = 'eclate.js?v=5'; s.onerror = () => ec.classList.add('is-still'); document.body.append(s); };
   if (!('IntersectionObserver' in window)) return load();
   const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '1800px 0px' });
   io.observe(ec);

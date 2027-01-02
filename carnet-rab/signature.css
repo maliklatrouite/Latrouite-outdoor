@@ -478,3 +478,19 @@ html.on-dark .toc-rail:not(.on-night) ol { border-color: rgba(150, 132, 110, .4)
 /* Vidéo Instagram centrée dans sa colonne */
 .author-band .reel { justify-items: center; }
 .author-band .reel > .reel-frame { margin-inline: auto; }
+
+/* Caractéristiques animées au fil du défilement (janv. 2027) : vues au crayon, la pièce dont on parle prend ses couleurs (eclate.js) */
+.ec-trace { fill: none; stroke: #a85f17; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: opacity .25s; }
+.is-still .ec-trace { display: none; }
+.is-ec .ec-pin { transition: opacity .35s var(--ease); }
+.ec-group > p.ec-more { margin-top: .9rem; font: 400 1rem/1.6 var(--sans); }
+.ec-group .dd-aside { font: 400 .88rem/1.5 var(--sans); }
+.ec-pin.tag.up span, .ec-pin.tag.down span { margin-left: 0; padding: .3rem .55rem; }
+.ec-pin.tag.up span::before, .ec-pin.tag.down span::before { width: 1px; left: 50%; }
+.specs.is-ec > .wrap { padding-top: clamp(3rem, 6vw, 5rem); }
+.ec-trace.is-halo { stroke: #fdfcf8; stroke-width: 7; }
+/* l'image s'efface avant d'atteindre la colonne de texte */
+@media (min-width: 901px) { .is-ec .ec-stage canvas { --lim: calc(max(0px, (100vw - 1200px) / 2) + var(--ec-left)); -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 90%, transparent), linear-gradient(90deg, transparent calc(var(--lim) + 26.5rem), #000 calc(var(--lim) + 33rem)); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 7%, #000 90%, transparent), linear-gradient(90deg, transparent calc(var(--lim) + 26.5rem), #000 calc(var(--lim) + 33rem)); mask-composite: intersect; } }
+.ec-pin.down.court span { top: 2.3rem; } .ec-pin.down.court span::before { height: .8rem; }
+.ec-group > h3 + .sheet-details > div { grid-template-columns: 7.4rem minmax(0, 1fr); }
+@media (max-width: 900px) { .ec-pin.down.court span { top: 1.7rem; } .ec-pin.down.court span::before { height: .45rem; } }

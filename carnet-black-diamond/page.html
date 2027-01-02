@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="signature.css?v=2">
+<link rel="stylesheet" href="signature.css?v=anim1">
 <link rel="stylesheet" href="commun-site.css?v=1">
 
 <a class="skip" href="#article">Aller au test</a>
@@ -264,29 +264,27 @@
   </section>
 
   <!-- CARACTERISTIQUES -->
-  <section class="chapter specs is-planche" id="caracteristiques" data-title="Les caractéristiques" data-scene="stone">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow">Fiche technique</p>
-        <h2>Les caractéristiques</h2>
-      </header>
-
-      <div class="sheet">
-        <figure class="planche cx-draw" style="--part:62%"><button class="cx-zoom zoomable" type="button" data-zoom="assets/bd-global.webp" data-caption="Vue globale du sac." aria-label="Voir la photo : Vue globale du sac."><img src="assets/x-planche.webp" srcset="assets/x-planche-640.webp 640w, assets/x-planche.webp 1000w" sizes="(max-width: 900px) 92vw, 46vw" alt="Croquis annoté du Black Diamond Speed Zip 33, crampons et piolet fixés." width="1000" height="1279" loading="lazy" decoding="async"></button><span class="cx-pin" style="left:calc(50% + var(--part) * 0.06);top:9%" aria-hidden="true"><i>Porte-casque</i></span><span class="cx-pin" style="left:calc(50% + var(--part) * 0.26);top:46%" aria-hidden="true"><i>Piolet</i></span><span class="cx-pin is-gauche is-long" style="left:calc(50% + var(--part) * -0.03);top:52%" aria-hidden="true"><i>Crampons</i></span><span class="cx-pin is-gauche" style="left:calc(50% + var(--part) * -0.26);top:72%" aria-hidden="true"><i>Sangles</i></span><figcaption class="cx-legende">Vue globale du sac.</figcaption></figure>
-
-        <div class="sheet-body">
-          <dl class="sheet-details">
-            <div><dt>Poids</dt><dd><strong>990 g</strong> à vide (taille M)</dd></div>
-            <div><dt>Volume</dt><dd>33 L, non modulable</dd></div>
-            <div><dt>Ouverture</dt><dd><strong>Grand zip</strong> d’une épaule à l’autre, par le sommet</dd></div>
-            <div><dt>Portage matos</dt><dd>Emplacement crampons extérieur, système de fixation piolet, porte-casque sur le dessus</dd></div>
-            <div><dt>Compression</dt><dd>Sangles latérales</dd></div>
-            <div><dt>Poches</dt><dd>Poches zippées bien placées pour l’organisation</dd></div>
-          </dl>
+  <section class="chapter specs is-ec" id="caracteristiques" data-title="Les caractéristiques" data-scene="stone">
+      <div class="ec">
+        <header class="sec-head">
+          <p class="eyebrow">Fiche technique</p>
+          <h2>Les caractéristiques</h2>
+        </header>
+        <div class="ec-stage" role="img" aria-label="Le Black Diamond Speed Zip 33 dessiné au crayon ; chaque partie dont parle le texte prend ses couleurs.">
+          <img class="ec-poster" src="assets/x-planche.webp" alt="" width="1000" height="1279" loading="lazy" decoding="async">
+          <canvas aria-hidden="true"></canvas>
+          <svg class="ec-draft" aria-hidden="true"><path class="ec-trace is-halo" pathLength="1"/><path class="ec-trace" pathLength="1"/></svg>
+          <div aria-hidden="true"><div class="ec-pin up" data-at="1" data-x="0.6" data-y="0.125"><span>Grand zip</span></div><div class="ec-pin tag left" data-at="2" data-x="0.36" data-y="0.2"><span>Porte-casque</span></div><div class="ec-pin tag left" data-at="2" data-x="0.44" data-y="0.66"><span>Crampons</span></div><div class="ec-pin tag" data-at="2" data-x="0.685" data-y="0.62"><span>Piolet</span></div><div class="ec-pin tag" data-at="3" data-x="0.75" data-y="0.41"><span>Sangle latérale</span></div></div>
+        </div>
+        <div class="ec-list">
+          <div class="ec-group on"><dl class="sheet-details"><div><dt>Poids</dt><dd><strong>990 g</strong> à vide (taille M)</dd></div><div><dt>Volume</dt><dd>33 L, non modulable</dd></div></dl></div>
+          <div class="ec-group"><h3>L’ouverture</h3><p>Un <strong>grand zip</strong> court d’une épaule à l’autre, en passant par le sommet.</p><p class="ec-note">D’après un visuel SportOkay.</p></div>
+          <div class="ec-group"><h3>Le portage du matos</h3><p>Les crampons ont leur emplacement à l’extérieur, le piolet son <strong>système de fixation</strong>, et le casque se range sous le porte-casque, sur le dessus.</p></div>
+          <div class="ec-group"><h3>La compression</h3><p>Des <strong>sangles latérales</strong> resserrent le sac sur son chargement.</p></div>
+          <div class="ec-group"><h3>Les poches</h3><p>Les poches zippées sont <strong>bien placées pour l’organisation</strong>.</p></div>
         </div>
       </div>
-
-    </div>
+      <script type="application/json" id="ec-vues">{"vues":{"bd-sac":{"w":1300,"h":1733,"n":4},"bd-zip":{"w":616,"h":1300,"n":2}},"etapes":[{"v":"bd-sac","z":[],"c":[0.45,0.51,0.72,0.92]},{"v":"bd-zip","z":[0],"c":[0.5,0.5,1,1],"trait":[[[0.775,0.07],[0.7,0.09],[0.6,0.125],[0.5,0.165],[0.44,0.21],[0.4,0.26],[0.385,0.33],[0.38,0.44]]],"t":[0.5,0.45,1,1.16]},{"v":"bd-sac","z":[1],"c":[0.47,0.45,0.66,0.76]},{"v":"bd-sac","z":[2],"c":[0.5,0.53,0.9,0.74]},{"v":"bd-sac","z":[3],"c":[0.45,0.51,0.72,0.92]}]}</script>
   </section>
 
 
@@ -693,4 +691,4 @@
 <script src="barre.js?v=2"></script>
 <script src="loupe-test.js?v=1" data-self="https://claude.ai/artifact/1W7126w7efWii3mc8355vZ"></script>
 <script src="search.js?v=3"></script>
-<script src="signature.js?v=5"></script>
+<script src="signature.js?v=anim1"></script>

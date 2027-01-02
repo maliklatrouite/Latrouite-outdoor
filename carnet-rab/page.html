@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=39">
-<link rel="stylesheet" href="signature.css?v=3">
+<link rel="stylesheet" href="signature.css?v=anim1">
 <link rel="stylesheet" href="commun-site.css?v=1">
 
 <a class="skip" href="#article">Aller au test</a>
@@ -283,31 +283,29 @@
   </section>
 
   <!-- CARACTERISTIQUES -->
-  <section class="chapter specs is-planche" id="caracteristiques" data-title="Les caractéristiques" data-scene="stone">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow">Fiche technique</p>
-        <h2>Les caractéristiques</h2>
-      </header>
-
-      <div class="sheet">
-        <figure class="planche cx-draw" style="--part:54%"><button class="cx-zoom zoomable" type="button" data-zoom="assets/r-salon.webp" data-caption="Le matelas gonflé, en version Regular (forme mummy)." aria-label="Voir la photo : Le matelas gonflé, en version Regular (forme mummy)."><img src="assets/x-planche.webp" srcset="assets/x-planche-640.webp 640w, assets/x-planche.webp 900w" sizes="(max-width: 900px) 92vw, 46vw" alt="Croquis annoté du Rab Ultrasphere 5 gonflé, vu du dessus." width="900" height="1704" loading="lazy" decoding="async"></button><span class="cx-pin is-long" style="left:calc(50% + var(--part) * 0.05);top:30%" aria-hidden="true"><i>Chambres décalées</i></span><span class="cx-pin is-gauche" style="left:calc(50% + var(--part) * -0.22);top:62%" aria-hidden="true"><i>Tissu 20D</i></span><span class="cx-pin" style="left:calc(50% + var(--part) * 0.22);top:88%" aria-hidden="true"><i>51 cm de large</i></span><figcaption class="cx-legende">Le matelas gonflé, en version Regular (forme mummy).</figcaption></figure>
-
-        <div class="sheet-body">
-          <dl class="sheet-details">
-            <div><dt>Poids</dt><dd><strong>345 g</strong> le matelas seul, environ 420 g avec housse, pump sack et kit</dd></div>
-            <div><dt>Épaisseur</dt><dd>8 cm, généreux pour un ultralight</dd></div>
-            <div><dt>R-value</dt><dd><strong>5,5</strong>. C’est la mesure de l’isolation : plus le chiffre est élevé, mieux le matelas coupe du froid du sol</dd></div>
-            <div><dt>Isolation</dt><dd>Double couche de film réfléchissant <strong>TILT</strong> et chambres d’air décalées qui piègent la chaleur</dd></div>
-            <div><dt>Tissu</dt><dd>20D polyester recyclé, sans PFAS</dd></div>
-            <div><dt>Valve</dt><dd>Deux étages : un cran pour gonfler avec clapet anti-retour, un second pour dégonfler d’un coup</dd></div>
-            <div><dt>Versions</dt><dd>Regular (forme mummy, celle que j’ai testée), Regular Wide, Long Wide</dd></div>
-            <div><dt>Largeur</dt><dd>51 cm en Regular, comme la plupart des matelas de ce format</dd></div>
-            <div><dt>Prix</dt><dd>200 € en Regular, 220 € en Wide et Long Wide</dd></div>
-          </dl>
+  <section class="chapter specs is-ec" id="caracteristiques" data-title="Les caractéristiques" data-scene="stone">
+      <div class="ec">
+        <header class="sec-head">
+          <p class="eyebrow">Fiche technique</p>
+          <h2>Les caractéristiques</h2>
+        </header>
+        <div class="ec-stage" role="img" aria-label="Le Rab Ultrasphere 5 dessiné au crayon ; chaque partie dont parle le texte prend ses couleurs.">
+          <img class="ec-poster" src="assets/x-planche.webp" alt="" width="900" height="1704" loading="lazy" decoding="async">
+          <canvas aria-hidden="true"></canvas>
+          <svg class="ec-draft" aria-hidden="true"><path class="ec-trace is-halo" pathLength="1"/><path class="ec-trace" pathLength="1"/></svg>
+          <div aria-hidden="true"><div class="ec-pin up" data-at="1" data-x="0.045" data-y="0.18"><span>8 cm</span></div><div class="ec-pin tag up" data-at="2" data-x="0.45" data-y="0.2"><span>Chambres décalées</span></div><div class="ec-pin tag down" data-at="2" data-x="0.5" data-y="0.5"><span>Films réfléchissants</span></div><div class="ec-pin down court" data-at="5" data-x="0.478" data-y="0.968"><span>51 cm</span></div></div>
+        </div>
+        <div class="ec-list">
+          <div class="ec-group on"><dl class="sheet-details"><div><dt>Poids</dt><dd><strong>345 g</strong> le matelas seul, environ 420 g avec housse, pump sack et kit</dd></div><div><dt>Prix</dt><dd>200 € en Regular, 220 € en Wide et Long Wide</dd></div></dl></div>
+          <div class="ec-group"><h3>L’épaisseur</h3><p><strong>8 cm</strong>, généreux pour un ultralight.</p><p class="ec-note">Coupe dessinée à titre indicatif.</p></div>
+          <div class="ec-group"><h3>L’isolation</h3><p>Une double couche de film réfléchissant <strong>TILT</strong> et des chambres d’air décalées piègent la chaleur.</p><p class="ec-more">La R-value est de <strong>5,5</strong>. C’est la mesure de l’isolation : plus le chiffre est élevé, mieux le matelas coupe du froid du sol.</p><p class="ec-note">Coupe dessinée à titre indicatif.</p></div>
+          <div class="ec-group"><h3>Le tissu</h3><p>C’est du polyester 20D <strong>recyclé</strong>, sans PFAS.</p></div>
+          <div class="ec-group"><h3>La valve</h3><p>Elle a <strong>deux étages</strong> : un cran pour gonfler avec clapet anti-retour, un second pour dégonfler d’un coup.</p></div>
+          <div class="ec-group"><h3>Les versions</h3><p>Regular (forme mummy, celle que j’ai testée), Regular Wide et Long Wide.</p><p class="ec-more">La largeur est de <strong>51 cm</strong> en Regular, comme la plupart des matelas de ce format.</p></div>
         </div>
       </div>
-
+      <script type="application/json" id="ec-vues">{"vues":{"u-matelas":{"w":1000,"h":1893,"n":2},"u-coupe":{"w":1600,"h":760,"n":2,"socle":0.71},"u-valve":{"w":1300,"h":975,"n":2}},"etapes":[{"v":"u-matelas","z":[],"c":[0.5,0.5,1,1]},{"v":"u-coupe","z":[],"c":[0.5,0.45,1.02,0.6],"trait":[[[0.045,0.18],[0.045,0.44],[0.045,0.71]],[[0.035,0.18],[0.055,0.18]],[[0.035,0.71],[0.055,0.71]]],"gonfle":1},{"v":"u-coupe","z":[0],"c":[0.5,0.45,0.8,0.7],"gonfle":1},{"v":"u-matelas","z":[0],"c":[0.5,0.47,1,0.4]},{"v":"u-valve","z":[0],"c":[0.5,0.47,0.9,0.8]},{"v":"u-matelas","z":[1],"c":[0.5,0.5,1,1],"trait":[[[0.257,0.968],[0.478,0.968],[0.698,0.968]],[[0.257,0.958],[0.257,0.978]],[[0.698,0.958],[0.698,0.978]]],"t":[0.5,0.53,1,1.12]}]}</script>
+      <div class="wrap">
       <div class="impressions-grid">
         <div class="impressions-copy">
           <h3 class="sub-head">Dans la boîte</h3>
@@ -320,7 +318,7 @@
         </div>
         <figure class="photo-card impressions-photo" data-reveal><button class="zoomable" type="button" data-zoom="assets/r-boite.webp" data-caption="Sortie de boîte : matelas, pump sack, housse et kit de réparation." aria-label="Agrandir : Sortie de boîte : matelas, pump sack, housse et kit de réparation."><img src="assets/r-boite.webp" alt="Sortie de boîte : matelas, pump sack, housse et kit de réparation." width="1536" height="2048" loading="lazy" srcset="assets/r-boite-600.webp 600w, assets/r-boite-1200.webp 1200w, assets/r-boite.webp 1536w" sizes="(max-width: 900px) 92vw, 38vw" decoding="async"></button><figcaption>Sortie de boîte : matelas, pump sack, housse et kit de réparation.</figcaption></figure>
       </div>
-    </div>
+      </div>
   </section>
 
 
@@ -775,4 +773,4 @@
 <script src="barre.js?v=2"></script>
 <script src="loupe-test.js?v=1" data-self="https://claude.ai/artifact/Kzd6hNbSfXC8TkjN4qk89d"></script>
 <script src="search.js?v=3"></script>
-<script src="signature.js?v=5"></script>
+<script src="signature.js?v=anim1"></script>

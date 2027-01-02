@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="signature.css?v=2">
+<link rel="stylesheet" href="signature.css?v=anim1">
 <link rel="stylesheet" href="commun-site.css?v=1">
 </head>
 <body>
@@ -261,29 +261,28 @@
   </section>
 
   <!-- CARACTERISTIQUES -->
-  <section class="chapter specs is-planche" id="caracteristiques" data-title="Les caractéristiques" data-scene="stone">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow">Fiche technique</p>
-        <h2>Les caractéristiques</h2>
-      </header>
-
-      <div class="sheet">
-        <figure class="planche cx-draw" style="--part:72%"><button class="cx-zoom zoomable" type="button" data-zoom="assets/m-cordon.webp" data-caption="Le cordon de serrage à la base." aria-label="Voir la photo : Le cordon de serrage à la base."><img src="assets/x-planche.webp" srcset="assets/x-planche-640.webp 640w, assets/x-planche.webp 1000w" sizes="(max-width: 900px) 92vw, 46vw" alt="Croquis annoté de la Rab Mythic Alpine Light, le cordon de serrage en main." width="1000" height="1334" loading="lazy" decoding="async"></button><span class="cx-pin" style="left:calc(50% + var(--part) * 0.07);top:22%" aria-hidden="true"><i>Capuche ajustée</i></span><span class="cx-pin is-gauche is-long" style="left:calc(50% + var(--part) * -0.03);top:46%" aria-hidden="true"><i>Petits caissons</i></span><span class="cx-pin is-long" style="left:calc(50% + var(--part) * 0.06);top:76%" aria-hidden="true"><i>Cordon à l’ourlet</i></span><figcaption class="cx-legende">Le cordon de serrage à la base.</figcaption></figure>
-
-        <div class="sheet-body">
-          <dl class="sheet-details">
-            <div><dt>Poids</dt><dd><strong>252 g</strong> en taille M, une plume</dd></div>
-            <div><dt>Garnissage</dt><dd><strong>Duvet d’oie 900 cuin</strong> avec traitement hydrophobe (le cuin mesure le pouvoir gonflant : plus il est élevé, plus le duvet emprisonne d’air pour son poids), complété d’isolant synthétique PrimaLoft® Gold sur les flancs, les épaules, les poignets et la base de la capuche, là où le duvet craindrait l’humidité, j’imagine</dd></div>
-            <div><dt>Tissu extérieur</dt><dd><strong>Pertex® Quantum 10D</strong>, coupe-vent, ripstop pour la durabilité, déperlant sans PFAS</dd></div>
-            <div><dt>Coupe</dt><dd>Étroite (slim), pour le gain de poids, je suppose</dd></div>
-            <div><dt>Détails</dt><dd>2 poches mains zippées, capuche ajustée, cordon de serrage à l’ourlet, sac de rangement fourni</dd></div>
-            <div><dt>Prix</dt><dd>300 €</dd></div>
-          </dl>
-          <p class="aside-line">(Ouais, je me la pète avec des termes techniques que je ne maîtrise pas.)</p>
+  <section class="chapter specs is-ec" id="caracteristiques" data-title="Les caractéristiques" data-scene="stone">
+      <div class="ec">
+        <header class="sec-head">
+          <p class="eyebrow">Fiche technique</p>
+          <h2>Les caractéristiques</h2>
+        </header>
+        <div class="ec-stage" role="img" aria-label="La Rab Mythic Alpine Light dessinée au crayon ; chaque partie dont parle le texte prend ses couleurs.">
+          <img class="ec-poster" src="assets/x-planche.webp" alt="" width="1000" height="1334" loading="lazy" decoding="async">
+          <canvas aria-hidden="true"></canvas>
+          <svg class="ec-draft" aria-hidden="true"><path class="ec-trace is-halo" pathLength="1"/><path class="ec-trace" pathLength="1"/></svg>
+          <div aria-hidden="true"><div class="ec-pin tag left" data-at="2" data-x="0.28" data-y="0.3"><span>Épaule</span></div><div class="ec-pin tag" data-at="2" data-x="0.57" data-y="0.21"><span>Base de la capuche</span></div><div class="ec-pin tag left" data-at="2" data-x="0.33" data-y="0.66"><span>Poignet</span></div><div class="ec-pin tag down" data-at="5" data-x="0.61" data-y="0.755"><span>Cordon de serrage</span></div></div>
+        </div>
+        <div class="ec-list">
+          <div class="ec-group on"><dl class="sheet-details"><div><dt>Poids</dt><dd><strong>252 g</strong> en taille M, une plume</dd></div><div><dt>Prix</dt><dd>300 €</dd></div></dl></div>
+          <div class="ec-group"><h3>Le garnissage</h3><p><strong>Duvet d’oie 900 cuin</strong> avec traitement hydrophobe.</p><p class="ec-more">Le cuin mesure le pouvoir gonflant : plus il est élevé, plus le duvet emprisonne d’air pour son poids.</p></div>
+          <div class="ec-group"><h3>Le renfort synthétique</h3><p>De l’isolant <strong>PrimaLoft® Gold</strong> complète le duvet sur les flancs, les épaules, les poignets et la base de la capuche, là où le duvet craindrait l’humidité, j’imagine.</p><p class="ec-note">Zones placées à titre indicatif.</p></div>
+          <div class="ec-group"><h3>Le tissu extérieur</h3><p><strong>Pertex® Quantum 10D</strong>, coupe-vent, ripstop pour la durabilité, et déperlant sans PFAS.</p></div>
+          <div class="ec-group"><h3>La capuche</h3><p>Elle est <strong>ajustée</strong>.</p></div>
+          <div class="ec-group"><h3>La coupe et les détails</h3><p>Étroite (slim), pour le gain de poids, je suppose. La veste a deux poches mains zippées, un <strong>cordon de serrage à l’ourlet</strong> et un sac de rangement fourni.</p><p class="ec-note">(Ouais, je me la pète avec des termes techniques que je ne maîtrise pas.)</p></div>
         </div>
       </div>
-    </div>
+      <script type="application/json" id="ec-vues">{"vues":{"m-veste":{"w":1170,"h":1560,"n":4},"m-caissons":{"w":1100,"h":1467,"n":3},"m-capuche":{"w":1200,"h":1505,"n":2}},"etapes":[{"v":"m-veste","z":[],"c":[0.465,0.5,0.82,0.75]},{"v":"m-caissons","z":[0],"c":[0.5,0.5,1,0.98]},{"v":"m-veste","z":[0],"c":[0.52,0.48,0.82,0.72]},{"v":"m-caissons","z":[0],"c":[0.5,0.34,0.62,0.4]},{"v":"m-capuche","z":[0],"c":[0.5,0.42,0.95,0.8]},{"v":"m-veste","z":[3],"c":[0.52,0.5,0.82,0.75]}]}</script>
   </section>
 
 
@@ -615,6 +614,6 @@
 <script src="barre.js?v=2"></script>
 <script src="loupe-test.js?v=1" data-self="https://claude.ai/artifact/Skb4KKVmRAotrmjSg9RVgH"></script>
 <script src="search.js?v=3"></script>
-<script src="signature.js?v=5"></script>
+<script src="signature.js?v=anim1"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Jost:wght@300;400;500;600&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css?v=2">
-<link rel="stylesheet" href="signature.css?v=3">
+<link rel="stylesheet" href="signature.css?v=anim1">
 <link rel="stylesheet" href="commun-site.css?v=1">
 
 <a class="skip" href="#article">Aller au test</a>
@@ -279,30 +279,28 @@
 
 
   <!-- CARACTERISTIQUES -->
-  <section class="chapter specs is-planche" id="caracteristiques" data-title="Les caractéristiques" data-scene="stone">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="eyebrow">Fiche technique</p>
-        <h2>Les caractéristiques</h2>
-      </header>
-
-      <div class="sheet">
-        <figure class="planche cx-draw" style="--part:80%"><button class="cx-zoom zoomable" type="button" data-zoom="assets/f-capuche-profil.webp" data-caption="Visiblement, j’avais un truc à montrer." aria-label="Voir la photo : Visiblement, j’avais un truc à montrer."><img src="assets/x-planche.webp" srcset="assets/x-planche-640.webp 640w, assets/x-planche.webp 1100w" sizes="(max-width: 900px) 92vw, 46vw" alt="Croquis annoté du Rab Force Hoody, porté de profil face aux crêtes des Cévennes." width="1100" height="1416" loading="lazy" decoding="async"></button><span class="cx-pin" style="left:calc(50% + var(--part) * 0.00);top:16%" aria-hidden="true"><i>Capuche ajustée</i></span><span class="cx-pin is-gauche" style="left:calc(50% + var(--part) * -0.14);top:34%" aria-hidden="true"><i>Col montant</i></span><span class="cx-pin is-long" style="left:calc(50% + var(--part) * -0.03);top:37%" aria-hidden="true"><i>Coutures tombantes</i></span><figcaption class="cx-legende">Visiblement, j’avais un truc à montrer.</figcaption></figure>
-
-        <div class="sheet-body">
-          <dl class="sheet-details">
-            <div><dt>Poids</dt><dd><strong>187 g</strong> en taille M, pesé chez moi : ça correspond</dd></div>
-            <div><dt>Tissu</dt><dd><strong>Dryflo™ Solar Double Jersey</strong>, une maille double de 125 g/m², 100 % polyester recyclé, sans PFAS</dd></div>
-            <div><dt>Protection solaire</dt><dd><strong>UPF 40+</strong> certifié</dd></div>
-            <div><dt>Traitement</dt><dd>Anti-odeur</dd></div>
-            <div><dt>Coupe</dt><dd>Standard, ni slim ni ample</dd></div>
-            <div><dt>Détails</dt><dd>Capuche ajustée, col montant, coutures d’épaules tombantes (confort sous les bretelles du sac), passe-pouces</dd></div>
-            <div><dt>Prix</dt><dd>65 €</dd></div>
-            <div><dt>Usages annoncés</dt><dd>Escalade, randonnée, alpinisme, rando de plusieurs jours</dd></div>
-          </dl>
+  <section class="chapter specs is-ec" id="caracteristiques" data-title="Les caractéristiques" data-scene="stone">
+      <div class="ec">
+        <header class="sec-head">
+          <p class="eyebrow">Fiche technique</p>
+          <h2>Les caractéristiques</h2>
+        </header>
+        <div class="ec-stage" role="img" aria-label="Le Rab Force Hoody dessiné au crayon ; chaque partie dont parle le texte prend ses couleurs.">
+          <img class="ec-poster" src="assets/x-planche.webp" alt="" width="1100" height="1416" loading="lazy" decoding="async">
+          <canvas aria-hidden="true"></canvas>
+          <svg class="ec-draft" aria-hidden="true"><path class="ec-trace is-halo" pathLength="1"/><path class="ec-trace" pathLength="1"/></svg>
+          <div aria-hidden="true"><div class="ec-pin tag" data-at="2" data-x="0.56" data-y="0.2"><span>Capuche ajustée</span></div><div class="ec-pin tag" data-at="2" data-x="0.46" data-y="0.34"><span>Col montant</span></div><div class="ec-pin tag left" data-at="3" data-x="0.5" data-y="0.44"><span>Couture tombante</span></div><div class="ec-pin tag up" data-at="4" data-x="0.69" data-y="0.4"><span>Passe-pouces</span></div></div>
+        </div>
+        <div class="ec-list">
+          <div class="ec-group on"><dl class="sheet-details"><div><dt>Poids</dt><dd><strong>187 g</strong> en taille M, pesé chez moi : ça correspond</dd></div><div><dt>Prix</dt><dd>65 €</dd></div></dl></div>
+          <div class="ec-group"><h3>Le tissu</h3><p><strong>Dryflo™ Solar Double Jersey</strong> : une maille double de 125 g/m², en polyester 100 % recyclé, sans PFAS et avec un traitement anti-odeur.</p></div>
+          <div class="ec-group"><h3>La protection solaire</h3><p>Elle est certifiée <strong>UPF 40+</strong>. La capuche ajustée et le col montant couvrent la tête et le cou.</p></div>
+          <div class="ec-group"><h3>La coupe</h3><p>Elle est standard, ni slim ni ample. Les <strong>coutures d’épaules tombantes</strong> apportent du confort sous les bretelles du sac.</p></div>
+          <div class="ec-group"><h3>Les poignets</h3><p>Les manches ont des <strong>passe-pouces</strong>.</p></div>
+          <div class="ec-group"><h3>Les usages annoncés</h3><p>Escalade, randonnée, alpinisme et rando de plusieurs jours.</p><p class="ec-note">Visiblement, j’avais un truc à montrer.</p></div>
         </div>
       </div>
-    </div>
+      <script type="application/json" id="ec-vues">{"vues":{"f-profil":{"w":1100,"h":1341,"n":4},"f-pouces":{"w":1200,"h":1156,"n":2}},"etapes":[{"v":"f-profil","z":[],"c":[0.4,0.53,0.82,0.9]},{"v":"f-profil","z":[0],"c":[0.34,0.47,0.7,0.56]},{"v":"f-profil","z":[1],"c":[0.45,0.27,0.42,0.34]},{"v":"f-profil","z":[2],"c":[0.45,0.45,0.6,0.44]},{"v":"f-pouces","z":[0],"c":[0.5,0.5,1,0.9]},{"v":"f-profil","z":[3],"c":[0.4,0.53,0.82,0.9]}]}</script>
   </section>
 
 
@@ -646,7 +644,7 @@
 <script src="loupe-test.js?v=1" data-self="https://claude.ai/artifact/XYHmLGiYFauKDc3YeDR8pC"></script>
 <script src="search.js?v=3"></script>
 
-<script src="signature.js?v=5"></script>
+<script src="signature.js?v=anim1"></script>
 <script>
 /* Vidéos en boucle : en boucle, muettes, en pause hors écran ou si l'on réduit les animations */
 (() => {

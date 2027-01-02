@@ -479,3 +479,10 @@ html.on-dark .toc-rail:not(.on-night) ol { border-color: rgba(150, 132, 110, .4)
   .is-album .story-step:not(:has(> .trio))::before { content: ""; position: absolute; z-index: 2; left: -7px; top: -7px; width: 78px; aspect-ratio: 1; pointer-events: none; background: url("assets/carnet-coin.webp") 0 0 / 100% 100% no-repeat; }
 }
 .is-album .frame-item figcaption { padding-top: 4.5rem; color: #1c1814; background: linear-gradient(to top, #fff 0, rgba(255, 255, 255, .94) 38%, rgba(255, 255, 255, .6) 66%, transparent); }
+
+/* Vidéos du face-à-face (2 janv. 2027) : l'image prend exactement le cadre, donc le recadrage s'applique et la tête reste entière */
+.cotes.is-duo .cote-photo { position: relative; }
+.cotes.is-duo .cote-photo > video, .cotes.is-duo .cote-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Vidéo Instagram centrée dans sa colonne */
+.author-band .reel { justify-items: center; }
+.author-band .reel > .reel-frame { margin-inline: auto; }

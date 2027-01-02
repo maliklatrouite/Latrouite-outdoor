@@ -471,3 +471,11 @@ html.on-dark .toc-rail:not(.on-night) ol { border-color: rgba(150, 132, 110, .4)
 .at { position: relative; --coin: 62px; }
 .at .at-photo { border-top-left-radius: 3px; }
 .at::before { content: ""; position: absolute; z-index: 2; left: calc(var(--coin) * -.086); top: calc(var(--coin) * -.086); width: var(--coin); aspect-ratio: 1; pointer-events: none; background: url("assets/carnet-coin.webp") 0 0 / 100% 100% no-repeat; }
+
+/* Vidéos du face-à-face (2 janv. 2027) : l'image prend exactement le cadre, donc le recadrage s'applique et la tête reste entière */
+.cotes.is-duo .cote-photo { position: relative; }
+.cotes.is-duo .cote-photo > video, .cotes.is-duo .cote-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cotes.is-duo .cote-photo:has(video), .cotes.is-duo .is-here .cote-photo:has(video) { aspect-ratio: 1; }
+#concurrence .cotes.is-duo video[src*="rab-marche"] { --py: 60%; }
+#concurrence .cotes.is-duo video[src*="pata-marche"] { --py: 18%; }
+@media (max-width: 900px) { .cotes.is-duo .cote-photo:has(video), .cotes.is-duo .is-here .cote-photo:has(video) { aspect-ratio: .82; } }

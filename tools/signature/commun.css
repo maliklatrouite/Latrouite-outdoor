@@ -112,8 +112,6 @@ html.on-dark .toc-rail:not(.on-night) a::before { background: #a85f17; }
 html.on-dark .toc-rail:not(.on-night) ol { border-color: rgba(150, 132, 110, .4); }
 .resume-card .spec-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .transparency-band { max-width: none; }
-.story.is-crayon img.story-inline { height: auto; aspect-ratio: auto; max-height: none; }
-.story.is-crayon .frame-item img { background: #fdfcf9; }
 .specs.is-planche { overflow-x: clip; }
 @media (max-width: 385px) { .planche .cx-pin i { font-size: .8rem; padding-left: 2.6rem; } .planche .cx-pin i::before { width: 1.9rem; } .planche .cx-pin.is-gauche i { padding: 0 2.6rem 0 0; } .planche .cx-pin.is-gauche.is-long i { padding: 0 3.8rem 0 0; } .planche .cx-pin.is-gauche.is-long i::before { width: 3.1rem; } }
 @media (min-width: 701px) and (max-width: 900px) { .hero-or .hero-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: .8rem; } .hero-or .hero-stats .stat:nth-of-type(5) { grid-column: auto; } .hero-or .hero-content { bottom: 190px; } .hero-or .hero-stats strong { font-size: 1.5rem; } }
@@ -124,3 +122,13 @@ html.on-dark .toc-rail:not(.on-night) ol { border-color: rgba(150, 132, 110, .4)
 .at { position: relative; --coin: 62px; }
 .at .at-photo { border-top-left-radius: 3px; }
 .at::before { content: ""; position: absolute; z-index: 2; left: calc(var(--coin) * -.086); top: calc(var(--coin) * -.086); width: var(--coin); aspect-ratio: 1; pointer-events: none; background: url("assets/carnet-coin.webp") 0 0 / 100% 100% no-repeat; }
+
+/* Contexte du Raidlight : vraies photos, tenues par le coin d'album */
+.is-album .story-visual::before { content: ""; position: absolute; z-index: 3; left: -9px; top: -9px; width: 104px; aspect-ratio: 1; pointer-events: none; background: url("assets/carnet-coin.webp") 0 0 / 100% 100% no-repeat; }
+.is-album .story-frame { border-top-left-radius: 3px; }
+@media (max-width: 900px) {
+  .is-album img.story-inline { aspect-ratio: 4 / 5; border-top-left-radius: 3px; }
+  .is-album .story-step { position: relative; }
+  .is-album .story-step:not(:has(> .trio))::before { content: ""; position: absolute; z-index: 2; left: -7px; top: -7px; width: 78px; aspect-ratio: 1; pointer-events: none; background: url("assets/carnet-coin.webp") 0 0 / 100% 100% no-repeat; }
+}
+.is-album .frame-item figcaption { padding-top: 4.5rem; color: #1c1814; background: linear-gradient(to top, #fff 0, rgba(255, 255, 255, .94) 38%, rgba(255, 255, 255, .6) 66%, transparent); }

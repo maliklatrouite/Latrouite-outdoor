@@ -2,7 +2,7 @@
 import re,os,sys,subprocess,shutil
 from PIL import Image
 H=os.path.dirname(os.path.abspath(__file__));R=os.path.abspath(H+'/../..')
-VER = '2'
+VER = '3'
 ORIG={'rab-force':'origin/claude/page-rab-force'}
 def src(d):
     return subprocess.run(['git','-C',R,'show',f"{ORIG.get(d,'origin/claude/page-pegasus-plus-2')}:carnet-{d}/page.html"],capture_output=True,text=True,check=True).stdout

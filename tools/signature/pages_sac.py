@@ -9,12 +9,9 @@ def raidlight():
     a=p.h.index('<div class="reel" id="video">');k=p.h.index('\n  </div>\n</section>',a)
     p.h=p.h[:k]+'\n    <aside class="transparency is-large" aria-label="Transparence">\n      <p class="eyebrow">Transparence</p>\n      <p><strong>Sac acheté par mes soins.</strong> Aucun partenariat ni lien affilié avec Raidlight.</p>\n    </aside>'+p.h[k:]
     s=p.sec('resume');n=s.replace('data-title="À retenir"','data-title="En résumé"').replace('<h2>À retenir</h2>','<h2>En résumé</h2>').replace('<p class="eyebrow">L’essentiel</p>','<p class="eyebrow">La version courte</p>');assert n!=s;p.rep(s,n);p.rep('id="toc-pill-label">À retenir','id="toc-pill-label">En résumé')
-    # contexte : le récit reste, ses photos passent au crayon
+    # contexte : le récit garde ses vraies photos (Malik, 2 janv. 2027 : le croquis les rendait difficiles à lire), avec le coin d'album
     s=p.sec('contexte');Z='(max-width: 900px) 92vw, 45vw'
-    for ph,x in (('gta-course','x-course'),('IMG_6081','x-sac'),('IMG_6040','x-poche'),('IMG_6261','x-flasques')):
-        s,k=re.subn(r'<img src="assets/'+ph+r'\.webp" alt=""[^>]*>(?=\n\s*<figcaption>)',lambda m:p.img(x,'',Z),s,count=1);assert k,ph
-        s,k=re.subn(r'<img class="story-inline" src="assets/'+ph+r'\.webp" alt="([^"]*)"[^>]*>',lambda m:p.img(x,'Croquis au crayon : '+m.group(1)[0].lower()+m.group(1)[1:],Z).replace('<img ','<img class="story-inline" '),s,count=1);assert k,ph
-    for a,b in (('class="story"','class="story is-crayon"'),('trop minimaliste — pas assez modulable pour un mois en autonomie — ni un sac','trop minimaliste, pas assez modulable pour un mois en autonomie, ni un sac'),('Mais non, non : tout rentrait dedans !','Mais non, non : <strong>tout rentrait dedans !</strong>')):
+    for a,b in (('class="story"','class="story is-album"'),('trop minimaliste — pas assez modulable pour un mois en autonomie — ni un sac','trop minimaliste, pas assez modulable pour un mois en autonomie, ni un sac'),('Mais non, non : tout rentrait dedans !','Mais non, non : <strong>tout rentrait dedans !</strong>')):
         assert a in s,a;s=s.replace(a,b)
     f=fiche(('Les conditions de mon test','644 km','et 20 jours sur la <br>Grande Traversée des Alpes',['35 000 m de dénivelé positif','En solo et en autonomie','Rando et trail'],False),
             ('Ce que je portais','7 à 8,5 kg','eau et nourriture <br>comprises',['Le bivouac dans le sac','Mes propres flasques'],True))
